@@ -1,0 +1,776 @@
+<!DOCTYPE html>
+<html lang="da">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Travlhed er ikke stress | Før det knækker | Thomas Friisnæs</title>
+<meta name="description" content="“Stress” bruges om alt fra en travl uge til en sygemelding. Når ordet dækker det hele, bliver det svært at se, hvad der faktisk er galt, og hvem der kan gøre noget ved det.">
+<meta name="author" content="Thomas Friisnæs">
+<meta name="robots" content="noindex, nofollow, noarchive, nosnippet, noimageindex">
+<meta name="googlebot" content="noindex, nofollow">
+<meta name="referrer" content="no-referrer">
+<link rel="icon" href="/favicon.ico" sizes="any">
+<link rel="icon" href="/favicon-32.png" type="image/png" sizes="32x32">
+<link rel="apple-touch-icon" href="/favicon-apple.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,500;0,600;0,700;0,800;1,400;1,500;1,600&family=Outfit:wght@200;300;400;500;600;700&display=swap" rel="stylesheet">
+<style>
+
+  :root {
+    --navy: #111111; --navy-mid: #1a1a1a; --navy-light: #222222;
+    --gold: #c0392b; --gold-light: #e74c3c; --gold-pale: #f5f4f0;
+    --cream: #faf7f2; --warm-white: #fafaf8;
+    --text: #111111; --text-mid: #444444; --text-light: #777777;
+    --border: #e8e0d0;
+  }
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  body { font-family: 'Outfit', -apple-system, sans-serif; background: var(--warm-white); color: var(--text); font-size: 17px; line-height: 1.75; font-weight: 300; -webkit-font-smoothing: antialiased; }
+  .container { max-width: 760px; margin: 0 auto; padding: 0 32px; }
+
+  /* PROGRESS BAR */
+  .progress-bar { position: fixed; top: 0; left: 0; height: 3px; background: var(--gold); width: 0; z-index: 100; transition: width 0.1s ease; }
+
+  /* NAV */
+  .site-nav { background: var(--navy); border-bottom: 1px solid rgba(192,57,43,0.14); position: sticky; top: 0; z-index: 50; }
+  .nav-inner { max-width: 1100px; margin: 0 auto; padding: 0 32px; display: flex; align-items: center; justify-content: space-between; height: 62px; }
+  .nav-brand { font-family: 'Playfair Display', Georgia, serif; font-size: 24px; font-weight: 500; color: white; text-decoration: none; }
+  .nav-brand em { font-style: italic; color: var(--gold-light); }
+  .nav-links { display: flex; gap: 26px; align-items: center; }
+  .nav-links a { font-size: 13px; color: rgba(255,255,255,0.72); text-decoration: none; letter-spacing: 0.02em; transition: color 0.2s; }
+  .nav-links a:hover, .nav-links a.active { color: var(--gold-light); }
+  .nav-cta { color: var(--navy) !important; background: var(--gold); padding: 8px 16px; border-radius: 2px; font-weight: 500; }
+  .nav-cta:hover { background: var(--gold-light); color: var(--navy) !important; }
+  .nav-toggle { display: none; }
+  .nav-nd { position: relative; display: inline-flex; align-items: center; }
+  .nav-nd-t { display: inline-flex; align-items: center; gap: 4px; cursor: default; }
+  .nav-nd-c { font-size: 9px; opacity: .7; transition: transform .2s; }
+  .nav-nd:hover .nav-nd-c { transform: rotate(180deg); }
+  .nav-nd-m { position: absolute; top: 100%; left: 50%; transform: translateX(-50%) translateY(6px); background: var(--navy-mid); border: 1px solid rgba(192,57,43,0.18); padding: 6px 0; min-width: 180px; opacity: 0; visibility: hidden; transition: all .2s; z-index: 60; display: flex; flex-direction: column; }
+  .nav-nd:hover .nav-nd-m { opacity: 1; visibility: visible; transform: translateX(-50%) translateY(2px); }
+  .nav-nd-m a { padding: 9px 18px !important; font-size: 12.5px; white-space: nowrap; }
+  @media (max-width: 780px) {
+    .nav-links { display: none; }
+    .nav-links.open { display: flex; position: absolute; top: 62px; left: 0; right: 0; background: var(--navy); flex-direction: column; gap: 0; padding: 8px 0; border-bottom: 1px solid rgba(192,57,43,0.14); }
+    .nav-links.open a { padding: 12px 32px; }
+    .nav-toggle { display: block; background: none; border: none; color: white; font-size: 22px; cursor: pointer; padding: 4px 8px; }
+    .nav-nd { flex-direction: column; align-items: flex-start; width: 100%; }
+    .nav-nd-m { position: static; transform: none; opacity: 1; visibility: visible; background: none; border: none; padding: 0 0 0 16px; min-width: 0; }
+    .nav-nd-c { display: none; }
+  }
+
+  /* ARTICLE HEADER */
+  .wp-header { background: var(--navy); color: white; padding: 60px 0 46px; position: relative; overflow: hidden; }
+  .wp-header::before { content: ''; position: absolute; top: -140px; right: -120px; width: 460px; height: 460px; border-radius: 50%; border: 1px solid rgba(192,57,43,0.10); pointer-events: none; }
+  .wp-header-inner { position: relative; z-index: 1; }
+  .wp-meta { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; font-size: 11px; letter-spacing: 0.14em; text-transform: uppercase; margin-bottom: 26px; }
+  .wp-badge { color: var(--navy); background: var(--gold); padding: 4px 11px; border-radius: 2px; font-weight: 600; }
+  .wp-series { color: rgba(255,255,255,0.6); font-weight: 500; }
+  .wp-readtime { color: rgba(255,255,255,0.45); font-weight: 400; }
+  .wp-header h1 { font-family: 'Playfair Display', Georgia, serif; font-size: clamp(36px, 5.6vw, 58px); font-weight: 400; line-height: 1.04; letter-spacing: -0.01em; color: white; margin-bottom: 22px; }
+  .wp-header h1 em { font-style: italic; color: var(--gold-light); }
+  .wp-subtitle { font-size: 18px; line-height: 1.7; color: rgba(255,255,255,0.78); max-width: 600px; font-weight: 300; margin-bottom: 30px; }
+  .wp-divider { width: 46px; height: 2px; background: var(--gold); margin-bottom: 22px; }
+  .wp-author { font-size: 14px; color: rgba(255,255,255,0.62); line-height: 1.7; font-weight: 300; }
+  .wp-author strong { color: white; font-weight: 500; }
+
+  /* TOC */
+  .wp-toc { background: var(--cream); border-bottom: 1px solid var(--border); padding: 34px 0; }
+  .wp-toc-label { font-size: 10px; letter-spacing: 0.2em; text-transform: uppercase; color: var(--gold); font-weight: 600; margin-bottom: 18px; }
+  .wp-toc ol { list-style: none; counter-reset: toc; columns: 2; column-gap: 40px; }
+  .wp-toc li { counter-increment: toc; break-inside: avoid; margin-bottom: 9px; }
+  .wp-toc a { display: flex; gap: 11px; text-decoration: none; color: var(--text-mid); font-size: 14.5px; line-height: 1.45; transition: color 0.2s; }
+  .wp-toc a::before { content: counter(toc, decimal-leading-zero); color: var(--gold); font-size: 11px; font-weight: 600; padding-top: 2px; min-width: 20px; }
+  .wp-toc a:hover { color: var(--gold); }
+  @media (max-width: 600px) { .wp-toc ol { columns: 1; } }
+
+  /* BODY */
+  main.wp-body { padding: 8px 0 0; }
+  .section { padding: 46px 0 4px; }
+  .section-label { font-size: 11px; letter-spacing: 0.16em; text-transform: uppercase; color: var(--gold); font-weight: 600; margin-bottom: 14px; }
+  .section h2 { font-family: 'Playfair Display', Georgia, serif; font-size: clamp(26px, 4vw, 36px); font-weight: 400; line-height: 1.12; color: var(--navy); margin-bottom: 24px; letter-spacing: -0.005em; }
+  .section h3 { font-family: 'Playfair Display', Georgia, serif; font-size: 25px; font-weight: 500; color: var(--navy); margin: 8px 0 16px; }
+  .section p { font-size: 17.5px; line-height: 1.85; color: var(--text-mid); margin-bottom: 20px; }
+  .section p strong { color: var(--navy); font-weight: 500; }
+  .first p:first-of-type::first-letter { font-family: 'Playfair Display', Georgia, serif; font-size: 62px; line-height: 0.8; float: left; color: var(--gold); margin: 8px 12px 0 0; font-weight: 500; }
+
+  /* PULL QUOTE */
+  .pull-quote { font-family: 'Playfair Display', Georgia, serif; font-size: clamp(21px, 3vw, 27px); font-style: italic; font-weight: 400; color: var(--navy); line-height: 1.4; margin: 34px 0; padding-left: 24px; border-left: 2px solid var(--gold); }
+  .pull-quote cite { display: block; font-family: 'Outfit', sans-serif; font-size: 14px; font-style: normal; color: var(--text-light); margin-top: 12px; letter-spacing: 0.02em; }
+
+  /* RESEARCH NOTE */
+  .research-note { background: var(--cream); border-left: 2px solid var(--border); padding: 16px 22px; margin: 22px 0; font-size: 13.5px; line-height: 1.6; color: var(--text-light); }
+  .research-note strong { color: var(--text-mid); font-weight: 500; }
+
+  /* COST BOX */
+  .cost-box { background: var(--navy); color: white; border-radius: 5px; padding: 40px 38px; margin: 40px 0; }
+  .cost-box .cb-label { font-size: 11px; letter-spacing: 0.16em; text-transform: uppercase; color: var(--gold-light); font-weight: 600; margin-bottom: 24px; }
+  .cost-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 26px 34px; }
+  .cost-item .ci-h { font-family: 'Playfair Display', Georgia, serif; font-size: 18px; color: var(--gold-light); font-weight: 500; margin-bottom: 7px; }
+  .cost-item p { font-size: 14.5px; line-height: 1.6; color: rgba(255,255,255,0.72); margin: 0; font-weight: 300; }
+  @media (max-width: 600px) { .cost-grid { grid-template-columns: 1fr; } }
+
+  /* FRAMEWORK BOX */
+  .framework-box { background: var(--cream); border: 1px solid var(--border); border-radius: 5px; padding: 40px 38px; margin: 34px 0; position: relative; }
+  .framework-box::before { content: ''; position: absolute; top: 0; left: 38px; right: 38px; height: 3px; background: var(--gold); }
+  .fw-label { font-size: 11px; letter-spacing: 0.16em; text-transform: uppercase; color: var(--gold); font-weight: 600; margin-bottom: 6px; }
+  .fw-title { font-family: 'Playfair Display', Georgia, serif; font-size: 27px; font-weight: 500; color: var(--navy); margin-bottom: 8px; }
+  .fw-sub { font-size: 14.5px; color: var(--text-mid); margin-bottom: 28px; font-weight: 300; }
+  .fw-step { display: flex; gap: 20px; padding: 20px 0; border-top: 1px solid var(--border); }
+  .fw-step:first-of-type { border-top: none; }
+  .fw-letter { font-family: 'Playfair Display', Georgia, serif; font-size: 30px; font-weight: 600; color: var(--gold); line-height: 1; min-width: 34px; }
+  .fw-step-body h4 { font-family: 'Playfair Display', Georgia, serif; font-size: 20px; font-weight: 500; color: var(--navy); margin-bottom: 5px; }
+  .fw-step-body p { font-size: 15px; line-height: 1.65; color: var(--text-mid); margin: 0; font-weight: 300; }
+
+  /* SCENARIO */
+  .scenario { background: var(--gold-pale); border-radius: 5px; padding: 26px 30px; margin: 26px 0; }
+  .scenario .sc-label { font-size: 10px; letter-spacing: 0.16em; text-transform: uppercase; color: var(--gold); font-weight: 600; margin-bottom: 14px; }
+  .scenario p { font-size: 16px; line-height: 1.75; color: var(--text-mid); margin: 0; font-style: italic; }
+
+  /* SIGNS LIST */
+  .signs { margin: 22px 0; }
+  .signs .signs-h { font-size: 15px; font-weight: 600; color: var(--navy); margin-bottom: 12px; }
+  .signs ul { list-style: none; }
+  .signs li { position: relative; padding-left: 24px; margin-bottom: 10px; font-size: 15.5px; line-height: 1.6; color: var(--text-mid); }
+  .signs li::before { content: '—'; position: absolute; left: 0; color: var(--gold); }
+
+  /* REFLECTION */
+  .reflection { border-top: 1px solid var(--border); border-bottom: 1px solid var(--border); padding: 20px 0; margin: 26px 0; font-family: 'Playfair Display', Georgia, serif; font-style: italic; font-size: 19px; line-height: 1.5; color: var(--navy); }
+
+  /* EXERCISE */
+  .exercise-box { background: white; border: 1px solid var(--border); border-radius: 5px; padding: 38px 36px; margin: 30px 0; }
+  .ex-tag { display: inline-flex; align-items: center; gap: 8px; font-size: 11px; letter-spacing: 0.1em; text-transform: uppercase; color: var(--gold); font-weight: 600; margin-bottom: 6px; }
+  .ex-meta { font-size: 13.5px; color: var(--text-light); margin-bottom: 22px; }
+  .exercise-box ol { counter-reset: ex; list-style: none; }
+  .exercise-box ol li { counter-increment: ex; position: relative; padding-left: 40px; margin-bottom: 16px; font-size: 15.5px; line-height: 1.65; color: var(--text-mid); }
+  .exercise-box ol li::before { content: counter(ex); position: absolute; left: 0; top: 0; width: 26px; height: 26px; background: var(--navy); color: white; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 13px; font-weight: 500; }
+  .exercise-box ol li strong { color: var(--navy); font-weight: 600; }
+
+  /* MICRO ACTION */
+  .micro-action { background: var(--navy); color: white; border-radius: 5px; padding: 36px 34px; margin: 30px 0; }
+  .micro-action .ma-tag { display: inline-block; font-size: 11px; letter-spacing: 0.12em; text-transform: uppercase; color: var(--navy); background: var(--gold); padding: 4px 11px; border-radius: 2px; font-weight: 600; margin-bottom: 18px; }
+  .micro-action h3 { font-family: 'Playfair Display', Georgia, serif; font-size: 23px; color: white; font-weight: 500; margin-bottom: 14px; }
+  .micro-action p { font-size: 15.5px; line-height: 1.7; color: rgba(255,255,255,0.8); margin-bottom: 14px; font-weight: 300; }
+  .micro-action p:last-child { margin-bottom: 0; }
+  .micro-action strong { color: var(--gold-light); font-weight: 500; }
+
+  /* COMMITMENT */
+  .commit-box { background: var(--cream); border: 1px solid var(--border); border-radius: 5px; padding: 36px 34px; margin: 30px 0; }
+  .commit-head { display: flex; justify-content: space-between; align-items: baseline; flex-wrap: wrap; gap: 8px; margin-bottom: 8px; }
+  .commit-head .ch-paper { font-family: 'Playfair Display', Georgia, serif; font-size: 19px; color: var(--navy); font-weight: 500; }
+  .commit-head .ch-status { font-size: 12px; color: var(--text-light); }
+  .commit-box > p { font-size: 15px; color: var(--text-mid); margin-bottom: 18px; }
+  .commit-box label { display: block; font-size: 13px; font-weight: 600; color: var(--navy); margin-bottom: 8px; }
+  .commit-box textarea { width: 100%; min-height: 74px; border: 1px solid var(--border); border-radius: 3px; padding: 12px 14px; font-family: 'Outfit', sans-serif; font-size: 15px; color: var(--text); resize: vertical; background: white; }
+  .commit-box textarea:focus { outline: 2px solid var(--gold-light); outline-offset: 1px; border-color: var(--gold); }
+  .commit-actions { display: flex; gap: 12px; flex-wrap: wrap; margin-top: 16px; align-items: center; }
+  .commit-btn { font-family: 'Outfit', sans-serif; font-size: 14px; font-weight: 500; padding: 11px 22px; border-radius: 2px; border: none; cursor: pointer; transition: all 0.2s; }
+  .commit-btn.primary { background: var(--navy); color: white; }
+  .commit-btn.primary:hover { background: var(--navy-light); }
+  .commit-btn.ghost { background: transparent; color: var(--navy); border: 1px solid var(--border); }
+  .commit-btn.ghost:hover { border-color: var(--gold); }
+  .commit-saved { font-size: 13px; color: var(--gold); font-weight: 500; opacity: 0; transition: opacity 0.3s; }
+  .commit-saved.show { opacity: 1; }
+  .commit-progress { margin-top: 24px; padding-top: 20px; border-top: 1px solid var(--border); }
+  .cp-label { display: flex; justify-content: space-between; font-size: 13px; color: var(--text-mid); margin-bottom: 8px; }
+  .cp-track { height: 6px; background: var(--border); border-radius: 3px; overflow: hidden; }
+  .cp-fill { height: 100%; width: 0%; background: var(--gold); border-radius: 3px; transition: width 0.4s ease; }
+  .cp-link { display: inline-block; margin-top: 14px; font-size: 13px; color: var(--gold); text-decoration: none; }
+  .cp-link:hover { color: var(--navy); }
+
+  /* FAQ */
+  .faq-item { border-bottom: 1px solid var(--border); }
+  .faq-q { display: flex; justify-content: space-between; align-items: center; gap: 16px; padding: 20px 0; cursor: pointer; font-size: 17px; font-weight: 500; color: var(--navy); list-style: none; }
+  .faq-q::-webkit-details-marker { display: none; }
+  .faq-icon { color: var(--gold); font-size: 20px; transition: transform 0.2s; flex-shrink: 0; }
+  .faq-item[open] .faq-icon { transform: rotate(45deg); }
+  .faq-a { padding: 0 0 22px; font-size: 15.5px; line-height: 1.75; color: var(--text-mid); }
+
+  /* NEXT STEPS */
+  .next-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; margin: 26px 0; }
+  .next-card { background: var(--cream); border: 1px solid var(--border); border-radius: 4px; padding: 22px 24px; text-decoration: none; transition: all 0.2s; }
+  .next-card:hover { border-color: var(--gold); }
+  .next-card .nc-tag { font-size: 10px; letter-spacing: 0.14em; text-transform: uppercase; color: var(--gold); font-weight: 600; margin-bottom: 8px; }
+  .next-card .nc-text { font-size: 14.5px; color: var(--text-mid); line-height: 1.55; }
+  .next-card .nc-text strong { color: var(--navy); font-weight: 600; }
+  @media (max-width: 600px) { .next-grid { grid-template-columns: 1fr; } }
+  .start-btn { display: inline-block; background: var(--navy); color: white; padding: 14px 30px; border-radius: 2px; text-decoration: none; font-size: 15px; font-weight: 500; margin-top: 8px; transition: background 0.2s; }
+  .start-btn:hover { background: var(--navy-light); }
+
+  /* SOURCES */
+  .sources-block { background: var(--cream); border-top: 1px solid var(--border); padding: 44px 0; margin-top: 40px; }
+  .sources-block .sb-label { font-size: 11px; letter-spacing: 0.18em; text-transform: uppercase; color: var(--gold); font-weight: 600; margin-bottom: 20px; }
+  .sources-block ul { list-style: none; }
+  .sources-block li { font-size: 14px; line-height: 1.6; color: var(--text-mid); margin-bottom: 12px; padding-left: 16px; position: relative; }
+  .sources-block li::before { content: '·'; position: absolute; left: 0; color: var(--gold); font-weight: 700; }
+  .sources-block li em { font-style: italic; color: var(--navy); }
+  .sources-block li a { color: var(--gold); text-decoration: none; border-bottom: 1px solid rgba(192,57,43,0.3); }
+  .sources-block li a:hover { border-bottom-color: var(--gold); }
+
+  /* COLLECTION (series overview at bottom) */
+  .wp-collection { background: var(--navy); color: white; padding: 60px 0; position: relative; overflow: hidden; }
+  .collection-label { font-size: 10px; letter-spacing: 0.2em; text-transform: uppercase; color: var(--gold); font-weight: 500; margin-bottom: 14px; }
+  .collection-title { font-family: 'Playfair Display', Georgia, serif; font-size: clamp(26px, 4vw, 34px); font-weight: 400; color: white; margin-bottom: 18px; }
+  .collection-intro { font-size: 15px; color: rgba(255,255,255,0.6); max-width: 580px; line-height: 1.7; margin-bottom: 40px; font-weight: 300; }
+  .collection-part { margin-bottom: 32px; padding-bottom: 32px; border-bottom: 1px solid rgba(255,255,255,0.08); }
+  .collection-part:last-child { border-bottom: none; margin-bottom: 0; padding-bottom: 0; }
+  .cpart-head { display: flex; align-items: baseline; gap: 12px; margin-bottom: 8px; }
+  .cpart-num { font-size: 11px; letter-spacing: 0.16em; text-transform: uppercase; color: var(--gold); font-weight: 500; }
+  .cpart-name { font-family: 'Playfair Display', Georgia, serif; font-size: 22px; color: white; font-weight: 500; }
+  .cpart-desc { font-size: 13.5px; color: rgba(255,255,255,0.5); line-height: 1.6; margin-bottom: 18px; font-weight: 300; }
+  .cpart-papers { list-style: none; counter-reset: cpaper; }
+  .cpart-papers.cont { counter-reset: none; }
+  .cpart-papers li { counter-increment: cpaper; display: flex; gap: 14px; padding: 9px 0; align-items: baseline; }
+  .cpart-papers li::before { content: attr(data-n); font-size: 10px; color: rgba(192,57,43,0.7); font-weight: 500; min-width: 20px; }
+  .cpart-papers a { color: rgba(255,255,255,0.82); text-decoration: none; font-size: 15px; transition: color 0.2s; }
+  .cpart-papers a:hover { color: var(--gold-light); }
+  .cpart-papers .current { color: rgba(255,255,255,0.4); font-size: 15px; }
+
+  /* PDF CTA */
+  .pdf-cta { background: var(--cream); border-top: 1px solid var(--border); padding: 44px 0 56px; }
+  .pdf-cta .container { text-align: center; }
+  .pdf-cta-label { font-size: 11px; letter-spacing: 0.18em; text-transform: uppercase; color: var(--gold); font-weight: 500; margin-bottom: 8px; }
+  .pdf-cta-title { font-family: 'Playfair Display', Georgia, serif; font-size: 26px; color: var(--navy); font-weight: 400; margin-bottom: 6px; }
+  .pdf-cta-sub { font-size: 14px; color: var(--text-mid); margin-bottom: 24px; font-weight: 300; }
+  .pdf-btn-row { display: flex; gap: 14px; justify-content: center; flex-wrap: wrap; }
+  .pdf-btn { display: inline-flex; align-items: center; gap: 9px; padding: 13px 24px; border-radius: 3px; font-family: 'Outfit', sans-serif; font-size: 14px; font-weight: 500; letter-spacing: 0.02em; cursor: pointer; border: 1px solid var(--navy); transition: transform 0.15s ease, box-shadow 0.15s ease, background 0.15s ease; text-decoration: none; }
+  .pdf-btn svg { width: 17px; height: 17px; flex-shrink: 0; }
+  .pdf-btn.primary { background: var(--navy); color: #fff; }
+  .pdf-btn.primary:hover { transform: translateY(-1px); box-shadow: 0 6px 18px rgba(17,17,17,0.22); }
+  .pdf-btn.ghost { background: transparent; color: var(--navy); }
+  .pdf-btn.ghost:hover { background: rgba(17,17,17,0.05); transform: translateY(-1px); }
+  .pdf-hint { font-size: 12px; color: var(--text-light); margin-top: 16px; font-weight: 300; }
+
+  /* READ ALSO + FOOTER */
+  .read-also { padding: 46px 0; }
+  .read-also h2 { font-family: 'Playfair Display', Georgia, serif; font-size: 24px; color: var(--navy); font-weight: 500; margin-bottom: 20px; }
+  .read-also a { display: block; padding: 16px 0; border-top: 1px solid var(--border); text-decoration: none; color: var(--text-mid); }
+  .read-also a .ra-tag { font-size: 10px; letter-spacing: 0.14em; text-transform: uppercase; color: var(--gold); font-weight: 600; display: block; margin-bottom: 5px; }
+  .read-also a .ra-title { font-size: 16px; color: var(--navy); }
+  .read-also a:hover .ra-title { color: var(--gold); }
+
+  .site-footer { background: var(--navy); color: white; padding: 44px 0; }
+  .footer-inner { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 24px; }
+  .footer-brand { font-family: 'Playfair Display', Georgia, serif; font-size: 26px; font-weight: 500; color: white; }
+  .footer-tagline { font-size: 12px; letter-spacing: 0.14em; text-transform: uppercase; color: var(--gold); margin-top: 4px; }
+  .footer-series-info { text-align: right; }
+  .footer-series-info .series-label { font-size: 10px; letter-spacing: 0.16em; text-transform: uppercase; color: rgba(255,255,255,0.45); margin-bottom: 4px; }
+  .footer-series-info .series-next { font-family: 'Playfair Display', Georgia, serif; font-size: 18px; color: white; font-weight: 400; }
+  .footer-series-info a { display: inline-block; margin-top: 10px; font-size: 13px; color: var(--gold-light); text-decoration: none; }
+  @media (max-width: 600px) {
+    .container { padding: 0 22px; }
+    .footer-inner { flex-direction: column; align-items: flex-start; }
+    .footer-series-info { text-align: left; }
+    .first p:first-of-type::first-letter { font-size: 50px; }
+  }
+
+  :focus-visible { outline: 2px solid var(--gold-light); outline-offset: 3px; }
+
+  /* PRINT */
+  .print-only { display: none; }
+  @page { size: A4; margin: 20mm 18mm; }
+  @media print {
+    .progress-bar, .site-nav, .wp-toc, .pdf-cta, .commit-actions, .cp-link, .next-grid, .start-btn, .read-also, .faq-icon { display: none !important; }
+    html, body { background: #fff !important; }
+    body { font-size: 10.5pt; line-height: 1.5; color: #1a1a1a; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+    .container { max-width: 100% !important; padding: 0 !important; }
+    .print-only { display: block; }
+    .print-cover { text-align: left; padding: 0 0 20pt; border-bottom: 2pt solid var(--gold); margin-bottom: 20pt; }
+    .print-cover .pc-badge { font-size: 8pt; letter-spacing: 0.2em; text-transform: uppercase; color: var(--gold); font-weight: 600; }
+    .print-cover .pc-title { font-family: 'Playfair Display', Georgia, serif; font-size: 24pt; line-height: 1.1; color: var(--navy); margin: 8pt 0; font-weight: 500; }
+    .print-cover .pc-sub { font-size: 11pt; color: #555; font-style: italic; }
+    .print-cover .pc-author { font-size: 9pt; color: #555; margin-top: 10pt; }
+    .wp-header { background: #fff !important; color: #1a1a1a !important; padding: 0 0 12pt !important; }
+    .wp-header::before { display: none !important; }
+    .wp-header h1, .wp-subtitle, .wp-author { display: none !important; }
+    .wp-meta { display: none !important; }
+    .wp-divider { display: none !important; }
+    .cost-box, .micro-action { background: #fff !important; border: 0.75pt solid #ccc !important; }
+    .cost-box *, .micro-action * { color: #1a1a1a !important; }
+    .framework-box, .exercise-box, .commit-box, .scenario { background: #fff !important; border: 0.75pt solid #ddd !important; }
+    .section-label, .fw-label, .cb-label, .sb-label, .collection-label { color: var(--gold) !important; }
+    .pull-quote, .cost-box, .framework-box, .exercise-box, .scenario, .faq-item, .research-note { page-break-inside: avoid; }
+    h2, h3, h4 { page-break-after: avoid; }
+    .wp-collection { background: #fff !important; color: #1a1a1a !important; }
+    .wp-collection * { color: #1a1a1a !important; }
+    .cpart-name, .collection-title { color: var(--navy) !important; }
+    .cpart-num, .cpart-papers li::before { color: var(--gold) !important; }
+    .faq-item[open] .faq-a { display: block !important; }
+    body.print-econo * { color: #000 !important; background: #fff !important; box-shadow: none !important; }
+    body.print-econo .framework-box::before { display: none !important; }
+    body.print-econo .section-label, body.print-econo .fw-label, body.print-econo .cb-label,
+    body.print-econo .sb-label, body.print-econo .print-cover .pc-badge { color: #333 !important; }
+    body.print-econo .print-cover { border-bottom-color: #333 !important; }
+    body.print-econo .cost-box, body.print-econo .framework-box, body.print-econo .exercise-box,
+    body.print-econo .commit-box, body.print-econo .scenario, body.print-econo .micro-action { border-color: #999 !important; }
+  }
+
+  
+  /* Tabeller (fra seriernes sig-table) */
+  .sig-table { width: 100%; border-collapse: collapse; }
+  .sig-table th { text-align: left; font-size: 10.5px; letter-spacing: 0.12em; text-transform: uppercase; color: var(--text-light); font-weight: 600; padding: 0 18px 10px 0; border-bottom: 1px solid var(--border); vertical-align: bottom; }
+  .sig-table td { font-size: 15px; line-height: 1.55; color: var(--text-mid); padding: 13px 18px 13px 0; border-bottom: 1px solid var(--border); vertical-align: top; }
+  .sig-table td:first-child { color: var(--navy); font-weight: 500; }
+  .sig-table tbody tr:last-child td { border-bottom: 0; }
+  @media screen and (max-width: 700px) {
+    .sig-table thead { display: none; }
+    .sig-table, .sig-table tbody, .sig-table tr, .sig-table td { display: block; width: 100%; }
+    .sig-table tr { padding: 12px 0; border-bottom: 1px solid var(--border); }
+    .sig-table tbody tr:last-child { border-bottom: 0; }
+    .sig-table td, .sig-table td:first-child { border: 0; padding: 0; width: 100%; font-size: 16px; }
+    .sig-table td + td::before { content: attr(data-label); display: block; font-size: 12px; letter-spacing: 0.12em; text-transform: uppercase; color: var(--text-light); font-weight: 600; margin: 8px 0 2px; }
+  }
+
+  /* Før det knækker — seriens komponenter */
+  .wp-subtitle { max-width: 640px; }
+  .nav-nd-t { color: rgba(255,255,255,0.72); font-size: 13px; letter-spacing: 0.02em; }
+  .nav-nd:hover .nav-nd-t { color: var(--gold-light); }
+  .section ul, .section ol { margin: 0 0 22px 0; padding-left: 0; list-style: none; }
+  .section li { position: relative; padding-left: 26px; font-size: 17.5px; line-height: 1.75; color: var(--text-mid); margin-bottom: 10px; }
+  .section ul > li::before { content: '—'; position: absolute; left: 0; color: var(--gold); }
+  .section ol { counter-reset: fl; }
+  .section ol > li { counter-increment: fl; padding-left: 34px; }
+  .section ol > li::before { content: counter(fl); position: absolute; left: 0; top: 2px; font-family: 'Playfair Display', Georgia, serif; font-size: 18px; color: var(--gold); font-weight: 600; }
+  .section li strong { color: var(--navy); font-weight: 500; }
+  .section .exercise-box ol > li { padding-left: 40px; }
+  .section .exercise-box ol > li::before { top: 2px; width: 26px; height: 26px; background: var(--navy); color: #fff; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-family: 'Outfit', sans-serif; font-size: 13px; font-weight: 600; }
+  .section h3 { font-size: 22px; margin-top: 28px; }
+  .fdk-tablewrap { margin: 26px 0 30px; border-top: 2px solid var(--navy); padding-top: 14px; }
+  .fdk-table td strong { color: var(--navy); font-weight: 600; }
+  .fdk-takeaway { background: var(--gold-pale); border-left: 3px solid var(--gold); padding: 18px 22px; border-radius: 0 4px 4px 0; }
+  .section p.fdk-note { font-size: 15px; color: var(--text-light); font-style: italic; }
+  .section p.pull-quote { font-size: clamp(22px, 3vw, 27px); color: var(--navy); line-height: 1.4; }
+  .fdk-roles { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+  .fdk-role { background: var(--cream); border: 1px solid var(--border); border-radius: 4px; padding: 24px 26px 8px; }
+  .fdk-role-h { font-family: 'Playfair Display', Georgia, serif; font-size: 20px; color: var(--navy); font-weight: 500; margin-bottom: 12px; }
+  .fdk-role li { font-size: 16px; line-height: 1.65; }
+  .fdk-role p { font-size: 16px !important; }
+  @media screen and (max-width: 700px) { .fdk-roles { grid-template-columns: 1fr; } }
+  .fdk-ex h3 { margin: 4px 0 16px; }
+  .fdk-ex p, .fdk-ex li { font-size: 17px; }
+  .commit-box label { font-size: 15px; font-weight: 500; line-height: 1.6; }
+  .fdk-privacy { font-size: 13px !important; color: var(--text-light) !important; margin: 14px 0 0 !important; }
+  .commit-head .ch-status { font-size: 13px; }
+  .fdk-nolink { cursor: default; }
+  .fdk-sources > p { font-size: 15px; line-height: 1.7; color: var(--text-mid); margin-bottom: 18px; }
+  .fdk-sources ul { list-style: none; }
+  .sources-block li { font-size: 15px; }
+  .fdk-author { font-size: 15px; color: var(--text-mid); margin-top: 26px; padding-top: 18px; border-top: 1px solid var(--border); }
+  .fdk-author em { font-style: normal; }
+  .wp-toc a { font-size: 15px; }
+  .cpart-papers a, .cpart-papers .current { font-size: 16px; }
+  .cpart-desc { font-size: 14px; }
+  .collection-intro { font-size: 16px; }
+  .wp-meta { font-size: 12px; }
+  .section-label { font-size: 12px; }
+  .sources-block .sb-label { font-size: 12px; }
+  @media (min-width: 1180px) { .container { max-width: 800px; } }
+  @media screen {
+    .wp-toc-label, .ex-tag, .next-card .nc-tag, .collection-label, .cpart-num, .pdf-cta-label, .read-also a .ra-tag,
+    .sig-table th, .nav-nd-c, .cpart-papers li::before, .footer-series-info .series-label, .footer-tagline, .pdf-hint,
+    .cp-label, .research-note, .wp-meta, .section-label, .sources-block .sb-label { font-size: 12px; }
+  }
+  @media print {
+    .fdk-roles { display: block; }
+    .fdk-role { background: #fff !important; border: 0.75pt solid #ddd !important; margin-bottom: 8pt; page-break-inside: avoid; }
+    .fdk-takeaway { background: #fff !important; border-left: 2pt solid var(--gold) !important; page-break-inside: avoid; }
+    .fdk-tablewrap { page-break-inside: auto; }
+    .sig-table tr { page-break-inside: avoid; }
+    .section { padding: 14pt 0 0; }
+    .section p, .section li { font-size: 10.5pt; line-height: 1.55; margin-bottom: 7pt; }
+    .section h2 { font-size: 19pt; margin-bottom: 10pt; }
+    .section h3 { font-size: 13pt; }
+    .sig-table td { font-size: 9pt; padding: 6pt 10pt 6pt 0; }
+    .sig-table th { font-size: 7.5pt; }
+    .pull-quote, .section p.pull-quote { font-size: 15pt; margin: 14pt 0; }
+    .first p:first-of-type::first-letter { font-size: 40pt; }
+    .commit-box textarea { min-height: 70pt; }
+    .commit-progress, .fdk-privacy, .ch-status { display: none !important; }
+    #naeste .next-grid { display: grid !important; grid-template-columns: 1fr 1fr; gap: 8pt; }
+    #naeste .next-card { background: #fff !important; border: 0.75pt solid #ddd !important; padding: 10pt 12pt; page-break-inside: avoid; }
+    .sources-block { background: #fff !important; padding: 18pt 0; }
+    .sources-block li, .fdk-sources > p, .fdk-author { font-size: 9pt; }
+    .wp-collection { padding: 18pt 0 0; page-break-before: always; }
+    .site-footer { display: none !important; }
+    .collection-part { display: inline-block; width: 48%; vertical-align: top; margin: 0 1.5% 8pt 0 !important; padding-bottom: 8pt !important; page-break-inside: avoid; border-bottom: 0 !important; }
+    .cpart-papers li { padding: 2pt 0 !important; }
+    .cpart-desc { margin-bottom: 4pt !important; }
+    .collection-intro { margin-bottom: 12pt !important; }
+    .collection-title { font-size: 16pt !important; margin-bottom: 8pt !important; }
+    .exercise-box { padding: 16pt 18pt; page-break-inside: avoid; }
+    .fdk-sechead { break-inside: avoid; page-break-inside: avoid; break-after: avoid; page-break-after: avoid; }
+    .fdk-sechead + * { break-before: avoid; page-break-before: avoid; }
+    .section-label { break-after: avoid; page-break-after: avoid; }
+    .commit-box { page-break-inside: avoid; padding: 16pt 18pt; }
+  }
+
+</style>
+<link rel="stylesheet" href="/assets/site.css">
+</head>
+<body>
+
+<div class="progress-bar" id="progressBar"></div>
+
+<nav class="fn-nav" aria-label="Hovednavigation">
+  <div class="fn-in">
+    <a href="/" class="fn-brand" aria-label="Friisnæs – forside">Fr<em>ii</em>snæs</a>
+    <button class="fn-toggle" type="button" aria-label="Menu" aria-controls="fnLinks" aria-expanded="false" onclick="var n=document.getElementById('fnLinks');var o=n.classList.toggle('open');this.setAttribute('aria-expanded',o)">☰</button>
+    <div class="fn-links" id="fnLinks">
+      <a href="/#situationer" data-da="Situationer" data-en="Situations">Situationer</a>
+      <span class="fn-dd">
+        <a href="/executive-coaching.html" class="fn-dd-t" aria-haspopup="true"><span data-da="Ydelser" data-en="Services">Ydelser</span> <span class="fn-dd-c" aria-hidden="true">▾</span></a>
+        <span class="fn-dd-m">
+          <a href="/executive-coaching.html" data-da="Executive Coaching" data-en="Executive Coaching">Executive Coaching</a>
+          <a href="/ceo-sparring.html" data-da="CEO-sparring" data-en="CEO sparring">CEO-sparring</a>
+          <a href="/seg.html" data-da="Ledergrupper (SEG)" data-en="Executive teams (SEG)">Ledergrupper (SEG)</a>
+          <a href="/#format" data-da="Sådan arbejder vi" data-en="How we work">Sådan arbejder vi</a>
+        </span>
+      </span>
+      <a href="/om.html" data-da="Om" data-en="About">Om</a>
+      <a href="/testimonials.html" data-da="Klienter" data-en="Clients">Klienter</a>
+      <span class="fn-dd">
+        <a href="/library.html" class="fn-dd-t active" aria-haspopup="true"><span data-da="Indsigter" data-en="Insights">Indsigter</span> <span class="fn-dd-c" aria-hidden="true">▾</span></a>
+        <span class="fn-dd-m">
+          <a href="/blog.html" data-da="Blogindlæg" data-en="Blog posts">Blogindlæg</a>
+          <a href="/library.html" data-da="Executive Library" data-en="Executive Library">Executive Library</a>
+          <a href="/library.html#brief" data-da="C-Level Brief" data-en="C-Level Brief">C-Level Brief</a>
+          <a href="/vaerktoejer.html" data-da="Værktøjer" data-en="Tools">Værktøjer</a>
+          <a href="/soeg.html" data-da="Søg" data-en="Search">Søg</a>
+        </span>
+      </span>
+      <a href="/boeger.html" data-da="Bøger" data-en="Books">Bøger</a>
+      <a href="/#kontakt" class="fn-cta" data-da="Aftal en samtale" data-en="Arrange a conversation">Aftal en samtale</a>
+    </div>
+  </div>
+</nav>
+
+<div class="print-only print-cover">
+  <div class="pc-badge">Før det knækker · Del 1: Sandheden om presset · Paper 02 af 12</div>
+  <div class="pc-title">Travlhed er ikke stress</div>
+  <div class="pc-sub">“Stress” bruges om alt fra en travl uge til en sygemelding. Når ordet dækker det hele, bliver det svært at se, hvad der faktisk er galt, og hvem der kan gøre noget ved det. Det vigtigste først: Du behøver ikke vide, om det er stress, for at sige noget. Du kan få hjælp og tage arbejdet op uden at finde den rigtige etiket først. Dette paper skelner mellem fire ord — travlhed, stress, udbrændthed og sygdom — så du ved, hvem der kan hjælpe med hvad.</div>
+  <div class="pc-author">Af Thomas Friisnæs · executive coach · 22+ år · friisnaes.com · Version 16. oktober 2026</div>
+</div>
+
+<header class="wp-header">
+  <div class="container wp-header-inner">
+    <div class="wp-meta">
+      <span class="wp-badge">Før det knækker</span>
+      <span class="wp-series">Del 1: Sandheden om presset · Paper 02 af 12</span>
+      <span class="wp-readtime">ca. 15 min læsning</span>
+    </div>
+    <h1>Travlhed er <em>ikke stress</em></h1>
+    <p class="wp-subtitle">“Stress” bruges om alt fra en travl uge til en sygemelding. Når ordet dækker det hele, bliver det svært at se, hvad der faktisk er galt, og hvem der kan gøre noget ved det. Det vigtigste først: Du behøver ikke vide, om det er stress, for at sige noget. Du kan få hjælp og tage arbejdet op uden at finde den rigtige etiket først. Dette paper skelner mellem fire ord — travlhed, stress, udbrændthed og sygdom — så du ved, hvem der kan hjælpe med hvad.</p>
+    <div class="wp-divider"></div>
+    <p class="wp-author">Af <strong>Thomas Friisnæs</strong> · executive coach · 22+ år</p>
+  </div>
+</header>
+
+<nav class="wp-toc" aria-label="Indholdsfortegnelse">
+  <div class="container">
+    <div class="wp-toc-label">Indholdsfortegnelse</div>
+    <ol><li><a href="#s01">Fire ord, der bliver blandet sammen</a></li><li><a href="#s02">Casen: Sara har travlt</a></li><li><a href="#s03">Travlhed: et tempo i arbejdet</a></li><li><a href="#s04">Stress: en tilstand, du mærker</a></li><li><a href="#s05">Udbrændthed: et arbejdsrelateret fænomen</a></li><li><a href="#s06">Sygdom: lægens vurdering</a></li><li><a href="#s07">Værktøjet: Fire begreber — hvem kan hjælpe med hvad?</a></li><li><a href="#s08">Hvad du kan sige på arbejdet</a></li><li><a href="#s09">Casen: Sara, igen</a></li><li><a href="#roller">Til hver rolle</a></li><li><a href="#oevelse">Øvelse: Tempo eller tilstand?</a></li><li><a href="#konkret">Gør det konkret</a></li><li><a href="#kilder">Evidens og kilder</a></li></ol>
+  </div>
+</nav>
+
+<main class="wp-body">
+<article>
+
+<section class="section first" id="s01">
+  <div class="container">
+    <div class="fdk-sechead"><div class="section-label">01</div>
+    <h2>Fire ord, der bliver blandet sammen</h2></div>
+<p>Når alt kaldes stress, sker der to ting. En travl periode bliver gjort til et helbredsproblem, selv om den måske bare kræver en prioritering. Og et menneske, der har det rigtig skidt, bliver mødt med “det er jo bare travlt”, selv om der er brug for mere.</p><p>De fire ord betyder noget forskelligt:</p><ul>
+<li><strong>Stress:</strong> WHO beskriver stress som en tilstand af bekymring eller mental spænding, der skyldes en vanskelig situation. Alle oplever stress i en vis grad, og lidt stress kan hjælpe os med at klare dagens opgaver (WHO 2026).</li>
+<li><strong>Stress er ikke i sig selv en sygdom:</strong> Lægehåndbogen beskriver stress som en reaktion, der opstår, når man forsøger at håndtere krav, der kræver flere ressourcer, end man har til rådighed. Tilstanden er ikke i sig selv en sygdom, men en reaktion på belastning. Kortvarig stress er naturlig og opstår typisk under akut pres. Langvarig stress øger risikoen for at udvikle eller forværre både fysiske og psykiske sygdomme (Petersen og Kjeldsen 2025).</li>
+<li><strong>Udbrændthed:</strong> WHO har beskrevet udbrændthed i sin sygdomsklassifikation ICD-11 som et arbejdsrelateret fænomen. Det er ikke klassificeret som en medicinsk tilstand (WHO 2019).</li>
+<li><strong>Travlhed:</strong> Ordet findes ikke i nogen klassifikation. Serien bruger det som en praktisk betegnelse for arbejdets tempo, ikke som en faglig afgrænsning.</li>
+</ul><p class="fdk-takeaway"><strong>Hvad det betyder:</strong> De fire ord hænger sammen, men de er ikke det samme. Travlhed siger noget om arbejdet. Stress siger noget om, hvordan du har det. Udbrændthed er et begreb om arbejdslivet. Sygdom er en lægelig vurdering. Hvert ord peger på noget forskelligt, man kan gøre — og på forskellige mennesker, der kan hjælpe. Travlhed og stress er hverken det samme eller hinandens modsætninger: Man kan have travlt uden at være stresset, man kan være stresset uden at have travlt, og man kan have begge dele på én gang.</p><p class="pull-quote">Travlhed er et tempo. Stress er en tilstand.</p>
+  </div>
+</section>
+
+<section class="section" id="s02">
+  <div class="container">
+    <div class="fdk-sechead"><div class="section-label">02 — Casen</div>
+    <h2>Sara har travlt</h2></div>
+<p class="fdk-note"><em>Casen er sammensat af typiske forløb og handler ikke om bestemte personer.</em></p><p>Sara er projektleder i en servicevirksomhed med 180 ansatte. Hendes projekt skal lanceres om seks uger. Kalenderen er fuld fra morgen til eftermiddag, og indbakken vokser hurtigere, end hun kan tømme den.</p><p>Hun kan egentlig godt lide det. Projektet er hendes, og det går fremad. Men en kollega siger en dag ved kaffemaskinen: “Du ser presset ud. Er du ikke ved at gå ned med stress?”</p><p>Sara ved det ikke. Hun sover nogenlunde. Hun har stadig lyst til arbejdet. Men hun har lagt mærke til, at hun tænker på projektet, også når hun går tur om aftenen. Og hun kan ikke huske, hvornår hun sidst havde en hel weekend uden at åbne mailen.</p><p>Er det stress? Eller er det bare travlt?</p>
+  </div>
+</section>
+
+<section class="section" id="s03">
+  <div class="container">
+    <div class="fdk-sechead"><div class="section-label">03</div>
+    <h2>Travlhed: et tempo i arbejdet</h2></div>
+<p>Travlhed beskriver arbejdet: Der er meget at nå på kort tid. Mange kender travle perioder, der er til at bære, og som slutter igen.</p><p>Bekendtgørelsen om psykisk arbejdsmiljø bruger ikke ordet travlhed. Den taler om stor arbejdsmængde og tidspres og definerer det sådan:</p><ul>
+<li>Der er ubalance mellem det arbejde, der skal udføres, og den tid, der er til rådighed til at udføre arbejdet, så der arbejdes intensivt, herunder i højt tempo eller uden pauser til restitution, eller så der arbejdes mange timer, som kan påvirke muligheden for restitution (BEK nr. 605/2026, § 14, stk. 1).</li>
+<li>Stor arbejdsmængde og tidspres kan indebære en risiko for sikkerhed eller sundhed (§ 14, stk. 2).</li>
+<li>Arbejdet skal planlægges, tilrettelægges og udføres, så det er fuldt forsvarligt på kort og lang sigt i forhold til stor arbejdsmængde og tidspres (§ 13).</li>
+<li>Når det vurderes, om der er en risiko, skal der især lægges vægt på omfanget, herunder hvor længe det varer, på karakteren af arbejdsmængden og tidspresset og på de forebyggende tiltag (§ 15, stk. 1).</li>
+</ul><p>To ting er værd at hæfte sig ved. For det første er travlhed en betingelse i arbejdet, ikke en egenskab ved personen. Det er arbejdsgiveren, der skal sørge for, at den er forsvarlig. For det andet lægger reglerne vægt på, hvor længe det varer, og om der er pauser til restitution. Det er ikke kun mængden, der tæller.</p><p class="fdk-note"><em>Afsnittet er en praktisk gennemgang af reglerne, ikke juridisk rådgivning. Konkrete spørgsmål kan rettes til Arbejdstilsynet, din faglige organisation eller din arbejdsgiverorganisation.</em></p><p>Seriens tre opmærksomhedspunkter peger samme vej. Travlhed bliver et opmærksomhedspunkt, når det er <em>For meget</em> (kravene passer ikke til tid, ressourcer og indflydelse), <em>For længe</em> (perioden slutter ikke, og der er ingen restitution) eller <em>For alene</em> (der er ingen at dele presset med). Koblingen er seriens, ikke lovens.</p>
+  </div>
+</section>
+
+<section class="section" id="s04">
+  <div class="container">
+    <div class="fdk-sechead"><div class="section-label">04</div>
+    <h2>Stress: en tilstand, du mærker</h2></div>
+<p>Stress beskriver ikke kalenderen. Det beskriver, hvordan du har det. Reaktionen opleves af dig, men arbejdspladsens ansvar for at forebygge belastningen fortsætter.</p><p>Derfor kan man ikke aflæse stress af tempoet. To kolleger med den samme opgavemængde kan have det vidt forskelligt. Den samme person kan bære et højt tempo i én periode og ikke i en anden. Det kan afhænge af, hvor længe det har stået på, hvilken støtte der er, og hvad der i øvrigt sker i livet. Det er ikke et spørgsmål om at være stærk eller svag.</p><p>Spørgsmålet “er det stress?” har derfor to halvdele:</p><ol type="1">
+<li><strong>Hvordan er arbejdet?</strong> Hvor højt er tempoet, hvor længe har det stået på, og hvem deler du det med? Det kan du tale om på arbejdet, og det er arbejdspladsens ansvar at gøre noget ved.</li>
+<li><strong>Hvordan har du det?</strong> Det er din sag, og du bestemmer selv, hvad du fortæller om det. Er du bekymret for, hvordan du har det, kan du altid kontakte din læge, samtidig med at arbejdet ændres.</li>
+</ol><p>Serien bruger ordet <em>presset</em> om arbejdets betingelser. Du må beskrive din egen oplevelse med dine egne ord. Det, serien advarer imod, er at sætte etiketter på andre.</p>
+  </div>
+</section>
+
+<section class="section" id="s05">
+  <div class="container">
+    <div class="fdk-sechead"><div class="section-label">05</div>
+    <h2>Udbrændthed: et arbejdsrelateret fænomen</h2></div>
+<p>Udbrændthed bruges ofte som et stærkere ord for stress. WHO bruger det mere præcist.</p><p>I ICD-11 beskrives udbrændthed som et syndrom, der forstås som et resultat af kronisk stress på arbejdspladsen, som ikke er blevet håndteret med succes. Det har tre kendetegn: en følelse af at være drænet for energi eller udmattet, øget mental afstand til arbejdet eller negative og kyniske følelser om det, og nedsat faglig effektivitet. Begrebet gælder kun arbejdslivet og skal ikke bruges om andre dele af livet. Udbrændthed er ikke klassificeret som en medicinsk tilstand. Det står i det kapitel, der handler om faktorer, som påvirker helbredet eller kontakten med sundhedsvæsenet (WHO 2019). Lægehåndbogen beskriver også udbrændthed som en reaktion på langvarig psykosocial belastning i arbejdslivet (Petersen og Kjeldsen 2025).</p><p>Tre ting følger af det:</p><ul>
+<li><strong>I ICD-11 er udbrændthed klassificeret som et arbejdsrelateret fænomen, ikke som en medicinsk tilstand.</strong> De tre kendetegn kan ikke afgøre en diagnose. At genkende sin egen oplevelse i dem er ikke forkert, men det er en læge, der kan vurdere helbredet.</li>
+<li><strong>Ordet handler om arbejdet og om tid.</strong> Det forudsætter stress på arbejdspladsen, som har stået på længe.</li>
+<li><strong>“Ikke håndteret” er ikke en anklage mod den enkelte.</strong> Definitionen siger ikke, hvem der skulle have håndteret det. Serien læser den sådan, at håndteringen aldrig kan ligge hos medarbejderen alene. Ansvaret for arbejdsmiljøet ligger hos arbejdsgiveren (Paper 11).</li>
+</ul>
+  </div>
+</section>
+
+<section class="section" id="s06">
+  <div class="container">
+    <div class="fdk-sechead"><div class="section-label">06</div>
+    <h2>Sygdom: lægens vurdering</h2></div>
+<p>Om der er tale om sygdom, og om der er brug for behandling, er to lægelige vurderinger. Læger kan i den forbindelse bruge diagnoser som tilpasningsreaktion og belastningsreaktion (Petersen og Kjeldsen 2025). Det er lægen, der vurderer det, sammen med dig. Ikke dig selv alene, ikke din leder, ikke HR og ikke dette paper.</p><p>Serien vurderer aldrig helbred og giver ingen behandlingsråd. Grænserne er faste:</p><ul>
+<li>Har du vedvarende søvnproblemer, kan du ikke koble af, eller har du det dårligt, så kontakt din egen læge.</li>
+<li>Er der akut fare, så ring 112.</li>
+</ul><p>Hvis en sygemelding bliver nødvendig, er det ikke et nederlag for nogen. Hvordan den første samtale med lederen kan gå, og hvordan vejen tilbage kan se ud, handler Paper 08 og 09 om.</p>
+  </div>
+</section>
+
+<section class="section" id="s07">
+  <div class="container">
+    <div class="fdk-sechead"><div class="section-label">07 — Værktøjet</div>
+    <h2>Fire begreber — hvem kan hjælpe med hvad?</h2></div>
+<p>Brug tabellen som samtalestøtte, når du skal finde ud af, hvad du taler om, og med hvem. Ansvarene overlapper. Arbejdsgiverens ansvar for arbejdets betingelser gælder i alle fire rækker.</p><div class="fdk-tablewrap"><table class="sig-table fdk-table">
+
+<thead>
+<tr class="header">
+<th>Ord</th>
+<th>Hvad er det?</th>
+<th>Hvem vurderer det?</th>
+<th>Hvad gør du?</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td data-label="Ord"><strong>Travlhed</strong></td>
+<td data-label="Hvad er det?">Et tempo i arbejdet: meget at nå på kort tid. Beskriver arbejdet, ikke dig.</td>
+<td data-label="Hvem vurderer det?">Du og din leder kan se det i opgaverne. Arbejdsgiveren skal sikre, at arbejdsmængde og tidspres er forsvarligt.</td>
+<td data-label="Hvad gør du?">Tal med din leder om, hvad der skal nås, hvad der kan vente, og hvornår perioden slutter.</td>
+</tr>
+<tr class="even">
+<td data-label="Ord"><strong>Stress</strong></td>
+<td data-label="Hvad er det?">En tilstand: en reaktion på belastning. Ikke i sig selv en sygdom.</td>
+<td data-label="Hvem vurderer det?">Du mærker det selv. Ingen kan aflæse det af dit tempo, og din leder skal ikke vurdere dit helbred.</td>
+<td data-label="Hvad gør du?">Sig til om arbejdet: til din leder, arbejdsmiljørepræsentanten, tillidsrepræsentanten eller HR. Er du bekymret, så kontakt din egen læge.</td>
+</tr>
+<tr class="odd">
+<td data-label="Ord"><strong>Udbrændthed</strong></td>
+<td data-label="Hvad er det?">Et arbejdsrelateret fænomen efter kronisk stress på arbejdet, som ikke er blevet håndteret. Ikke en medicinsk tilstand.</td>
+<td data-label="Hvem vurderer det?">Du kan genkende din oplevelse i beskrivelsen, men kendetegnene kan ikke alene afgøre, om der er tale om sygdom. Tal med din læge, hvis du er bekymret.</td>
+<td data-label="Hvad gør du?">Kontakt din egen læge. Arbejdets betingelser skal ændres, og det er arbejdsgiverens ansvar.</td>
+</tr>
+<tr class="even">
+<td data-label="Ord"><strong>Sygdom</strong></td>
+<td data-label="Hvad er det?">En helbredstilstand, som en læge vurderer og eventuelt behandler.</td>
+<td data-label="Hvem vurderer det?">Lægen, sammen med dig.</td>
+<td data-label="Hvad gør du?">Kontakt din egen læge. Er der akut fare, så ring 112. Aftal tilpasninger i arbejdet med din arbejdsplads.</td>
+</tr>
+</tbody>
+</table></div><p>Tabellen er ikke en trappe, hvor det ene trin fører til det næste. Travlhed bliver ikke automatisk til stress. Men vedvarende pres uden restitution og støtte er netop det, der er værd at tage alvorligt, før det bliver til mere. Afslut altid samtalen med et fælles resultat: hvad ændres, hvem beslutter det, og hvornår følger I op?</p>
+  </div>
+</section>
+
+<section class="section" id="s08">
+  <div class="container">
+    <div class="fdk-sechead"><div class="section-label">08</div>
+    <h2>Hvad du kan sige på arbejdet</h2></div>
+<p>Du behøver ikke vide, om det er stress, for at sige noget. Du kan tale om arbejdet. Det er der, arbejdspladsen kan gøre noget.</p><p>Tre sætninger, der handler om betingelserne og ikke om dit helbred:</p><ul>
+<li><strong>For meget:</strong> “Jeg har mere, end jeg kan nå til fristen. Hvad skal vente?”</li>
+<li><strong>For længe:</strong> “Den travle periode har varet længere, end vi regnede med. Hvornår slutter den?”</li>
+<li><strong>For alene:</strong> “Jeg har brug for nogen at sparre med om den her del af projektet.”</li>
+</ul><p><strong>Hvis svaret er “det hele er vigtigt”:</strong> Spørg, hvilken leverance der skal ændres, hvis tiden ikke rækker: en frist, et omfang eller en kvalitet. Har din leder ikke mandat til at beslutte det, er det lederens opgave at tage beslutningen videre og aftale en midlertidig prioritering med dig, indtil der er et svar (Paper 04 og 11).</p><p>Du bestemmer selv, hvad du fortæller om dit helbred. Er din leder en del af problemet, kan du gå til arbejdsmiljørepræsentanten, tillidsrepræsentanten eller HR.</p><p>“Sig det tidligt” er en invitation, aldrig en anklage. Ansvaret for, at arbejdet er forsvarligt, ligger hos arbejdsgiveren, også hvis du ikke har sagt noget. Har du ikke sagt det tidligt, er spørgsmålet ikke “hvorfor sagde du ikke noget?”, men “hvad gør vi nu?”.</p>
+  </div>
+</section>
+
+<section class="section" id="s09">
+  <div class="container">
+    <div class="fdk-sechead"><div class="section-label">09 — Casen</div>
+    <h2>Sara, igen</h2></div>
+<p>Sara tog tabellen frem en fredag eftermiddag.</p><p><em>Travlhed:</em> Ja. Tempoet er højt, og der er seks uger til lancering. <em>Stress:</em> Det ved hun ikke, og hun behøver ikke at vide det for at gøre noget. Hun noterer, at det, hun kan mærke, er værd at holde øje med. Bliver hun bekymret, taler hun med sin læge. <em>Udbrændthed og sygdom:</em> Hun må godt sige, at hun føler sig brændt ud, hvis det er sådan, det føles. Om det er sygdom, er en vurdering, hun kan få hos sin læge.</p><p>Det, hun kan gøre noget ved, er arbejdet. Hun booker 20 minutter med Mikkel, sin leder, og siger: “Tempoet er højt, og det bliver ved frem til lanceringen. Kan vi aftale, hvad der kan vente, og hvornår vi ser på det igen?”</p><p>Mikkel spørger ikke, om hun er stresset. Han spørger, hvad der fylder mest. De aftaler, at en intern rapport venter til efter lanceringen, at Sara ikke svarer på mails i weekenderne frem til lanceringen, og at de tager en ny snak om to uger. Letter presset ikke, siger hun til før.</p><p>Mikkel tager også sin del. Han skriver til projektets interessenter, at Sara ikke svarer i weekenderne frem til lanceringen, og at henvendelser, der ikke kan vente, går til ham. Så er grænsen ikke Saras at forsvare alene.</p><p>Det er en god start. Men to uger senere får Saras projekt nye krav, uden at noget andet bliver taget af hendes bord. Det handler Paper 03 om.</p>
+  </div>
+</section>
+
+<section class="section" id="roller">
+  <div class="container">
+    <div class="fdk-sechead"><div class="section-label">Til hver rolle</div>
+    <h2>Hvad du kan gøre</h2></div>
+    <div class="fdk-roles"><div class="fdk-role"><div class="fdk-role-h">Til dig som medarbejder</div><ul>
+<li>Du behøver ikke vide, om det er stress, for at sige noget om arbejdet.</li>
+<li>Du må beskrive, hvordan du har det, med dine egne ord. Sæt ikke diagnoser på dine kolleger.</li>
+<li>Spørg, hvornår en travl periode slutter, og hvad der kan vente imens.</li>
+</ul></div><div class="fdk-role"><div class="fdk-role-h">Til dig som leder</div><ul>
+<li>Spørg til arbejdet, ikke til diagnoser. Et konkret spørgsmål som “Hvad fylder mest?” åbner ofte mere end “Er du stresset?”. Lad medarbejderen beskrive sin oplevelse med egne ord, og tag den alvorligt uden at bekræfte eller afvise en diagnose.</li>
+<li>Giv en travl periode en slutdato og en plan for, hvad der venter.</li>
+<li>Du skal ikke vurdere helbred, men du kan opfordre til at kontakte egen læge.</li>
+</ul></div><div class="fdk-role"><div class="fdk-role-h">Til dig i HR</div><ul>
+<li>Brug ordene ens i virksomhedens politikker og kommunikation: <em>presset</em> og <em>travlhed</em> om arbejdets betingelser, <em>stress</em> om en tilstand. Medarbejdernes egne ord om deres oplevelse skal ikke rettes.</li>
+<li>Sørg for, at alle kender vejen uden om nærmeste leder.</li>
+</ul></div></div>
+  </div>
+</section>
+
+<section class="section" id="oevelse">
+  <div class="container">
+    <div class="exercise-box fdk-ex">
+      <div class="fdk-sechead"><div class="ex-tag">Øvelse</div>
+      <h3>Tempo eller tilstand?</h3></div>
+<p>Øvelsen handler om arbejdet. Den kan ikke vise, om du er stresset, og den erstatter ikke en samtale med din læge.</p><ol type="1">
+<li>Hvad skal jeg nå, og til hvornår?</li>
+<li>Hvornår slutter den travle periode, og er det aftalt med nogen?</li>
+<li>Hvornår havde jeg sidst fri, uden at arbejdet fulgte med?</li>
+<li>Hvem kan jeg tale med om opgaverne?</li>
+<li>Hvad vil jeg sige til min leder om arbejdet i denne uge?</li>
+</ol>
+    </div>
+  </div>
+</section>
+
+<section class="section" id="konkret">
+  <div class="container">
+    <div class="fdk-sechead"><div class="section-label">Gør det konkret</div>
+    <h2>Dit næste skridt</h2></div>
+<p>Book en kort samtale med din leder i denne uge om tempoet: hvad der skal nås, hvad der kan vente, hvem der beslutter det, og hvornår I ser på det igen. Er din leder en del af problemet, så tag samtalen med arbejdsmiljørepræsentanten, tillidsrepræsentanten eller HR.</p>
+    <div class="commit-box" id="commit">
+      <div class="commit-head"><span class="ch-paper">Min aftale</span><span class="ch-status" id="commitStatus">Ikke gennemført endnu</span></div>
+      <label for="commitText">Jeg taler med … om tempoet i mit arbejde senest …</label>
+      <textarea id="commitText" placeholder="Skriv dit næste skridt og en dato"></textarea>
+      <div class="commit-actions">
+        <button class="commit-btn primary" type="button" onclick="saveCommit()">Gem dit næste skridt</button>
+        <button class="commit-btn ghost" type="button" onclick="markDone()">Markér paper som læst</button>
+        <span class="commit-saved" id="commitSaved" aria-live="polite">✓ Gemt i din browser</span>
+      </div>
+      <p class="fdk-privacy">Det, du skriver, gemmes kun i din egen browser på denne enhed. Intet sendes eller gemmes andre steder.</p>
+      <div class="commit-progress">
+        <div class="cp-label"><span>Din læsning af serien</span><span id="cpCount">0 af 12 læst</span></div>
+        <div class="cp-track" id="cpTrack" role="progressbar" aria-valuemin="0" aria-valuemax="12" aria-valuenow="0"><div class="cp-fill" id="cpFill"></div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="section" id="naeste">
+  <div class="container">
+    <div class="section-label">Næste i serien</div>
+    <div class="next-grid"><a class="next-card" href="03-krav-uden-kontrol.html"><div class="nc-tag">Næste · Paper 03</div><div class="nc-text"><strong>Krav uden kontrol</strong> — når kravene vokser, men indflydelsen ikke følger med.</div></a><a class="next-card" href="index.html"><div class="nc-tag">Serien</div><div class="nc-text"><strong>Før det knækker</strong> — alle tolv papers samlet ét sted.</div></a></div>
+    
+  </div>
+</section>
+
+</article>
+</main>
+
+<section class="sources-block" id="kilder" aria-label="Kilder">
+  <div class="container">
+    <div class="sb-label">Evidens og kilder</div>
+    <div class="fdk-sources"><p>Paperet bygger på WHO’s beskrivelser af stress og udbrændthed, Lægehåndbogens afgrænsning af stress og stressrelaterede tilstande og dansk arbejdsmiljøregulering. Skelnen mellem de fire ord og tabellen i afsnit 07 er forfatterens praksissyntese. Paperet stiller ingen diagnoser og giver ingen behandlingsråd.</p><ul>
+<li>World Health Organization (2019). <em>Burn-out an “occupational phenomenon”: International Classification of Diseases</em>. Nyhed, 28. maj 2019. who.int</li>
+<li>World Health Organization (2026). <em>Stress</em>. Spørgsmål og svar, who.int, 30. marts 2026.</li>
+<li>Petersen, G. U. L. og Kjeldsen, H. C. (2025). Arbejdsrelateret stress, tilpasningsreaktion, belastningsreaktion og udbrændthed. <em>Lægehåndbogen</em>, sundhed.dk. Opdateret 30. oktober 2025.</li>
+<li>Bekendtgørelse om psykisk arbejdsmiljø, BEK nr. 605 af 29. juni 2026, §§ 13–15.</li>
+</ul></div>
+    <p class="fdk-author"><strong>Om forfatteren:</strong> <em>Thomas Friisnæs er executive coach og forfatter til flere bøger og paper-serier om ledelse, struktur og de samtaler, der bliver udskudt. friisnaes.com</em></p>
+  </div>
+</section>
+
+<section class="wp-collection">
+  <div class="container">
+    <div class="collection-label">Før det knækker — serien</div>
+    <h2 class="collection-title">Forebyg og håndtér stress på arbejdet — en praktisk guide til medarbejdere, ledere og HR</h2>
+    <p class="collection-intro">Tolv papers om at forebygge og håndtere stress på arbejdet, før det bliver en sygemelding. Bygget op om tre opmærksomhedspunkter: For meget. For længe. For alene.</p>
+    <div class="collection-part"><div class="cpart-head"><span class="cpart-num">Del 1</span><span class="cpart-name">Sandheden om presset</span></div><p class="cpart-desc">Hvad tallene måler, og hvad stress er og ikke er.</p><ol class="cpart-papers"><li data-n="01"><a href="01-en-million-eller-seks-procent.html">En million eller seks procent?</a></li><li data-n="02"><span class="current">Travlhed er ikke stress — du læser dette</span></li></ol></div><div class="collection-part"><div class="cpart-head"><span class="cpart-num">Del 2</span><span class="cpart-name">For meget</span></div><p class="cpart-desc">Krav i forhold til tid, ressourcer og indflydelse.</p><ol class="cpart-papers"><li data-n="03"><a href="03-krav-uden-kontrol.html">Krav uden kontrol</a></li><li data-n="04"><a href="04-uklare-krav-er-ogsaa-krav.html">Uklare krav er også krav</a></li></ol></div><div class="collection-part"><div class="cpart-head"><span class="cpart-num">Del 3</span><span class="cpart-name">For længe</span></div><p class="cpart-desc">Restitution, frakobling og det, ledelsen belønner.</p><ol class="cpart-papers"><li data-n="05"><a href="05-arbejdsdagen-der-aldrig-slutter.html">Arbejdsdagen, der aldrig slutter</a></li><li data-n="06"><a href="06-frakoblingsparadokset.html">Frakoblingsparadokset</a></li></ol></div><div class="collection-part"><div class="cpart-head"><span class="cpart-num">Del 4</span><span class="cpart-name">For alene</span></div><p class="cpart-desc">Anerkendelse, den første samtale og vejen tilbage.</p><ol class="cpart-papers"><li data-n="07"><a href="07-naar-indsatsen-ikke-bliver-set.html">Når indsatsen ikke bliver set</a></li><li data-n="08"><a href="08-den-foerste-samtale.html">Den første samtale</a></li><li data-n="09"><a href="09-overblik-foer-overskud.html">Overblik før overskud</a></li></ol></div><div class="collection-part"><div class="cpart-head"><span class="cpart-num">Del 5</span><span class="cpart-name">Systemet</span></div><p class="cpart-desc">Økonomien, ansvaret og rammerne.</p><ol class="cpart-papers"><li data-n="10"><a href="10-regnestykket.html">Regnestykket</a></li><li data-n="11"><a href="11-ansvar-mandat-og-rammer.html">Ansvar, mandat og rammer</a></li></ol></div><div class="collection-part"><div class="cpart-head"><span class="cpart-num">Finale</span><span class="cpart-name">Planen</span></div><p class="cpart-desc">Én plan for de næste 90 dage, én for hver rolle.</p><ol class="cpart-papers"><li data-n="12"><a href="12-doser-afbryd-forbind.html">Dosér. Afbryd. Forbind.</a></li></ol></div>
+  </div>
+</section>
+
+<section class="pdf-cta">
+  <div class="container">
+    <div class="pdf-cta-label">Tag paperet med dig</div>
+    <div class="pdf-cta-title">Gem som PDF</div>
+    <div class="pdf-cta-sub">Hele paperet i A4, klar til at læse, gemme eller tage med til næste samtale.</div>
+    <div class="pdf-btn-row">
+      <button class="pdf-btn primary" type="button" onclick="friisnaesPdf(false)">Gem som PDF</button>
+      <button class="pdf-btn ghost" type="button" onclick="friisnaesPdf(true)">Printvenlig PDF</button>
+    </div>
+    <div class="pdf-hint">Åbner din browsers udskriv-dialog — vælg “Gem som PDF” som destination.</div>
+  </div>
+</section>
+
+<section class="read-also">
+  <div class="container">
+    <h2>Læs videre</h2>
+    <a href="01-en-million-eller-seks-procent.html"><span class="ra-tag">Forrige · Paper 01</span><span class="ra-title">En million eller seks procent?</span></a><a href="03-krav-uden-kontrol.html"><span class="ra-tag">Næste · Paper 03</span><span class="ra-title">Krav uden kontrol</span></a><a href="index.html"><span class="ra-tag">Serien</span><span class="ra-title">Før det knækker — alle tolv papers</span></a><a href="/library.html"><span class="ra-tag">Executive Library</span><span class="ra-title">Alle serier og papers</span></a>
+  </div>
+</section>
+
+<footer class="site-footer">
+  <div class="container">
+    <div class="footer-inner">
+      <div>
+        <div class="footer-brand">Friisn&aelig;s</div>
+        <div class="footer-tagline">Karakter · Disciplin · Klarhed</div>
+      </div>
+      <div class="footer-series-info">
+        <div class="series-label">Før det knækker · Del 1: Sandheden om presset · Paper 02 af 12</div>
+        <div class="series-next">Næste: <a href="03-krav-uden-kontrol.html">Krav uden kontrol</a></div>
+        <a href="/library.html">Se Executive Library →</a>
+      </div>
+    </div>
+  </div>
+</footer>
+
+<script>
+
+  var pb = document.getElementById('progressBar');
+  window.addEventListener('scroll', function () {
+    var h = document.documentElement.scrollHeight - window.innerHeight;
+    pb.style.width = (h > 0 ? (window.scrollY / h) * 100 : 0) + '%';
+  }, { passive: true });
+  // Gemmes kun lokalt i læserens egen browser (namespace fdk_). Intet sendes.
+  var LS_C = 'fdk_p' + ('0' + 2).slice(-2) + '_commit', LS_D = 'fdk_done', PAPER_N = 2, TOTAL = 12;
+  (function () { try { var c = localStorage.getItem(LS_C); if (c) document.getElementById('commitText').value = c; renderProgress(); } catch (e) {} })();
+  function saveCommit() { try { localStorage.setItem(LS_C, document.getElementById('commitText').value); var s = document.getElementById('commitSaved'); s.classList.add('show'); setTimeout(function () { s.classList.remove('show'); }, 2000); } catch (e) {} }
+  function markDone() { try { var d = JSON.parse(localStorage.getItem(LS_D) || '[]'); if (d.indexOf(PAPER_N) === -1) d.push(PAPER_N); localStorage.setItem(LS_D, JSON.stringify(d)); renderProgress(); } catch (e) {} }
+  function renderProgress() { try { var d = JSON.parse(localStorage.getItem(LS_D) || '[]'); var k = d.length; document.getElementById('cpCount').textContent = k + ' af ' + TOTAL + ' læst'; document.getElementById('cpFill').style.width = Math.min(100, k / TOTAL * 100) + '%'; document.getElementById('cpTrack').setAttribute('aria-valuenow', k); if (d.indexOf(PAPER_N) !== -1) document.getElementById('commitStatus').textContent = 'Læst ✓'; } catch (e) {} }
+  function friisnaesPdf(econo) {
+    try {
+      if (econo) document.body.classList.add('print-econo');
+      var cleanup = function () { if (econo) document.body.classList.remove('print-econo'); window.removeEventListener('afterprint', cleanup); };
+      window.addEventListener('afterprint', cleanup); window.print(); setTimeout(cleanup, 1500);
+    } catch (e) { window.print(); }
+  }
+
+</script>
+<footer class="fn-legal fn-legal--slim" role="contentinfo">
+  <div class="fn-legal-in">
+    <a href="/" class="fn-legal-brand" aria-label="Friisnæs – forside">Fr<em>ii</em>snæs</a>
+    <nav class="fn-legal-links" aria-label="Sidefod">
+      <a href="/" data-da="Forside" data-en="Home">Forside</a>
+      <a href="/blog.html" data-da="Blogindlæg" data-en="Blog posts">Blogindlæg</a>
+      <a href="/library.html" data-da="Executive Library" data-en="Executive Library">Executive Library</a>
+      <a href="/boeger.html" data-da="Bøger" data-en="Books">Bøger</a>
+      <a href="/#kontakt" data-da="Kontakt" data-en="Contact">Kontakt</a>
+      <a href="/vilkaar.html" data-da="Vilkår, privatliv og ansvar" data-en="Terms, privacy and liability">Vilkår, privatliv og ansvar</a>
+      <a href="/fortryd.html" data-da="Fortryd aftale" data-en="Cancel a purchase">Fortryd aftale</a>
+    </nav>
+    <div class="fn-legal-copy">&copy; 2026 Friisnæs · CVR-nr. 26569346. <span data-da="Alle rettigheder forbeholdes." data-en="All rights reserved.">Alle rettigheder forbeholdes.</span></div>
+  </div>
+</footer>
+</body>
+</html>

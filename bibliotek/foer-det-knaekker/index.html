@@ -1,0 +1,549 @@
+<!DOCTYPE html>
+<html lang="da">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Før det knækker | Thomas Friisnæs</title>
+<meta name="description" content="Forebyg og håndtér stress på arbejdet — en praktisk guide til medarbejdere, ledere og HR">
+<meta name="author" content="Thomas Friisnæs">
+<meta name="robots" content="noindex, nofollow, noarchive, nosnippet, noimageindex">
+<meta name="googlebot" content="noindex, nofollow">
+<meta name="referrer" content="no-referrer">
+<link rel="icon" href="/favicon.ico" sizes="any">
+<link rel="icon" href="/favicon-32.png" type="image/png" sizes="32x32">
+<link rel="apple-touch-icon" href="/favicon-apple.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,500;0,600;0,700;0,800;1,400;1,500;1,600&family=Outfit:wght@200;300;400;500;600;700&display=swap" rel="stylesheet">
+<style>
+
+  :root {
+    --navy: #111111; --navy-mid: #1a1a1a; --navy-light: #222222;
+    --gold: #c0392b; --gold-light: #e74c3c; --gold-pale: #f5f4f0;
+    --cream: #faf7f2; --warm-white: #fafaf8;
+    --text: #111111; --text-mid: #444444; --text-light: #777777;
+    --border: #e8e0d0;
+  }
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  body { font-family: 'Outfit', -apple-system, sans-serif; background: var(--warm-white); color: var(--text); font-size: 17px; line-height: 1.75; font-weight: 300; -webkit-font-smoothing: antialiased; }
+  .container { max-width: 760px; margin: 0 auto; padding: 0 32px; }
+
+  /* PROGRESS BAR */
+  .progress-bar { position: fixed; top: 0; left: 0; height: 3px; background: var(--gold); width: 0; z-index: 100; transition: width 0.1s ease; }
+
+  /* NAV */
+  .site-nav { background: var(--navy); border-bottom: 1px solid rgba(192,57,43,0.14); position: sticky; top: 0; z-index: 50; }
+  .nav-inner { max-width: 1100px; margin: 0 auto; padding: 0 32px; display: flex; align-items: center; justify-content: space-between; height: 62px; }
+  .nav-brand { font-family: 'Playfair Display', Georgia, serif; font-size: 24px; font-weight: 500; color: white; text-decoration: none; }
+  .nav-brand em { font-style: italic; color: var(--gold-light); }
+  .nav-links { display: flex; gap: 26px; align-items: center; }
+  .nav-links a { font-size: 13px; color: rgba(255,255,255,0.72); text-decoration: none; letter-spacing: 0.02em; transition: color 0.2s; }
+  .nav-links a:hover, .nav-links a.active { color: var(--gold-light); }
+  .nav-cta { color: var(--navy) !important; background: var(--gold); padding: 8px 16px; border-radius: 2px; font-weight: 500; }
+  .nav-cta:hover { background: var(--gold-light); color: var(--navy) !important; }
+  .nav-toggle { display: none; }
+  .nav-nd { position: relative; display: inline-flex; align-items: center; }
+  .nav-nd-t { display: inline-flex; align-items: center; gap: 4px; cursor: default; }
+  .nav-nd-c { font-size: 9px; opacity: .7; transition: transform .2s; }
+  .nav-nd:hover .nav-nd-c { transform: rotate(180deg); }
+  .nav-nd-m { position: absolute; top: 100%; left: 50%; transform: translateX(-50%) translateY(6px); background: var(--navy-mid); border: 1px solid rgba(192,57,43,0.18); padding: 6px 0; min-width: 180px; opacity: 0; visibility: hidden; transition: all .2s; z-index: 60; display: flex; flex-direction: column; }
+  .nav-nd:hover .nav-nd-m { opacity: 1; visibility: visible; transform: translateX(-50%) translateY(2px); }
+  .nav-nd-m a { padding: 9px 18px !important; font-size: 12.5px; white-space: nowrap; }
+  @media (max-width: 780px) {
+    .nav-links { display: none; }
+    .nav-links.open { display: flex; position: absolute; top: 62px; left: 0; right: 0; background: var(--navy); flex-direction: column; gap: 0; padding: 8px 0; border-bottom: 1px solid rgba(192,57,43,0.14); }
+    .nav-links.open a { padding: 12px 32px; }
+    .nav-toggle { display: block; background: none; border: none; color: white; font-size: 22px; cursor: pointer; padding: 4px 8px; }
+    .nav-nd { flex-direction: column; align-items: flex-start; width: 100%; }
+    .nav-nd-m { position: static; transform: none; opacity: 1; visibility: visible; background: none; border: none; padding: 0 0 0 16px; min-width: 0; }
+    .nav-nd-c { display: none; }
+  }
+
+  /* ARTICLE HEADER */
+  .wp-header { background: var(--navy); color: white; padding: 60px 0 46px; position: relative; overflow: hidden; }
+  .wp-header::before { content: ''; position: absolute; top: -140px; right: -120px; width: 460px; height: 460px; border-radius: 50%; border: 1px solid rgba(192,57,43,0.10); pointer-events: none; }
+  .wp-header-inner { position: relative; z-index: 1; }
+  .wp-meta { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; font-size: 11px; letter-spacing: 0.14em; text-transform: uppercase; margin-bottom: 26px; }
+  .wp-badge { color: var(--navy); background: var(--gold); padding: 4px 11px; border-radius: 2px; font-weight: 600; }
+  .wp-series { color: rgba(255,255,255,0.6); font-weight: 500; }
+  .wp-readtime { color: rgba(255,255,255,0.45); font-weight: 400; }
+  .wp-header h1 { font-family: 'Playfair Display', Georgia, serif; font-size: clamp(36px, 5.6vw, 58px); font-weight: 400; line-height: 1.04; letter-spacing: -0.01em; color: white; margin-bottom: 22px; }
+  .wp-header h1 em { font-style: italic; color: var(--gold-light); }
+  .wp-subtitle { font-size: 18px; line-height: 1.7; color: rgba(255,255,255,0.78); max-width: 600px; font-weight: 300; margin-bottom: 30px; }
+  .wp-divider { width: 46px; height: 2px; background: var(--gold); margin-bottom: 22px; }
+  .wp-author { font-size: 14px; color: rgba(255,255,255,0.62); line-height: 1.7; font-weight: 300; }
+  .wp-author strong { color: white; font-weight: 500; }
+
+  /* TOC */
+  .wp-toc { background: var(--cream); border-bottom: 1px solid var(--border); padding: 34px 0; }
+  .wp-toc-label { font-size: 10px; letter-spacing: 0.2em; text-transform: uppercase; color: var(--gold); font-weight: 600; margin-bottom: 18px; }
+  .wp-toc ol { list-style: none; counter-reset: toc; columns: 2; column-gap: 40px; }
+  .wp-toc li { counter-increment: toc; break-inside: avoid; margin-bottom: 9px; }
+  .wp-toc a { display: flex; gap: 11px; text-decoration: none; color: var(--text-mid); font-size: 14.5px; line-height: 1.45; transition: color 0.2s; }
+  .wp-toc a::before { content: counter(toc, decimal-leading-zero); color: var(--gold); font-size: 11px; font-weight: 600; padding-top: 2px; min-width: 20px; }
+  .wp-toc a:hover { color: var(--gold); }
+  @media (max-width: 600px) { .wp-toc ol { columns: 1; } }
+
+  /* BODY */
+  main.wp-body { padding: 8px 0 0; }
+  .section { padding: 46px 0 4px; }
+  .section-label { font-size: 11px; letter-spacing: 0.16em; text-transform: uppercase; color: var(--gold); font-weight: 600; margin-bottom: 14px; }
+  .section h2 { font-family: 'Playfair Display', Georgia, serif; font-size: clamp(26px, 4vw, 36px); font-weight: 400; line-height: 1.12; color: var(--navy); margin-bottom: 24px; letter-spacing: -0.005em; }
+  .section h3 { font-family: 'Playfair Display', Georgia, serif; font-size: 25px; font-weight: 500; color: var(--navy); margin: 8px 0 16px; }
+  .section p { font-size: 17.5px; line-height: 1.85; color: var(--text-mid); margin-bottom: 20px; }
+  .section p strong { color: var(--navy); font-weight: 500; }
+  .first p:first-of-type::first-letter { font-family: 'Playfair Display', Georgia, serif; font-size: 62px; line-height: 0.8; float: left; color: var(--gold); margin: 8px 12px 0 0; font-weight: 500; }
+
+  /* PULL QUOTE */
+  .pull-quote { font-family: 'Playfair Display', Georgia, serif; font-size: clamp(21px, 3vw, 27px); font-style: italic; font-weight: 400; color: var(--navy); line-height: 1.4; margin: 34px 0; padding-left: 24px; border-left: 2px solid var(--gold); }
+  .pull-quote cite { display: block; font-family: 'Outfit', sans-serif; font-size: 14px; font-style: normal; color: var(--text-light); margin-top: 12px; letter-spacing: 0.02em; }
+
+  /* RESEARCH NOTE */
+  .research-note { background: var(--cream); border-left: 2px solid var(--border); padding: 16px 22px; margin: 22px 0; font-size: 13.5px; line-height: 1.6; color: var(--text-light); }
+  .research-note strong { color: var(--text-mid); font-weight: 500; }
+
+  /* COST BOX */
+  .cost-box { background: var(--navy); color: white; border-radius: 5px; padding: 40px 38px; margin: 40px 0; }
+  .cost-box .cb-label { font-size: 11px; letter-spacing: 0.16em; text-transform: uppercase; color: var(--gold-light); font-weight: 600; margin-bottom: 24px; }
+  .cost-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 26px 34px; }
+  .cost-item .ci-h { font-family: 'Playfair Display', Georgia, serif; font-size: 18px; color: var(--gold-light); font-weight: 500; margin-bottom: 7px; }
+  .cost-item p { font-size: 14.5px; line-height: 1.6; color: rgba(255,255,255,0.72); margin: 0; font-weight: 300; }
+  @media (max-width: 600px) { .cost-grid { grid-template-columns: 1fr; } }
+
+  /* FRAMEWORK BOX */
+  .framework-box { background: var(--cream); border: 1px solid var(--border); border-radius: 5px; padding: 40px 38px; margin: 34px 0; position: relative; }
+  .framework-box::before { content: ''; position: absolute; top: 0; left: 38px; right: 38px; height: 3px; background: var(--gold); }
+  .fw-label { font-size: 11px; letter-spacing: 0.16em; text-transform: uppercase; color: var(--gold); font-weight: 600; margin-bottom: 6px; }
+  .fw-title { font-family: 'Playfair Display', Georgia, serif; font-size: 27px; font-weight: 500; color: var(--navy); margin-bottom: 8px; }
+  .fw-sub { font-size: 14.5px; color: var(--text-mid); margin-bottom: 28px; font-weight: 300; }
+  .fw-step { display: flex; gap: 20px; padding: 20px 0; border-top: 1px solid var(--border); }
+  .fw-step:first-of-type { border-top: none; }
+  .fw-letter { font-family: 'Playfair Display', Georgia, serif; font-size: 30px; font-weight: 600; color: var(--gold); line-height: 1; min-width: 34px; }
+  .fw-step-body h4 { font-family: 'Playfair Display', Georgia, serif; font-size: 20px; font-weight: 500; color: var(--navy); margin-bottom: 5px; }
+  .fw-step-body p { font-size: 15px; line-height: 1.65; color: var(--text-mid); margin: 0; font-weight: 300; }
+
+  /* SCENARIO */
+  .scenario { background: var(--gold-pale); border-radius: 5px; padding: 26px 30px; margin: 26px 0; }
+  .scenario .sc-label { font-size: 10px; letter-spacing: 0.16em; text-transform: uppercase; color: var(--gold); font-weight: 600; margin-bottom: 14px; }
+  .scenario p { font-size: 16px; line-height: 1.75; color: var(--text-mid); margin: 0; font-style: italic; }
+
+  /* SIGNS LIST */
+  .signs { margin: 22px 0; }
+  .signs .signs-h { font-size: 15px; font-weight: 600; color: var(--navy); margin-bottom: 12px; }
+  .signs ul { list-style: none; }
+  .signs li { position: relative; padding-left: 24px; margin-bottom: 10px; font-size: 15.5px; line-height: 1.6; color: var(--text-mid); }
+  .signs li::before { content: '—'; position: absolute; left: 0; color: var(--gold); }
+
+  /* REFLECTION */
+  .reflection { border-top: 1px solid var(--border); border-bottom: 1px solid var(--border); padding: 20px 0; margin: 26px 0; font-family: 'Playfair Display', Georgia, serif; font-style: italic; font-size: 19px; line-height: 1.5; color: var(--navy); }
+
+  /* EXERCISE */
+  .exercise-box { background: white; border: 1px solid var(--border); border-radius: 5px; padding: 38px 36px; margin: 30px 0; }
+  .ex-tag { display: inline-flex; align-items: center; gap: 8px; font-size: 11px; letter-spacing: 0.1em; text-transform: uppercase; color: var(--gold); font-weight: 600; margin-bottom: 6px; }
+  .ex-meta { font-size: 13.5px; color: var(--text-light); margin-bottom: 22px; }
+  .exercise-box ol { counter-reset: ex; list-style: none; }
+  .exercise-box ol li { counter-increment: ex; position: relative; padding-left: 40px; margin-bottom: 16px; font-size: 15.5px; line-height: 1.65; color: var(--text-mid); }
+  .exercise-box ol li::before { content: counter(ex); position: absolute; left: 0; top: 0; width: 26px; height: 26px; background: var(--navy); color: white; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 13px; font-weight: 500; }
+  .exercise-box ol li strong { color: var(--navy); font-weight: 600; }
+
+  /* MICRO ACTION */
+  .micro-action { background: var(--navy); color: white; border-radius: 5px; padding: 36px 34px; margin: 30px 0; }
+  .micro-action .ma-tag { display: inline-block; font-size: 11px; letter-spacing: 0.12em; text-transform: uppercase; color: var(--navy); background: var(--gold); padding: 4px 11px; border-radius: 2px; font-weight: 600; margin-bottom: 18px; }
+  .micro-action h3 { font-family: 'Playfair Display', Georgia, serif; font-size: 23px; color: white; font-weight: 500; margin-bottom: 14px; }
+  .micro-action p { font-size: 15.5px; line-height: 1.7; color: rgba(255,255,255,0.8); margin-bottom: 14px; font-weight: 300; }
+  .micro-action p:last-child { margin-bottom: 0; }
+  .micro-action strong { color: var(--gold-light); font-weight: 500; }
+
+  /* COMMITMENT */
+  .commit-box { background: var(--cream); border: 1px solid var(--border); border-radius: 5px; padding: 36px 34px; margin: 30px 0; }
+  .commit-head { display: flex; justify-content: space-between; align-items: baseline; flex-wrap: wrap; gap: 8px; margin-bottom: 8px; }
+  .commit-head .ch-paper { font-family: 'Playfair Display', Georgia, serif; font-size: 19px; color: var(--navy); font-weight: 500; }
+  .commit-head .ch-status { font-size: 12px; color: var(--text-light); }
+  .commit-box > p { font-size: 15px; color: var(--text-mid); margin-bottom: 18px; }
+  .commit-box label { display: block; font-size: 13px; font-weight: 600; color: var(--navy); margin-bottom: 8px; }
+  .commit-box textarea { width: 100%; min-height: 74px; border: 1px solid var(--border); border-radius: 3px; padding: 12px 14px; font-family: 'Outfit', sans-serif; font-size: 15px; color: var(--text); resize: vertical; background: white; }
+  .commit-box textarea:focus { outline: 2px solid var(--gold-light); outline-offset: 1px; border-color: var(--gold); }
+  .commit-actions { display: flex; gap: 12px; flex-wrap: wrap; margin-top: 16px; align-items: center; }
+  .commit-btn { font-family: 'Outfit', sans-serif; font-size: 14px; font-weight: 500; padding: 11px 22px; border-radius: 2px; border: none; cursor: pointer; transition: all 0.2s; }
+  .commit-btn.primary { background: var(--navy); color: white; }
+  .commit-btn.primary:hover { background: var(--navy-light); }
+  .commit-btn.ghost { background: transparent; color: var(--navy); border: 1px solid var(--border); }
+  .commit-btn.ghost:hover { border-color: var(--gold); }
+  .commit-saved { font-size: 13px; color: var(--gold); font-weight: 500; opacity: 0; transition: opacity 0.3s; }
+  .commit-saved.show { opacity: 1; }
+  .commit-progress { margin-top: 24px; padding-top: 20px; border-top: 1px solid var(--border); }
+  .cp-label { display: flex; justify-content: space-between; font-size: 13px; color: var(--text-mid); margin-bottom: 8px; }
+  .cp-track { height: 6px; background: var(--border); border-radius: 3px; overflow: hidden; }
+  .cp-fill { height: 100%; width: 0%; background: var(--gold); border-radius: 3px; transition: width 0.4s ease; }
+  .cp-link { display: inline-block; margin-top: 14px; font-size: 13px; color: var(--gold); text-decoration: none; }
+  .cp-link:hover { color: var(--navy); }
+
+  /* FAQ */
+  .faq-item { border-bottom: 1px solid var(--border); }
+  .faq-q { display: flex; justify-content: space-between; align-items: center; gap: 16px; padding: 20px 0; cursor: pointer; font-size: 17px; font-weight: 500; color: var(--navy); list-style: none; }
+  .faq-q::-webkit-details-marker { display: none; }
+  .faq-icon { color: var(--gold); font-size: 20px; transition: transform 0.2s; flex-shrink: 0; }
+  .faq-item[open] .faq-icon { transform: rotate(45deg); }
+  .faq-a { padding: 0 0 22px; font-size: 15.5px; line-height: 1.75; color: var(--text-mid); }
+
+  /* NEXT STEPS */
+  .next-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; margin: 26px 0; }
+  .next-card { background: var(--cream); border: 1px solid var(--border); border-radius: 4px; padding: 22px 24px; text-decoration: none; transition: all 0.2s; }
+  .next-card:hover { border-color: var(--gold); }
+  .next-card .nc-tag { font-size: 10px; letter-spacing: 0.14em; text-transform: uppercase; color: var(--gold); font-weight: 600; margin-bottom: 8px; }
+  .next-card .nc-text { font-size: 14.5px; color: var(--text-mid); line-height: 1.55; }
+  .next-card .nc-text strong { color: var(--navy); font-weight: 600; }
+  @media (max-width: 600px) { .next-grid { grid-template-columns: 1fr; } }
+  .start-btn { display: inline-block; background: var(--navy); color: white; padding: 14px 30px; border-radius: 2px; text-decoration: none; font-size: 15px; font-weight: 500; margin-top: 8px; transition: background 0.2s; }
+  .start-btn:hover { background: var(--navy-light); }
+
+  /* SOURCES */
+  .sources-block { background: var(--cream); border-top: 1px solid var(--border); padding: 44px 0; margin-top: 40px; }
+  .sources-block .sb-label { font-size: 11px; letter-spacing: 0.18em; text-transform: uppercase; color: var(--gold); font-weight: 600; margin-bottom: 20px; }
+  .sources-block ul { list-style: none; }
+  .sources-block li { font-size: 14px; line-height: 1.6; color: var(--text-mid); margin-bottom: 12px; padding-left: 16px; position: relative; }
+  .sources-block li::before { content: '·'; position: absolute; left: 0; color: var(--gold); font-weight: 700; }
+  .sources-block li em { font-style: italic; color: var(--navy); }
+  .sources-block li a { color: var(--gold); text-decoration: none; border-bottom: 1px solid rgba(192,57,43,0.3); }
+  .sources-block li a:hover { border-bottom-color: var(--gold); }
+
+  /* COLLECTION (series overview at bottom) */
+  .wp-collection { background: var(--navy); color: white; padding: 60px 0; position: relative; overflow: hidden; }
+  .collection-label { font-size: 10px; letter-spacing: 0.2em; text-transform: uppercase; color: var(--gold); font-weight: 500; margin-bottom: 14px; }
+  .collection-title { font-family: 'Playfair Display', Georgia, serif; font-size: clamp(26px, 4vw, 34px); font-weight: 400; color: white; margin-bottom: 18px; }
+  .collection-intro { font-size: 15px; color: rgba(255,255,255,0.6); max-width: 580px; line-height: 1.7; margin-bottom: 40px; font-weight: 300; }
+  .collection-part { margin-bottom: 32px; padding-bottom: 32px; border-bottom: 1px solid rgba(255,255,255,0.08); }
+  .collection-part:last-child { border-bottom: none; margin-bottom: 0; padding-bottom: 0; }
+  .cpart-head { display: flex; align-items: baseline; gap: 12px; margin-bottom: 8px; }
+  .cpart-num { font-size: 11px; letter-spacing: 0.16em; text-transform: uppercase; color: var(--gold); font-weight: 500; }
+  .cpart-name { font-family: 'Playfair Display', Georgia, serif; font-size: 22px; color: white; font-weight: 500; }
+  .cpart-desc { font-size: 13.5px; color: rgba(255,255,255,0.5); line-height: 1.6; margin-bottom: 18px; font-weight: 300; }
+  .cpart-papers { list-style: none; counter-reset: cpaper; }
+  .cpart-papers.cont { counter-reset: none; }
+  .cpart-papers li { counter-increment: cpaper; display: flex; gap: 14px; padding: 9px 0; align-items: baseline; }
+  .cpart-papers li::before { content: attr(data-n); font-size: 10px; color: rgba(192,57,43,0.7); font-weight: 500; min-width: 20px; }
+  .cpart-papers a { color: rgba(255,255,255,0.82); text-decoration: none; font-size: 15px; transition: color 0.2s; }
+  .cpart-papers a:hover { color: var(--gold-light); }
+  .cpart-papers .current { color: rgba(255,255,255,0.4); font-size: 15px; }
+
+  /* PDF CTA */
+  .pdf-cta { background: var(--cream); border-top: 1px solid var(--border); padding: 44px 0 56px; }
+  .pdf-cta .container { text-align: center; }
+  .pdf-cta-label { font-size: 11px; letter-spacing: 0.18em; text-transform: uppercase; color: var(--gold); font-weight: 500; margin-bottom: 8px; }
+  .pdf-cta-title { font-family: 'Playfair Display', Georgia, serif; font-size: 26px; color: var(--navy); font-weight: 400; margin-bottom: 6px; }
+  .pdf-cta-sub { font-size: 14px; color: var(--text-mid); margin-bottom: 24px; font-weight: 300; }
+  .pdf-btn-row { display: flex; gap: 14px; justify-content: center; flex-wrap: wrap; }
+  .pdf-btn { display: inline-flex; align-items: center; gap: 9px; padding: 13px 24px; border-radius: 3px; font-family: 'Outfit', sans-serif; font-size: 14px; font-weight: 500; letter-spacing: 0.02em; cursor: pointer; border: 1px solid var(--navy); transition: transform 0.15s ease, box-shadow 0.15s ease, background 0.15s ease; text-decoration: none; }
+  .pdf-btn svg { width: 17px; height: 17px; flex-shrink: 0; }
+  .pdf-btn.primary { background: var(--navy); color: #fff; }
+  .pdf-btn.primary:hover { transform: translateY(-1px); box-shadow: 0 6px 18px rgba(17,17,17,0.22); }
+  .pdf-btn.ghost { background: transparent; color: var(--navy); }
+  .pdf-btn.ghost:hover { background: rgba(17,17,17,0.05); transform: translateY(-1px); }
+  .pdf-hint { font-size: 12px; color: var(--text-light); margin-top: 16px; font-weight: 300; }
+
+  /* READ ALSO + FOOTER */
+  .read-also { padding: 46px 0; }
+  .read-also h2 { font-family: 'Playfair Display', Georgia, serif; font-size: 24px; color: var(--navy); font-weight: 500; margin-bottom: 20px; }
+  .read-also a { display: block; padding: 16px 0; border-top: 1px solid var(--border); text-decoration: none; color: var(--text-mid); }
+  .read-also a .ra-tag { font-size: 10px; letter-spacing: 0.14em; text-transform: uppercase; color: var(--gold); font-weight: 600; display: block; margin-bottom: 5px; }
+  .read-also a .ra-title { font-size: 16px; color: var(--navy); }
+  .read-also a:hover .ra-title { color: var(--gold); }
+
+  .site-footer { background: var(--navy); color: white; padding: 44px 0; }
+  .footer-inner { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 24px; }
+  .footer-brand { font-family: 'Playfair Display', Georgia, serif; font-size: 26px; font-weight: 500; color: white; }
+  .footer-tagline { font-size: 12px; letter-spacing: 0.14em; text-transform: uppercase; color: var(--gold); margin-top: 4px; }
+  .footer-series-info { text-align: right; }
+  .footer-series-info .series-label { font-size: 10px; letter-spacing: 0.16em; text-transform: uppercase; color: rgba(255,255,255,0.45); margin-bottom: 4px; }
+  .footer-series-info .series-next { font-family: 'Playfair Display', Georgia, serif; font-size: 18px; color: white; font-weight: 400; }
+  .footer-series-info a { display: inline-block; margin-top: 10px; font-size: 13px; color: var(--gold-light); text-decoration: none; }
+  @media (max-width: 600px) {
+    .container { padding: 0 22px; }
+    .footer-inner { flex-direction: column; align-items: flex-start; }
+    .footer-series-info { text-align: left; }
+    .first p:first-of-type::first-letter { font-size: 50px; }
+  }
+
+  :focus-visible { outline: 2px solid var(--gold-light); outline-offset: 3px; }
+
+  /* PRINT */
+  .print-only { display: none; }
+  @page { size: A4; margin: 20mm 18mm; }
+  @media print {
+    .progress-bar, .site-nav, .wp-toc, .pdf-cta, .commit-actions, .cp-link, .next-grid, .start-btn, .read-also, .faq-icon { display: none !important; }
+    html, body { background: #fff !important; }
+    body { font-size: 10.5pt; line-height: 1.5; color: #1a1a1a; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+    .container { max-width: 100% !important; padding: 0 !important; }
+    .print-only { display: block; }
+    .print-cover { text-align: left; padding: 0 0 20pt; border-bottom: 2pt solid var(--gold); margin-bottom: 20pt; }
+    .print-cover .pc-badge { font-size: 8pt; letter-spacing: 0.2em; text-transform: uppercase; color: var(--gold); font-weight: 600; }
+    .print-cover .pc-title { font-family: 'Playfair Display', Georgia, serif; font-size: 24pt; line-height: 1.1; color: var(--navy); margin: 8pt 0; font-weight: 500; }
+    .print-cover .pc-sub { font-size: 11pt; color: #555; font-style: italic; }
+    .print-cover .pc-author { font-size: 9pt; color: #555; margin-top: 10pt; }
+    .wp-header { background: #fff !important; color: #1a1a1a !important; padding: 0 0 12pt !important; }
+    .wp-header::before { display: none !important; }
+    .wp-header h1, .wp-subtitle, .wp-author { display: none !important; }
+    .wp-meta { display: none !important; }
+    .wp-divider { display: none !important; }
+    .cost-box, .micro-action { background: #fff !important; border: 0.75pt solid #ccc !important; }
+    .cost-box *, .micro-action * { color: #1a1a1a !important; }
+    .framework-box, .exercise-box, .commit-box, .scenario { background: #fff !important; border: 0.75pt solid #ddd !important; }
+    .section-label, .fw-label, .cb-label, .sb-label, .collection-label { color: var(--gold) !important; }
+    .pull-quote, .cost-box, .framework-box, .exercise-box, .scenario, .faq-item, .research-note { page-break-inside: avoid; }
+    h2, h3, h4 { page-break-after: avoid; }
+    .wp-collection { background: #fff !important; color: #1a1a1a !important; }
+    .wp-collection * { color: #1a1a1a !important; }
+    .cpart-name, .collection-title { color: var(--navy) !important; }
+    .cpart-num, .cpart-papers li::before { color: var(--gold) !important; }
+    .faq-item[open] .faq-a { display: block !important; }
+    body.print-econo * { color: #000 !important; background: #fff !important; box-shadow: none !important; }
+    body.print-econo .framework-box::before { display: none !important; }
+    body.print-econo .section-label, body.print-econo .fw-label, body.print-econo .cb-label,
+    body.print-econo .sb-label, body.print-econo .print-cover .pc-badge { color: #333 !important; }
+    body.print-econo .print-cover { border-bottom-color: #333 !important; }
+    body.print-econo .cost-box, body.print-econo .framework-box, body.print-econo .exercise-box,
+    body.print-econo .commit-box, body.print-econo .scenario, body.print-econo .micro-action { border-color: #999 !important; }
+  }
+
+  
+  /* Tabeller (fra seriernes sig-table) */
+  .sig-table { width: 100%; border-collapse: collapse; }
+  .sig-table th { text-align: left; font-size: 10.5px; letter-spacing: 0.12em; text-transform: uppercase; color: var(--text-light); font-weight: 600; padding: 0 18px 10px 0; border-bottom: 1px solid var(--border); vertical-align: bottom; }
+  .sig-table td { font-size: 15px; line-height: 1.55; color: var(--text-mid); padding: 13px 18px 13px 0; border-bottom: 1px solid var(--border); vertical-align: top; }
+  .sig-table td:first-child { color: var(--navy); font-weight: 500; }
+  .sig-table tbody tr:last-child td { border-bottom: 0; }
+  @media screen and (max-width: 700px) {
+    .sig-table thead { display: none; }
+    .sig-table, .sig-table tbody, .sig-table tr, .sig-table td { display: block; width: 100%; }
+    .sig-table tr { padding: 12px 0; border-bottom: 1px solid var(--border); }
+    .sig-table tbody tr:last-child { border-bottom: 0; }
+    .sig-table td, .sig-table td:first-child { border: 0; padding: 0; width: 100%; font-size: 16px; }
+    .sig-table td + td::before { content: attr(data-label); display: block; font-size: 12px; letter-spacing: 0.12em; text-transform: uppercase; color: var(--text-light); font-weight: 600; margin: 8px 0 2px; }
+  }
+
+  /* Før det knækker — seriens komponenter */
+  .wp-subtitle { max-width: 640px; }
+  .nav-nd-t { color: rgba(255,255,255,0.72); font-size: 13px; letter-spacing: 0.02em; }
+  .nav-nd:hover .nav-nd-t { color: var(--gold-light); }
+  .section ul, .section ol { margin: 0 0 22px 0; padding-left: 0; list-style: none; }
+  .section li { position: relative; padding-left: 26px; font-size: 17.5px; line-height: 1.75; color: var(--text-mid); margin-bottom: 10px; }
+  .section ul > li::before { content: '—'; position: absolute; left: 0; color: var(--gold); }
+  .section ol { counter-reset: fl; }
+  .section ol > li { counter-increment: fl; padding-left: 34px; }
+  .section ol > li::before { content: counter(fl); position: absolute; left: 0; top: 2px; font-family: 'Playfair Display', Georgia, serif; font-size: 18px; color: var(--gold); font-weight: 600; }
+  .section li strong { color: var(--navy); font-weight: 500; }
+  .section .exercise-box ol > li { padding-left: 40px; }
+  .section .exercise-box ol > li::before { top: 2px; width: 26px; height: 26px; background: var(--navy); color: #fff; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-family: 'Outfit', sans-serif; font-size: 13px; font-weight: 600; }
+  .section h3 { font-size: 22px; margin-top: 28px; }
+  .fdk-tablewrap { margin: 26px 0 30px; border-top: 2px solid var(--navy); padding-top: 14px; }
+  .fdk-table td strong { color: var(--navy); font-weight: 600; }
+  .fdk-takeaway { background: var(--gold-pale); border-left: 3px solid var(--gold); padding: 18px 22px; border-radius: 0 4px 4px 0; }
+  .section p.fdk-note { font-size: 15px; color: var(--text-light); font-style: italic; }
+  .section p.pull-quote { font-size: clamp(22px, 3vw, 27px); color: var(--navy); line-height: 1.4; }
+  .fdk-roles { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+  .fdk-role { background: var(--cream); border: 1px solid var(--border); border-radius: 4px; padding: 24px 26px 8px; }
+  .fdk-role-h { font-family: 'Playfair Display', Georgia, serif; font-size: 20px; color: var(--navy); font-weight: 500; margin-bottom: 12px; }
+  .fdk-role li { font-size: 16px; line-height: 1.65; }
+  .fdk-role p { font-size: 16px !important; }
+  @media screen and (max-width: 700px) { .fdk-roles { grid-template-columns: 1fr; } }
+  .fdk-ex h3 { margin: 4px 0 16px; }
+  .fdk-ex p, .fdk-ex li { font-size: 17px; }
+  .commit-box label { font-size: 15px; font-weight: 500; line-height: 1.6; }
+  .fdk-privacy { font-size: 13px !important; color: var(--text-light) !important; margin: 14px 0 0 !important; }
+  .commit-head .ch-status { font-size: 13px; }
+  .fdk-nolink { cursor: default; }
+  .fdk-sources > p { font-size: 15px; line-height: 1.7; color: var(--text-mid); margin-bottom: 18px; }
+  .fdk-sources ul { list-style: none; }
+  .sources-block li { font-size: 15px; }
+  .fdk-author { font-size: 15px; color: var(--text-mid); margin-top: 26px; padding-top: 18px; border-top: 1px solid var(--border); }
+  .fdk-author em { font-style: normal; }
+  .wp-toc a { font-size: 15px; }
+  .cpart-papers a, .cpart-papers .current { font-size: 16px; }
+  .cpart-desc { font-size: 14px; }
+  .collection-intro { font-size: 16px; }
+  .wp-meta { font-size: 12px; }
+  .section-label { font-size: 12px; }
+  .sources-block .sb-label { font-size: 12px; }
+  @media (min-width: 1180px) { .container { max-width: 800px; } }
+  @media screen {
+    .wp-toc-label, .ex-tag, .next-card .nc-tag, .collection-label, .cpart-num, .pdf-cta-label, .read-also a .ra-tag,
+    .sig-table th, .nav-nd-c, .cpart-papers li::before, .footer-series-info .series-label, .footer-tagline, .pdf-hint,
+    .cp-label, .research-note, .wp-meta, .section-label, .sources-block .sb-label { font-size: 12px; }
+  }
+  @media print {
+    .fdk-roles { display: block; }
+    .fdk-role { background: #fff !important; border: 0.75pt solid #ddd !important; margin-bottom: 8pt; page-break-inside: avoid; }
+    .fdk-takeaway { background: #fff !important; border-left: 2pt solid var(--gold) !important; page-break-inside: avoid; }
+    .fdk-tablewrap { page-break-inside: auto; }
+    .sig-table tr { page-break-inside: avoid; }
+    .section { padding: 14pt 0 0; }
+    .section p, .section li { font-size: 10.5pt; line-height: 1.55; margin-bottom: 7pt; }
+    .section h2 { font-size: 19pt; margin-bottom: 10pt; }
+    .section h3 { font-size: 13pt; }
+    .sig-table td { font-size: 9pt; padding: 6pt 10pt 6pt 0; }
+    .sig-table th { font-size: 7.5pt; }
+    .pull-quote, .section p.pull-quote { font-size: 15pt; margin: 14pt 0; }
+    .first p:first-of-type::first-letter { font-size: 40pt; }
+    .commit-box textarea { min-height: 70pt; }
+    .commit-progress, .fdk-privacy, .ch-status { display: none !important; }
+    #naeste .next-grid { display: grid !important; grid-template-columns: 1fr 1fr; gap: 8pt; }
+    #naeste .next-card { background: #fff !important; border: 0.75pt solid #ddd !important; padding: 10pt 12pt; page-break-inside: avoid; }
+    .sources-block { background: #fff !important; padding: 18pt 0; }
+    .sources-block li, .fdk-sources > p, .fdk-author { font-size: 9pt; }
+    .wp-collection { padding: 18pt 0 0; page-break-before: always; }
+    .site-footer { display: none !important; }
+    .exercise-box { padding: 16pt 18pt; page-break-inside: avoid; }
+    .fdk-sechead { break-inside: avoid; page-break-inside: avoid; break-after: avoid; page-break-after: avoid; }
+    .fdk-sechead + * { break-before: avoid; page-break-before: avoid; }
+    .section-label { break-after: avoid; page-break-after: avoid; }
+    .commit-box { page-break-inside: avoid; padding: 16pt 18pt; }
+  }
+
+  .fdk-del { margin: 34px 0 10px; }
+  .fdk-deldesc { font-size: 16px !important; color: var(--text-light) !important; margin: -6px 0 6px !important; }
+  .fdk-pcard .nc-text { font-size: 15.5px; }
+  .fdk-pcard .nc-text strong { font-family: 'Playfair Display', Georgia, serif; font-size: 20px; font-weight: 500; display: inline-block; margin-bottom: 4px; }
+  .fdk-done { display: none; }
+  .fdk-pcard.is-done .fdk-done { display: inline; }
+  .fdk-start { display: inline-block; background: var(--gold); color: #fff; padding: 13px 26px; border-radius: 2px; text-decoration: none; font-size: 15px; font-weight: 500; margin-top: 6px; }
+  .fdk-start:hover { background: var(--gold-light); }
+  .fdk-prog { margin-top: 26px; max-width: 420px; }
+  .fdk-prog .cp-label { color: rgba(255,255,255,0.7); }
+  .fdk-prog .cp-track { background: rgba(255,255,255,0.15); }
+
+</style>
+<link rel="stylesheet" href="/assets/site.css">
+</head>
+<body>
+<div class="progress-bar" id="progressBar"></div>
+<nav class="fn-nav" aria-label="Hovednavigation">
+  <div class="fn-in">
+    <a href="/" class="fn-brand" aria-label="Friisnæs – forside">Fr<em>ii</em>snæs</a>
+    <button class="fn-toggle" type="button" aria-label="Menu" aria-controls="fnLinks" aria-expanded="false" onclick="var n=document.getElementById('fnLinks');var o=n.classList.toggle('open');this.setAttribute('aria-expanded',o)">☰</button>
+    <div class="fn-links" id="fnLinks">
+      <a href="/#situationer" data-da="Situationer" data-en="Situations">Situationer</a>
+      <span class="fn-dd">
+        <a href="/executive-coaching.html" class="fn-dd-t" aria-haspopup="true"><span data-da="Ydelser" data-en="Services">Ydelser</span> <span class="fn-dd-c" aria-hidden="true">▾</span></a>
+        <span class="fn-dd-m">
+          <a href="/executive-coaching.html" data-da="Executive Coaching" data-en="Executive Coaching">Executive Coaching</a>
+          <a href="/ceo-sparring.html" data-da="CEO-sparring" data-en="CEO sparring">CEO-sparring</a>
+          <a href="/seg.html" data-da="Ledergrupper (SEG)" data-en="Executive teams (SEG)">Ledergrupper (SEG)</a>
+          <a href="/#format" data-da="Sådan arbejder vi" data-en="How we work">Sådan arbejder vi</a>
+        </span>
+      </span>
+      <a href="/om.html" data-da="Om" data-en="About">Om</a>
+      <a href="/testimonials.html" data-da="Klienter" data-en="Clients">Klienter</a>
+      <span class="fn-dd">
+        <a href="/library.html" class="fn-dd-t active" aria-haspopup="true"><span data-da="Indsigter" data-en="Insights">Indsigter</span> <span class="fn-dd-c" aria-hidden="true">▾</span></a>
+        <span class="fn-dd-m">
+          <a href="/blog.html" data-da="Blogindlæg" data-en="Blog posts">Blogindlæg</a>
+          <a href="/library.html" data-da="Executive Library" data-en="Executive Library">Executive Library</a>
+          <a href="/library.html#brief" data-da="C-Level Brief" data-en="C-Level Brief">C-Level Brief</a>
+          <a href="/vaerktoejer.html" data-da="Værktøjer" data-en="Tools">Værktøjer</a>
+          <a href="/soeg.html" data-da="Søg" data-en="Search">Søg</a>
+        </span>
+      </span>
+      <a href="/boeger.html" data-da="Bøger" data-en="Books">Bøger</a>
+      <a href="/#kontakt" class="fn-cta" data-da="Aftal en samtale" data-en="Arrange a conversation">Aftal en samtale</a>
+    </div>
+  </div>
+</nav>
+<header class="wp-header">
+  <div class="container wp-header-inner">
+    <div class="wp-meta"><span class="wp-badge">Paper-serie</span><span class="wp-series">12 papers i fem dele og en finale</span></div>
+    <h1>Før det <em>knækker</em></h1>
+    <p class="wp-subtitle">Forebyg og håndtér stress på arbejdet — en praktisk guide til medarbejdere, ledere og HR</p>
+    <div class="wp-divider"></div>
+    <p class="wp-author">Af <strong>Thomas Friisnæs</strong> · executive coach · 22+ år</p>
+    <a class="fdk-start" href="01-en-million-eller-seks-procent.html">Start med Paper 01</a>
+    <div class="fdk-prog">
+      <div class="cp-label"><span>Din læsning af serien</span><span id="cpCount">0 af 12 læst</span></div>
+      <div class="cp-track"><div class="cp-fill" id="cpFill"></div></div>
+    </div>
+  </div>
+</header>
+<main class="wp-body"><article>
+<section class="section first" id="serien"><div class="container">
+  <div class="section-label">Serien på ét minut</div>
+  <h2>For meget. For længe. For alene.</h2>
+  <p><em>Før det knækker</em> er en serie på 12 papers og en bog om at forebygge og håndtere stress på arbejdet, før det bliver en sygemelding. Den er skrevet til medarbejderen, lederen og HR og til direktionen. Arbejdsgiveren har ansvaret for et forsvarligt arbejdsmiljø: Direktionen fastlægger krav, bemanding og budget, lederen planlægger inden for sit mandat, og HR ejer systemet. Medarbejderen medvirker ved at rejse problemer og bidrage med sin viden om arbejdet.</p>
+<p>Serien bygger på én enkel huskeregel: <strong>For meget. For længe. For alene.</strong> Det er tre opmærksomhedspunkter, der viser, hvor man skal kigge, når presset vokser: kravene, restitutionen og støtten. Til hvert punkt hører et greb: <em>dosér</em>, <em>afbryd</em> og <em>forbind</em>.</p>
+
+<p class="pull-quote">Presset skal kunne bæres. Det kræver pause og opbakning.</p>
+
+
+  <div class="fdk-tablewrap"><table class="sig-table fdk-table">
+
+<thead>
+<tr class="header">
+<th>Opmærksomhedspunkt</th>
+<th>Hvad det betyder</th>
+<th>Greb</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><strong>For meget</strong></td>
+<td>Kravene er høje, uklare eller modstridende i forhold til tid, ressourcer og indflydelse</td>
+<td><strong>Dosér:</strong> klare krav, eksplicitte fravalg, mere indflydelse</td>
+</tr>
+<tr class="even">
+<td><strong>For længe</strong></td>
+<td>Belastningen varer, uden at der er restitution mellem perioderne</td>
+<td><strong>Afbryd:</strong> mental frakobling, pauser, en lukket arbejdsdag</td>
+</tr>
+<tr class="odd">
+<td><strong>For alene</strong></td>
+<td>Utilstrækkelig støtte, indflydelse og mulighed for at rejse problemer</td>
+<td><strong>Forbind:</strong> den tidlige samtale, støtte, en sikker vej til at sige fra</td>
+</tr>
+</tbody>
+</table></div>
+<p>Opmærksomhedspunkterne beskriver arbejdets betingelser, aldrig personens svagheder.</p>
+
+</div></section>
+<section class="section" id="papers"><div class="container">
+  <div class="section-label">De 12 papers</div>
+  <h2>Læs serien</h2>
+  <div class="fdk-del"><div class="section-label">Del 1 · Sandheden om presset</div><p class="fdk-deldesc">Hvad tallene måler, og hvad stress er og ikke er.</p><div class="next-grid"><a class="next-card fdk-pcard" href="01-en-million-eller-seks-procent.html" data-n="1"><div class="nc-tag">Paper 01<span class="fdk-done" aria-hidden="true"> · læst ✓</span></div><div class="nc-text"><strong>En million eller seks procent?</strong><br>Hvor mange danskere er stressede? Svaret afhænger af, hvem der er spurgt, hvad der er målt, og hvor grænsen er sat.</div></a><a class="next-card fdk-pcard" href="02-travlhed-er-ikke-stress.html" data-n="2"><div class="nc-tag">Paper 02<span class="fdk-done" aria-hidden="true"> · læst ✓</span></div><div class="nc-text"><strong>Travlhed er ikke stress</strong><br>&quot;Stress&quot; bruges om alt fra en travl uge til en sygemelding. Når ordet dækker det hele, bliver det svært at se, hvad der faktisk er galt, og hvem der kan gøre noget ved det.</div></a></div></div><div class="fdk-del"><div class="section-label">Del 2 · For meget</div><p class="fdk-deldesc">Krav i forhold til tid, ressourcer og indflydelse.</p><div class="next-grid"><a class="next-card fdk-pcard" href="03-krav-uden-kontrol.html" data-n="3"><div class="nc-tag">Paper 03<span class="fdk-done" aria-hidden="true"> · læst ✓</span></div><div class="nc-text"><strong>Krav uden kontrol</strong><br>Nye krav hører til arbejdslivet. Problemet opstår, når kravene vokser, mens tiden, ressourcerne og indflydelsen står stille.</div></a><a class="next-card fdk-pcard" href="04-uklare-krav-er-ogsaa-krav.html" data-n="4"><div class="nc-tag">Paper 04<span class="fdk-done" aria-hidden="true"> · læst ✓</span></div><div class="nc-text"><strong>Uklare krav er også krav</strong><br>Nogle gange er det ikke mængden, der presser, men at ingen kan sige, hvad der er vigtigst. Når to ledere prioriterer forskelligt, ender valget ofte hos den, der har mindst mandat til at træffe det.</div></a></div></div><div class="fdk-del"><div class="section-label">Del 3 · For længe</div><p class="fdk-deldesc">Restitution, frakobling og det, ledelsen belønner.</p><div class="next-grid"><a class="next-card fdk-pcard" href="05-arbejdsdagen-der-aldrig-slutter.html" data-n="5"><div class="nc-tag">Paper 05<span class="fdk-done" aria-hidden="true"> · læst ✓</span></div><div class="nc-text"><strong>Arbejdsdagen, der aldrig slutter</strong><br>Pres bliver ikke kun farligt, fordi der er meget. Det bliver farligt, når der ikke er nogen pause mellem perioderne.</div></a><a class="next-card fdk-pcard" href="06-frakoblingsparadokset.html" data-n="6"><div class="nc-tag">Paper 06<span class="fdk-done" aria-hidden="true"> · læst ✓</span></div><div class="nc-text"><strong>Frakoblingsparadokset</strong><br>De fleste ledere ved godt, at medarbejdere har brug for at koble fra. Alligevel kommer mange til at belønne dem, der aldrig gør det.</div></a></div></div><div class="fdk-del"><div class="section-label">Del 4 · For alene</div><p class="fdk-deldesc">Anerkendelse, den første samtale og vejen tilbage.</p><div class="next-grid"><a class="next-card fdk-pcard" href="07-naar-indsatsen-ikke-bliver-set.html" data-n="7"><div class="nc-tag">Paper 07<span class="fdk-done" aria-hidden="true"> · læst ✓</span></div><div class="nc-text"><strong>Når indsatsen ikke bliver set</strong><br>En medarbejder, der yder en ekstra indsats, forventer ikke nødvendigvis mere i løn. Men hun forventer, at nogen ser, hvad hun har gjort, hvad det betød, og hvad det kostede.</div></a><a class="next-card fdk-pcard" href="08-den-foerste-samtale.html" data-n="8"><div class="nc-tag">Paper 08<span class="fdk-done" aria-hidden="true"> · læst ✓</span></div><div class="nc-text"><strong>Den første samtale</strong><br>Når en medarbejder bliver presset for hårdt, er den første samtale med lederen ofte det sted, hvor det bliver muligt at gøre noget. Den er ikke en behandling.</div></a><a class="next-card fdk-pcard" href="09-overblik-foer-overskud.html" data-n="9"><div class="nc-tag">Paper 09<span class="fdk-done" aria-hidden="true"> · læst ✓</span></div><div class="nc-text"><strong>Overblik før overskud</strong><br>Når presset er blevet for stort, er arbejdet ofte blevet uoverskueligt. Alt føles lige vigtigt, og intet bliver færdigt.</div></a></div></div><div class="fdk-del"><div class="section-label">Del 5 · Systemet</div><p class="fdk-deldesc">Økonomien, ansvaret og rammerne.</p><div class="next-grid"><a class="next-card fdk-pcard" href="10-regnestykket.html" data-n="10"><div class="nc-tag">Paper 10<span class="fdk-done" aria-hidden="true"> · læst ✓</span></div><div class="nc-text"><strong>Regnestykket</strong><br>Stress koster penge. Men det er ikke ligegyldigt, hvordan man regner.</div></a><a class="next-card fdk-pcard" href="11-ansvar-mandat-og-rammer.html" data-n="11"><div class="nc-tag">Paper 11<span class="fdk-done" aria-hidden="true"> · læst ✓</span></div><div class="nc-text"><strong>Ansvar, mandat og rammer</strong><br>Stress forebygges ikke af den enkelte medarbejder alene og heller ikke af HR alene. Det forebygges, hvor kravene, bemandingen og prioriteringerne besluttes.</div></a></div></div><div class="fdk-del"><div class="section-label">Finale · Planen</div><p class="fdk-deldesc">Én plan for de næste 90 dage, én for hver rolle.</p><div class="next-grid"><a class="next-card fdk-pcard" href="12-doser-afbryd-forbind.html" data-n="12"><div class="nc-tag">Paper 12<span class="fdk-done" aria-hidden="true"> · læst ✓</span></div><div class="nc-text"><strong>Dosér. Afbryd. Forbind.</strong><br>Serien har beskrevet tre opmærksomhedspunkter og tre greb. Finalen samler dem i én plan for de næste 90 dage, én for hver rolle.</div></a></div></div>
+</div></section>
+<section class="section" id="casen"><div class="container">
+  <div class="section-label">Casen</div>
+  <h2>Én gennemgående case</h2>
+  <p>Serien følger en sammensat servicevirksomhed med 180 ansatte. Sara er projektleder, og det første tegn på presset er hendes. Mikkel er hendes nyudnævnte leder med et smalt mandat. Lone er HR-partner, Ali er arbejdsmiljørepræsentant, og Henrik og Birgit sidder i direktionen. Casen viser, hvordan beslutninger i én rolle bliver til belastning eller lettelse i en anden. Den er sammensat af typiske forløb og kan ikke føres tilbage til bestemte personer.</p>
+
+</div></section>
+</article></main>
+<footer class="site-footer"><div class="container"><div class="footer-inner">
+  <div><div class="footer-brand">Friisn&aelig;s</div><div class="footer-tagline">Karakter · Disciplin · Klarhed</div></div>
+  <div class="footer-series-info"><div class="series-label">Før det knækker · 12 papers</div><a href="/library.html">Se Executive Library →</a></div>
+</div></div></footer>
+<script>
+  var pb = document.getElementById('progressBar');
+  window.addEventListener('scroll', function () { var h = document.documentElement.scrollHeight - window.innerHeight; pb.style.width = (h > 0 ? (window.scrollY / h) * 100 : 0) + '%'; }, { passive: true });
+  // Læses kun lokalt i læserens egen browser. Intet sendes.
+  try {
+    var d = JSON.parse(localStorage.getItem('fdk_done') || '[]');
+    document.getElementById('cpCount').textContent = d.length + ' af 12 læst';
+    document.getElementById('cpFill').style.width = Math.min(100, d.length / 12 * 100) + '%';
+    document.querySelectorAll('.fdk-pcard').forEach(function (c) { if (d.indexOf(parseInt(c.getAttribute('data-n'), 10)) !== -1) c.classList.add('is-done'); });
+  } catch (e) {}
+</script>
+<footer class="fn-legal fn-legal--slim" role="contentinfo">
+  <div class="fn-legal-in">
+    <a href="/" class="fn-legal-brand" aria-label="Friisnæs – forside">Fr<em>ii</em>snæs</a>
+    <nav class="fn-legal-links" aria-label="Sidefod">
+      <a href="/" data-da="Forside" data-en="Home">Forside</a>
+      <a href="/blog.html" data-da="Blogindlæg" data-en="Blog posts">Blogindlæg</a>
+      <a href="/library.html" data-da="Executive Library" data-en="Executive Library">Executive Library</a>
+      <a href="/boeger.html" data-da="Bøger" data-en="Books">Bøger</a>
+      <a href="/#kontakt" data-da="Kontakt" data-en="Contact">Kontakt</a>
+      <a href="/vilkaar.html" data-da="Vilkår, privatliv og ansvar" data-en="Terms, privacy and liability">Vilkår, privatliv og ansvar</a>
+      <a href="/fortryd.html" data-da="Fortryd aftale" data-en="Cancel a purchase">Fortryd aftale</a>
+    </nav>
+    <div class="fn-legal-copy">&copy; 2026 Friisnæs · CVR-nr. 26569346. <span data-da="Alle rettigheder forbeholdes." data-en="All rights reserved.">Alle rettigheder forbeholdes.</span></div>
+  </div>
+</footer>
+</body>
+</html>

@@ -1,0 +1,829 @@
+<!DOCTYPE html>
+<html lang="da">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Ansvar, mandat og rammer | Før det knækker | Thomas Friisnæs</title>
+<meta name="description" content="Stress forebygges ikke af den enkelte medarbejder alene og heller ikke af HR alene. Det forebygges, hvor kravene, bemandingen og prioriteringerne besluttes.">
+<meta name="author" content="Thomas Friisnæs">
+<meta name="robots" content="noindex, nofollow, noarchive, nosnippet, noimageindex">
+<meta name="googlebot" content="noindex, nofollow">
+<meta name="referrer" content="no-referrer">
+<link rel="icon" href="/favicon.ico" sizes="any">
+<link rel="icon" href="/favicon-32.png" type="image/png" sizes="32x32">
+<link rel="apple-touch-icon" href="/favicon-apple.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,500;0,600;0,700;0,800;1,400;1,500;1,600&family=Outfit:wght@200;300;400;500;600;700&display=swap" rel="stylesheet">
+<style>
+
+  :root {
+    --navy: #111111; --navy-mid: #1a1a1a; --navy-light: #222222;
+    --gold: #c0392b; --gold-light: #e74c3c; --gold-pale: #f5f4f0;
+    --cream: #faf7f2; --warm-white: #fafaf8;
+    --text: #111111; --text-mid: #444444; --text-light: #777777;
+    --border: #e8e0d0;
+  }
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  body { font-family: 'Outfit', -apple-system, sans-serif; background: var(--warm-white); color: var(--text); font-size: 17px; line-height: 1.75; font-weight: 300; -webkit-font-smoothing: antialiased; }
+  .container { max-width: 760px; margin: 0 auto; padding: 0 32px; }
+
+  /* PROGRESS BAR */
+  .progress-bar { position: fixed; top: 0; left: 0; height: 3px; background: var(--gold); width: 0; z-index: 100; transition: width 0.1s ease; }
+
+  /* NAV */
+  .site-nav { background: var(--navy); border-bottom: 1px solid rgba(192,57,43,0.14); position: sticky; top: 0; z-index: 50; }
+  .nav-inner { max-width: 1100px; margin: 0 auto; padding: 0 32px; display: flex; align-items: center; justify-content: space-between; height: 62px; }
+  .nav-brand { font-family: 'Playfair Display', Georgia, serif; font-size: 24px; font-weight: 500; color: white; text-decoration: none; }
+  .nav-brand em { font-style: italic; color: var(--gold-light); }
+  .nav-links { display: flex; gap: 26px; align-items: center; }
+  .nav-links a { font-size: 13px; color: rgba(255,255,255,0.72); text-decoration: none; letter-spacing: 0.02em; transition: color 0.2s; }
+  .nav-links a:hover, .nav-links a.active { color: var(--gold-light); }
+  .nav-cta { color: var(--navy) !important; background: var(--gold); padding: 8px 16px; border-radius: 2px; font-weight: 500; }
+  .nav-cta:hover { background: var(--gold-light); color: var(--navy) !important; }
+  .nav-toggle { display: none; }
+  .nav-nd { position: relative; display: inline-flex; align-items: center; }
+  .nav-nd-t { display: inline-flex; align-items: center; gap: 4px; cursor: default; }
+  .nav-nd-c { font-size: 9px; opacity: .7; transition: transform .2s; }
+  .nav-nd:hover .nav-nd-c { transform: rotate(180deg); }
+  .nav-nd-m { position: absolute; top: 100%; left: 50%; transform: translateX(-50%) translateY(6px); background: var(--navy-mid); border: 1px solid rgba(192,57,43,0.18); padding: 6px 0; min-width: 180px; opacity: 0; visibility: hidden; transition: all .2s; z-index: 60; display: flex; flex-direction: column; }
+  .nav-nd:hover .nav-nd-m { opacity: 1; visibility: visible; transform: translateX(-50%) translateY(2px); }
+  .nav-nd-m a { padding: 9px 18px !important; font-size: 12.5px; white-space: nowrap; }
+  @media (max-width: 780px) {
+    .nav-links { display: none; }
+    .nav-links.open { display: flex; position: absolute; top: 62px; left: 0; right: 0; background: var(--navy); flex-direction: column; gap: 0; padding: 8px 0; border-bottom: 1px solid rgba(192,57,43,0.14); }
+    .nav-links.open a { padding: 12px 32px; }
+    .nav-toggle { display: block; background: none; border: none; color: white; font-size: 22px; cursor: pointer; padding: 4px 8px; }
+    .nav-nd { flex-direction: column; align-items: flex-start; width: 100%; }
+    .nav-nd-m { position: static; transform: none; opacity: 1; visibility: visible; background: none; border: none; padding: 0 0 0 16px; min-width: 0; }
+    .nav-nd-c { display: none; }
+  }
+
+  /* ARTICLE HEADER */
+  .wp-header { background: var(--navy); color: white; padding: 60px 0 46px; position: relative; overflow: hidden; }
+  .wp-header::before { content: ''; position: absolute; top: -140px; right: -120px; width: 460px; height: 460px; border-radius: 50%; border: 1px solid rgba(192,57,43,0.10); pointer-events: none; }
+  .wp-header-inner { position: relative; z-index: 1; }
+  .wp-meta { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; font-size: 11px; letter-spacing: 0.14em; text-transform: uppercase; margin-bottom: 26px; }
+  .wp-badge { color: var(--navy); background: var(--gold); padding: 4px 11px; border-radius: 2px; font-weight: 600; }
+  .wp-series { color: rgba(255,255,255,0.6); font-weight: 500; }
+  .wp-readtime { color: rgba(255,255,255,0.45); font-weight: 400; }
+  .wp-header h1 { font-family: 'Playfair Display', Georgia, serif; font-size: clamp(36px, 5.6vw, 58px); font-weight: 400; line-height: 1.04; letter-spacing: -0.01em; color: white; margin-bottom: 22px; }
+  .wp-header h1 em { font-style: italic; color: var(--gold-light); }
+  .wp-subtitle { font-size: 18px; line-height: 1.7; color: rgba(255,255,255,0.78); max-width: 600px; font-weight: 300; margin-bottom: 30px; }
+  .wp-divider { width: 46px; height: 2px; background: var(--gold); margin-bottom: 22px; }
+  .wp-author { font-size: 14px; color: rgba(255,255,255,0.62); line-height: 1.7; font-weight: 300; }
+  .wp-author strong { color: white; font-weight: 500; }
+
+  /* TOC */
+  .wp-toc { background: var(--cream); border-bottom: 1px solid var(--border); padding: 34px 0; }
+  .wp-toc-label { font-size: 10px; letter-spacing: 0.2em; text-transform: uppercase; color: var(--gold); font-weight: 600; margin-bottom: 18px; }
+  .wp-toc ol { list-style: none; counter-reset: toc; columns: 2; column-gap: 40px; }
+  .wp-toc li { counter-increment: toc; break-inside: avoid; margin-bottom: 9px; }
+  .wp-toc a { display: flex; gap: 11px; text-decoration: none; color: var(--text-mid); font-size: 14.5px; line-height: 1.45; transition: color 0.2s; }
+  .wp-toc a::before { content: counter(toc, decimal-leading-zero); color: var(--gold); font-size: 11px; font-weight: 600; padding-top: 2px; min-width: 20px; }
+  .wp-toc a:hover { color: var(--gold); }
+  @media (max-width: 600px) { .wp-toc ol { columns: 1; } }
+
+  /* BODY */
+  main.wp-body { padding: 8px 0 0; }
+  .section { padding: 46px 0 4px; }
+  .section-label { font-size: 11px; letter-spacing: 0.16em; text-transform: uppercase; color: var(--gold); font-weight: 600; margin-bottom: 14px; }
+  .section h2 { font-family: 'Playfair Display', Georgia, serif; font-size: clamp(26px, 4vw, 36px); font-weight: 400; line-height: 1.12; color: var(--navy); margin-bottom: 24px; letter-spacing: -0.005em; }
+  .section h3 { font-family: 'Playfair Display', Georgia, serif; font-size: 25px; font-weight: 500; color: var(--navy); margin: 8px 0 16px; }
+  .section p { font-size: 17.5px; line-height: 1.85; color: var(--text-mid); margin-bottom: 20px; }
+  .section p strong { color: var(--navy); font-weight: 500; }
+  .first p:first-of-type::first-letter { font-family: 'Playfair Display', Georgia, serif; font-size: 62px; line-height: 0.8; float: left; color: var(--gold); margin: 8px 12px 0 0; font-weight: 500; }
+
+  /* PULL QUOTE */
+  .pull-quote { font-family: 'Playfair Display', Georgia, serif; font-size: clamp(21px, 3vw, 27px); font-style: italic; font-weight: 400; color: var(--navy); line-height: 1.4; margin: 34px 0; padding-left: 24px; border-left: 2px solid var(--gold); }
+  .pull-quote cite { display: block; font-family: 'Outfit', sans-serif; font-size: 14px; font-style: normal; color: var(--text-light); margin-top: 12px; letter-spacing: 0.02em; }
+
+  /* RESEARCH NOTE */
+  .research-note { background: var(--cream); border-left: 2px solid var(--border); padding: 16px 22px; margin: 22px 0; font-size: 13.5px; line-height: 1.6; color: var(--text-light); }
+  .research-note strong { color: var(--text-mid); font-weight: 500; }
+
+  /* COST BOX */
+  .cost-box { background: var(--navy); color: white; border-radius: 5px; padding: 40px 38px; margin: 40px 0; }
+  .cost-box .cb-label { font-size: 11px; letter-spacing: 0.16em; text-transform: uppercase; color: var(--gold-light); font-weight: 600; margin-bottom: 24px; }
+  .cost-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 26px 34px; }
+  .cost-item .ci-h { font-family: 'Playfair Display', Georgia, serif; font-size: 18px; color: var(--gold-light); font-weight: 500; margin-bottom: 7px; }
+  .cost-item p { font-size: 14.5px; line-height: 1.6; color: rgba(255,255,255,0.72); margin: 0; font-weight: 300; }
+  @media (max-width: 600px) { .cost-grid { grid-template-columns: 1fr; } }
+
+  /* FRAMEWORK BOX */
+  .framework-box { background: var(--cream); border: 1px solid var(--border); border-radius: 5px; padding: 40px 38px; margin: 34px 0; position: relative; }
+  .framework-box::before { content: ''; position: absolute; top: 0; left: 38px; right: 38px; height: 3px; background: var(--gold); }
+  .fw-label { font-size: 11px; letter-spacing: 0.16em; text-transform: uppercase; color: var(--gold); font-weight: 600; margin-bottom: 6px; }
+  .fw-title { font-family: 'Playfair Display', Georgia, serif; font-size: 27px; font-weight: 500; color: var(--navy); margin-bottom: 8px; }
+  .fw-sub { font-size: 14.5px; color: var(--text-mid); margin-bottom: 28px; font-weight: 300; }
+  .fw-step { display: flex; gap: 20px; padding: 20px 0; border-top: 1px solid var(--border); }
+  .fw-step:first-of-type { border-top: none; }
+  .fw-letter { font-family: 'Playfair Display', Georgia, serif; font-size: 30px; font-weight: 600; color: var(--gold); line-height: 1; min-width: 34px; }
+  .fw-step-body h4 { font-family: 'Playfair Display', Georgia, serif; font-size: 20px; font-weight: 500; color: var(--navy); margin-bottom: 5px; }
+  .fw-step-body p { font-size: 15px; line-height: 1.65; color: var(--text-mid); margin: 0; font-weight: 300; }
+
+  /* SCENARIO */
+  .scenario { background: var(--gold-pale); border-radius: 5px; padding: 26px 30px; margin: 26px 0; }
+  .scenario .sc-label { font-size: 10px; letter-spacing: 0.16em; text-transform: uppercase; color: var(--gold); font-weight: 600; margin-bottom: 14px; }
+  .scenario p { font-size: 16px; line-height: 1.75; color: var(--text-mid); margin: 0; font-style: italic; }
+
+  /* SIGNS LIST */
+  .signs { margin: 22px 0; }
+  .signs .signs-h { font-size: 15px; font-weight: 600; color: var(--navy); margin-bottom: 12px; }
+  .signs ul { list-style: none; }
+  .signs li { position: relative; padding-left: 24px; margin-bottom: 10px; font-size: 15.5px; line-height: 1.6; color: var(--text-mid); }
+  .signs li::before { content: '—'; position: absolute; left: 0; color: var(--gold); }
+
+  /* REFLECTION */
+  .reflection { border-top: 1px solid var(--border); border-bottom: 1px solid var(--border); padding: 20px 0; margin: 26px 0; font-family: 'Playfair Display', Georgia, serif; font-style: italic; font-size: 19px; line-height: 1.5; color: var(--navy); }
+
+  /* EXERCISE */
+  .exercise-box { background: white; border: 1px solid var(--border); border-radius: 5px; padding: 38px 36px; margin: 30px 0; }
+  .ex-tag { display: inline-flex; align-items: center; gap: 8px; font-size: 11px; letter-spacing: 0.1em; text-transform: uppercase; color: var(--gold); font-weight: 600; margin-bottom: 6px; }
+  .ex-meta { font-size: 13.5px; color: var(--text-light); margin-bottom: 22px; }
+  .exercise-box ol { counter-reset: ex; list-style: none; }
+  .exercise-box ol li { counter-increment: ex; position: relative; padding-left: 40px; margin-bottom: 16px; font-size: 15.5px; line-height: 1.65; color: var(--text-mid); }
+  .exercise-box ol li::before { content: counter(ex); position: absolute; left: 0; top: 0; width: 26px; height: 26px; background: var(--navy); color: white; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 13px; font-weight: 500; }
+  .exercise-box ol li strong { color: var(--navy); font-weight: 600; }
+
+  /* MICRO ACTION */
+  .micro-action { background: var(--navy); color: white; border-radius: 5px; padding: 36px 34px; margin: 30px 0; }
+  .micro-action .ma-tag { display: inline-block; font-size: 11px; letter-spacing: 0.12em; text-transform: uppercase; color: var(--navy); background: var(--gold); padding: 4px 11px; border-radius: 2px; font-weight: 600; margin-bottom: 18px; }
+  .micro-action h3 { font-family: 'Playfair Display', Georgia, serif; font-size: 23px; color: white; font-weight: 500; margin-bottom: 14px; }
+  .micro-action p { font-size: 15.5px; line-height: 1.7; color: rgba(255,255,255,0.8); margin-bottom: 14px; font-weight: 300; }
+  .micro-action p:last-child { margin-bottom: 0; }
+  .micro-action strong { color: var(--gold-light); font-weight: 500; }
+
+  /* COMMITMENT */
+  .commit-box { background: var(--cream); border: 1px solid var(--border); border-radius: 5px; padding: 36px 34px; margin: 30px 0; }
+  .commit-head { display: flex; justify-content: space-between; align-items: baseline; flex-wrap: wrap; gap: 8px; margin-bottom: 8px; }
+  .commit-head .ch-paper { font-family: 'Playfair Display', Georgia, serif; font-size: 19px; color: var(--navy); font-weight: 500; }
+  .commit-head .ch-status { font-size: 12px; color: var(--text-light); }
+  .commit-box > p { font-size: 15px; color: var(--text-mid); margin-bottom: 18px; }
+  .commit-box label { display: block; font-size: 13px; font-weight: 600; color: var(--navy); margin-bottom: 8px; }
+  .commit-box textarea { width: 100%; min-height: 74px; border: 1px solid var(--border); border-radius: 3px; padding: 12px 14px; font-family: 'Outfit', sans-serif; font-size: 15px; color: var(--text); resize: vertical; background: white; }
+  .commit-box textarea:focus { outline: 2px solid var(--gold-light); outline-offset: 1px; border-color: var(--gold); }
+  .commit-actions { display: flex; gap: 12px; flex-wrap: wrap; margin-top: 16px; align-items: center; }
+  .commit-btn { font-family: 'Outfit', sans-serif; font-size: 14px; font-weight: 500; padding: 11px 22px; border-radius: 2px; border: none; cursor: pointer; transition: all 0.2s; }
+  .commit-btn.primary { background: var(--navy); color: white; }
+  .commit-btn.primary:hover { background: var(--navy-light); }
+  .commit-btn.ghost { background: transparent; color: var(--navy); border: 1px solid var(--border); }
+  .commit-btn.ghost:hover { border-color: var(--gold); }
+  .commit-saved { font-size: 13px; color: var(--gold); font-weight: 500; opacity: 0; transition: opacity 0.3s; }
+  .commit-saved.show { opacity: 1; }
+  .commit-progress { margin-top: 24px; padding-top: 20px; border-top: 1px solid var(--border); }
+  .cp-label { display: flex; justify-content: space-between; font-size: 13px; color: var(--text-mid); margin-bottom: 8px; }
+  .cp-track { height: 6px; background: var(--border); border-radius: 3px; overflow: hidden; }
+  .cp-fill { height: 100%; width: 0%; background: var(--gold); border-radius: 3px; transition: width 0.4s ease; }
+  .cp-link { display: inline-block; margin-top: 14px; font-size: 13px; color: var(--gold); text-decoration: none; }
+  .cp-link:hover { color: var(--navy); }
+
+  /* FAQ */
+  .faq-item { border-bottom: 1px solid var(--border); }
+  .faq-q { display: flex; justify-content: space-between; align-items: center; gap: 16px; padding: 20px 0; cursor: pointer; font-size: 17px; font-weight: 500; color: var(--navy); list-style: none; }
+  .faq-q::-webkit-details-marker { display: none; }
+  .faq-icon { color: var(--gold); font-size: 20px; transition: transform 0.2s; flex-shrink: 0; }
+  .faq-item[open] .faq-icon { transform: rotate(45deg); }
+  .faq-a { padding: 0 0 22px; font-size: 15.5px; line-height: 1.75; color: var(--text-mid); }
+
+  /* NEXT STEPS */
+  .next-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; margin: 26px 0; }
+  .next-card { background: var(--cream); border: 1px solid var(--border); border-radius: 4px; padding: 22px 24px; text-decoration: none; transition: all 0.2s; }
+  .next-card:hover { border-color: var(--gold); }
+  .next-card .nc-tag { font-size: 10px; letter-spacing: 0.14em; text-transform: uppercase; color: var(--gold); font-weight: 600; margin-bottom: 8px; }
+  .next-card .nc-text { font-size: 14.5px; color: var(--text-mid); line-height: 1.55; }
+  .next-card .nc-text strong { color: var(--navy); font-weight: 600; }
+  @media (max-width: 600px) { .next-grid { grid-template-columns: 1fr; } }
+  .start-btn { display: inline-block; background: var(--navy); color: white; padding: 14px 30px; border-radius: 2px; text-decoration: none; font-size: 15px; font-weight: 500; margin-top: 8px; transition: background 0.2s; }
+  .start-btn:hover { background: var(--navy-light); }
+
+  /* SOURCES */
+  .sources-block { background: var(--cream); border-top: 1px solid var(--border); padding: 44px 0; margin-top: 40px; }
+  .sources-block .sb-label { font-size: 11px; letter-spacing: 0.18em; text-transform: uppercase; color: var(--gold); font-weight: 600; margin-bottom: 20px; }
+  .sources-block ul { list-style: none; }
+  .sources-block li { font-size: 14px; line-height: 1.6; color: var(--text-mid); margin-bottom: 12px; padding-left: 16px; position: relative; }
+  .sources-block li::before { content: '·'; position: absolute; left: 0; color: var(--gold); font-weight: 700; }
+  .sources-block li em { font-style: italic; color: var(--navy); }
+  .sources-block li a { color: var(--gold); text-decoration: none; border-bottom: 1px solid rgba(192,57,43,0.3); }
+  .sources-block li a:hover { border-bottom-color: var(--gold); }
+
+  /* COLLECTION (series overview at bottom) */
+  .wp-collection { background: var(--navy); color: white; padding: 60px 0; position: relative; overflow: hidden; }
+  .collection-label { font-size: 10px; letter-spacing: 0.2em; text-transform: uppercase; color: var(--gold); font-weight: 500; margin-bottom: 14px; }
+  .collection-title { font-family: 'Playfair Display', Georgia, serif; font-size: clamp(26px, 4vw, 34px); font-weight: 400; color: white; margin-bottom: 18px; }
+  .collection-intro { font-size: 15px; color: rgba(255,255,255,0.6); max-width: 580px; line-height: 1.7; margin-bottom: 40px; font-weight: 300; }
+  .collection-part { margin-bottom: 32px; padding-bottom: 32px; border-bottom: 1px solid rgba(255,255,255,0.08); }
+  .collection-part:last-child { border-bottom: none; margin-bottom: 0; padding-bottom: 0; }
+  .cpart-head { display: flex; align-items: baseline; gap: 12px; margin-bottom: 8px; }
+  .cpart-num { font-size: 11px; letter-spacing: 0.16em; text-transform: uppercase; color: var(--gold); font-weight: 500; }
+  .cpart-name { font-family: 'Playfair Display', Georgia, serif; font-size: 22px; color: white; font-weight: 500; }
+  .cpart-desc { font-size: 13.5px; color: rgba(255,255,255,0.5); line-height: 1.6; margin-bottom: 18px; font-weight: 300; }
+  .cpart-papers { list-style: none; counter-reset: cpaper; }
+  .cpart-papers.cont { counter-reset: none; }
+  .cpart-papers li { counter-increment: cpaper; display: flex; gap: 14px; padding: 9px 0; align-items: baseline; }
+  .cpart-papers li::before { content: attr(data-n); font-size: 10px; color: rgba(192,57,43,0.7); font-weight: 500; min-width: 20px; }
+  .cpart-papers a { color: rgba(255,255,255,0.82); text-decoration: none; font-size: 15px; transition: color 0.2s; }
+  .cpart-papers a:hover { color: var(--gold-light); }
+  .cpart-papers .current { color: rgba(255,255,255,0.4); font-size: 15px; }
+
+  /* PDF CTA */
+  .pdf-cta { background: var(--cream); border-top: 1px solid var(--border); padding: 44px 0 56px; }
+  .pdf-cta .container { text-align: center; }
+  .pdf-cta-label { font-size: 11px; letter-spacing: 0.18em; text-transform: uppercase; color: var(--gold); font-weight: 500; margin-bottom: 8px; }
+  .pdf-cta-title { font-family: 'Playfair Display', Georgia, serif; font-size: 26px; color: var(--navy); font-weight: 400; margin-bottom: 6px; }
+  .pdf-cta-sub { font-size: 14px; color: var(--text-mid); margin-bottom: 24px; font-weight: 300; }
+  .pdf-btn-row { display: flex; gap: 14px; justify-content: center; flex-wrap: wrap; }
+  .pdf-btn { display: inline-flex; align-items: center; gap: 9px; padding: 13px 24px; border-radius: 3px; font-family: 'Outfit', sans-serif; font-size: 14px; font-weight: 500; letter-spacing: 0.02em; cursor: pointer; border: 1px solid var(--navy); transition: transform 0.15s ease, box-shadow 0.15s ease, background 0.15s ease; text-decoration: none; }
+  .pdf-btn svg { width: 17px; height: 17px; flex-shrink: 0; }
+  .pdf-btn.primary { background: var(--navy); color: #fff; }
+  .pdf-btn.primary:hover { transform: translateY(-1px); box-shadow: 0 6px 18px rgba(17,17,17,0.22); }
+  .pdf-btn.ghost { background: transparent; color: var(--navy); }
+  .pdf-btn.ghost:hover { background: rgba(17,17,17,0.05); transform: translateY(-1px); }
+  .pdf-hint { font-size: 12px; color: var(--text-light); margin-top: 16px; font-weight: 300; }
+
+  /* READ ALSO + FOOTER */
+  .read-also { padding: 46px 0; }
+  .read-also h2 { font-family: 'Playfair Display', Georgia, serif; font-size: 24px; color: var(--navy); font-weight: 500; margin-bottom: 20px; }
+  .read-also a { display: block; padding: 16px 0; border-top: 1px solid var(--border); text-decoration: none; color: var(--text-mid); }
+  .read-also a .ra-tag { font-size: 10px; letter-spacing: 0.14em; text-transform: uppercase; color: var(--gold); font-weight: 600; display: block; margin-bottom: 5px; }
+  .read-also a .ra-title { font-size: 16px; color: var(--navy); }
+  .read-also a:hover .ra-title { color: var(--gold); }
+
+  .site-footer { background: var(--navy); color: white; padding: 44px 0; }
+  .footer-inner { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 24px; }
+  .footer-brand { font-family: 'Playfair Display', Georgia, serif; font-size: 26px; font-weight: 500; color: white; }
+  .footer-tagline { font-size: 12px; letter-spacing: 0.14em; text-transform: uppercase; color: var(--gold); margin-top: 4px; }
+  .footer-series-info { text-align: right; }
+  .footer-series-info .series-label { font-size: 10px; letter-spacing: 0.16em; text-transform: uppercase; color: rgba(255,255,255,0.45); margin-bottom: 4px; }
+  .footer-series-info .series-next { font-family: 'Playfair Display', Georgia, serif; font-size: 18px; color: white; font-weight: 400; }
+  .footer-series-info a { display: inline-block; margin-top: 10px; font-size: 13px; color: var(--gold-light); text-decoration: none; }
+  @media (max-width: 600px) {
+    .container { padding: 0 22px; }
+    .footer-inner { flex-direction: column; align-items: flex-start; }
+    .footer-series-info { text-align: left; }
+    .first p:first-of-type::first-letter { font-size: 50px; }
+  }
+
+  :focus-visible { outline: 2px solid var(--gold-light); outline-offset: 3px; }
+
+  /* PRINT */
+  .print-only { display: none; }
+  @page { size: A4; margin: 20mm 18mm; }
+  @media print {
+    .progress-bar, .site-nav, .wp-toc, .pdf-cta, .commit-actions, .cp-link, .next-grid, .start-btn, .read-also, .faq-icon { display: none !important; }
+    html, body { background: #fff !important; }
+    body { font-size: 10.5pt; line-height: 1.5; color: #1a1a1a; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+    .container { max-width: 100% !important; padding: 0 !important; }
+    .print-only { display: block; }
+    .print-cover { text-align: left; padding: 0 0 20pt; border-bottom: 2pt solid var(--gold); margin-bottom: 20pt; }
+    .print-cover .pc-badge { font-size: 8pt; letter-spacing: 0.2em; text-transform: uppercase; color: var(--gold); font-weight: 600; }
+    .print-cover .pc-title { font-family: 'Playfair Display', Georgia, serif; font-size: 24pt; line-height: 1.1; color: var(--navy); margin: 8pt 0; font-weight: 500; }
+    .print-cover .pc-sub { font-size: 11pt; color: #555; font-style: italic; }
+    .print-cover .pc-author { font-size: 9pt; color: #555; margin-top: 10pt; }
+    .wp-header { background: #fff !important; color: #1a1a1a !important; padding: 0 0 12pt !important; }
+    .wp-header::before { display: none !important; }
+    .wp-header h1, .wp-subtitle, .wp-author { display: none !important; }
+    .wp-meta { display: none !important; }
+    .wp-divider { display: none !important; }
+    .cost-box, .micro-action { background: #fff !important; border: 0.75pt solid #ccc !important; }
+    .cost-box *, .micro-action * { color: #1a1a1a !important; }
+    .framework-box, .exercise-box, .commit-box, .scenario { background: #fff !important; border: 0.75pt solid #ddd !important; }
+    .section-label, .fw-label, .cb-label, .sb-label, .collection-label { color: var(--gold) !important; }
+    .pull-quote, .cost-box, .framework-box, .exercise-box, .scenario, .faq-item, .research-note { page-break-inside: avoid; }
+    h2, h3, h4 { page-break-after: avoid; }
+    .wp-collection { background: #fff !important; color: #1a1a1a !important; }
+    .wp-collection * { color: #1a1a1a !important; }
+    .cpart-name, .collection-title { color: var(--navy) !important; }
+    .cpart-num, .cpart-papers li::before { color: var(--gold) !important; }
+    .faq-item[open] .faq-a { display: block !important; }
+    body.print-econo * { color: #000 !important; background: #fff !important; box-shadow: none !important; }
+    body.print-econo .framework-box::before { display: none !important; }
+    body.print-econo .section-label, body.print-econo .fw-label, body.print-econo .cb-label,
+    body.print-econo .sb-label, body.print-econo .print-cover .pc-badge { color: #333 !important; }
+    body.print-econo .print-cover { border-bottom-color: #333 !important; }
+    body.print-econo .cost-box, body.print-econo .framework-box, body.print-econo .exercise-box,
+    body.print-econo .commit-box, body.print-econo .scenario, body.print-econo .micro-action { border-color: #999 !important; }
+  }
+
+  
+  /* Tabeller (fra seriernes sig-table) */
+  .sig-table { width: 100%; border-collapse: collapse; }
+  .sig-table th { text-align: left; font-size: 10.5px; letter-spacing: 0.12em; text-transform: uppercase; color: var(--text-light); font-weight: 600; padding: 0 18px 10px 0; border-bottom: 1px solid var(--border); vertical-align: bottom; }
+  .sig-table td { font-size: 15px; line-height: 1.55; color: var(--text-mid); padding: 13px 18px 13px 0; border-bottom: 1px solid var(--border); vertical-align: top; }
+  .sig-table td:first-child { color: var(--navy); font-weight: 500; }
+  .sig-table tbody tr:last-child td { border-bottom: 0; }
+  @media screen and (max-width: 700px) {
+    .sig-table thead { display: none; }
+    .sig-table, .sig-table tbody, .sig-table tr, .sig-table td { display: block; width: 100%; }
+    .sig-table tr { padding: 12px 0; border-bottom: 1px solid var(--border); }
+    .sig-table tbody tr:last-child { border-bottom: 0; }
+    .sig-table td, .sig-table td:first-child { border: 0; padding: 0; width: 100%; font-size: 16px; }
+    .sig-table td + td::before { content: attr(data-label); display: block; font-size: 12px; letter-spacing: 0.12em; text-transform: uppercase; color: var(--text-light); font-weight: 600; margin: 8px 0 2px; }
+  }
+
+  /* Før det knækker — seriens komponenter */
+  .wp-subtitle { max-width: 640px; }
+  .nav-nd-t { color: rgba(255,255,255,0.72); font-size: 13px; letter-spacing: 0.02em; }
+  .nav-nd:hover .nav-nd-t { color: var(--gold-light); }
+  .section ul, .section ol { margin: 0 0 22px 0; padding-left: 0; list-style: none; }
+  .section li { position: relative; padding-left: 26px; font-size: 17.5px; line-height: 1.75; color: var(--text-mid); margin-bottom: 10px; }
+  .section ul > li::before { content: '—'; position: absolute; left: 0; color: var(--gold); }
+  .section ol { counter-reset: fl; }
+  .section ol > li { counter-increment: fl; padding-left: 34px; }
+  .section ol > li::before { content: counter(fl); position: absolute; left: 0; top: 2px; font-family: 'Playfair Display', Georgia, serif; font-size: 18px; color: var(--gold); font-weight: 600; }
+  .section li strong { color: var(--navy); font-weight: 500; }
+  .section .exercise-box ol > li { padding-left: 40px; }
+  .section .exercise-box ol > li::before { top: 2px; width: 26px; height: 26px; background: var(--navy); color: #fff; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-family: 'Outfit', sans-serif; font-size: 13px; font-weight: 600; }
+  .section h3 { font-size: 22px; margin-top: 28px; }
+  .fdk-tablewrap { margin: 26px 0 30px; border-top: 2px solid var(--navy); padding-top: 14px; }
+  .fdk-table td strong { color: var(--navy); font-weight: 600; }
+  .fdk-takeaway { background: var(--gold-pale); border-left: 3px solid var(--gold); padding: 18px 22px; border-radius: 0 4px 4px 0; }
+  .section p.fdk-note { font-size: 15px; color: var(--text-light); font-style: italic; }
+  .section p.pull-quote { font-size: clamp(22px, 3vw, 27px); color: var(--navy); line-height: 1.4; }
+  .fdk-roles { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+  .fdk-role { background: var(--cream); border: 1px solid var(--border); border-radius: 4px; padding: 24px 26px 8px; }
+  .fdk-role-h { font-family: 'Playfair Display', Georgia, serif; font-size: 20px; color: var(--navy); font-weight: 500; margin-bottom: 12px; }
+  .fdk-role li { font-size: 16px; line-height: 1.65; }
+  .fdk-role p { font-size: 16px !important; }
+  @media screen and (max-width: 700px) { .fdk-roles { grid-template-columns: 1fr; } }
+  .fdk-ex h3 { margin: 4px 0 16px; }
+  .fdk-ex p, .fdk-ex li { font-size: 17px; }
+  .commit-box label { font-size: 15px; font-weight: 500; line-height: 1.6; }
+  .fdk-privacy { font-size: 13px !important; color: var(--text-light) !important; margin: 14px 0 0 !important; }
+  .commit-head .ch-status { font-size: 13px; }
+  .fdk-nolink { cursor: default; }
+  .fdk-sources > p { font-size: 15px; line-height: 1.7; color: var(--text-mid); margin-bottom: 18px; }
+  .fdk-sources ul { list-style: none; }
+  .sources-block li { font-size: 15px; }
+  .fdk-author { font-size: 15px; color: var(--text-mid); margin-top: 26px; padding-top: 18px; border-top: 1px solid var(--border); }
+  .fdk-author em { font-style: normal; }
+  .wp-toc a { font-size: 15px; }
+  .cpart-papers a, .cpart-papers .current { font-size: 16px; }
+  .cpart-desc { font-size: 14px; }
+  .collection-intro { font-size: 16px; }
+  .wp-meta { font-size: 12px; }
+  .section-label { font-size: 12px; }
+  .sources-block .sb-label { font-size: 12px; }
+  @media (min-width: 1180px) { .container { max-width: 800px; } }
+  @media screen {
+    .wp-toc-label, .ex-tag, .next-card .nc-tag, .collection-label, .cpart-num, .pdf-cta-label, .read-also a .ra-tag,
+    .sig-table th, .nav-nd-c, .cpart-papers li::before, .footer-series-info .series-label, .footer-tagline, .pdf-hint,
+    .cp-label, .research-note, .wp-meta, .section-label, .sources-block .sb-label { font-size: 12px; }
+  }
+  @media print {
+    .fdk-roles { display: block; }
+    .fdk-role { background: #fff !important; border: 0.75pt solid #ddd !important; margin-bottom: 8pt; page-break-inside: avoid; }
+    .fdk-takeaway { background: #fff !important; border-left: 2pt solid var(--gold) !important; page-break-inside: avoid; }
+    .fdk-tablewrap { page-break-inside: auto; }
+    .sig-table tr { page-break-inside: avoid; }
+    .section { padding: 14pt 0 0; }
+    .section p, .section li { font-size: 10.5pt; line-height: 1.55; margin-bottom: 7pt; }
+    .section h2 { font-size: 19pt; margin-bottom: 10pt; }
+    .section h3 { font-size: 13pt; }
+    .sig-table td { font-size: 9pt; padding: 6pt 10pt 6pt 0; }
+    .sig-table th { font-size: 7.5pt; }
+    .pull-quote, .section p.pull-quote { font-size: 15pt; margin: 14pt 0; }
+    .first p:first-of-type::first-letter { font-size: 40pt; }
+    .commit-box textarea { min-height: 70pt; }
+    .commit-progress, .fdk-privacy, .ch-status { display: none !important; }
+    #naeste .next-grid { display: grid !important; grid-template-columns: 1fr 1fr; gap: 8pt; }
+    #naeste .next-card { background: #fff !important; border: 0.75pt solid #ddd !important; padding: 10pt 12pt; page-break-inside: avoid; }
+    .sources-block { background: #fff !important; padding: 18pt 0; }
+    .sources-block li, .fdk-sources > p, .fdk-author { font-size: 9pt; }
+    .wp-collection { padding: 18pt 0 0; page-break-before: always; }
+    .site-footer { display: none !important; }
+    .collection-part { display: inline-block; width: 48%; vertical-align: top; margin: 0 1.5% 8pt 0 !important; padding-bottom: 8pt !important; page-break-inside: avoid; border-bottom: 0 !important; }
+    .cpart-papers li { padding: 2pt 0 !important; }
+    .cpart-desc { margin-bottom: 4pt !important; }
+    .collection-intro { margin-bottom: 12pt !important; }
+    .collection-title { font-size: 16pt !important; margin-bottom: 8pt !important; }
+    .exercise-box { padding: 16pt 18pt; page-break-inside: avoid; }
+    .fdk-sechead { break-inside: avoid; page-break-inside: avoid; break-after: avoid; page-break-after: avoid; }
+    .fdk-sechead + * { break-before: avoid; page-break-before: avoid; }
+    .section-label { break-after: avoid; page-break-after: avoid; }
+    .commit-box { page-break-inside: avoid; padding: 16pt 18pt; }
+  }
+
+</style>
+<link rel="stylesheet" href="/assets/site.css">
+</head>
+<body>
+
+<div class="progress-bar" id="progressBar"></div>
+
+<nav class="fn-nav" aria-label="Hovednavigation">
+  <div class="fn-in">
+    <a href="/" class="fn-brand" aria-label="Friisnæs – forside">Fr<em>ii</em>snæs</a>
+    <button class="fn-toggle" type="button" aria-label="Menu" aria-controls="fnLinks" aria-expanded="false" onclick="var n=document.getElementById('fnLinks');var o=n.classList.toggle('open');this.setAttribute('aria-expanded',o)">☰</button>
+    <div class="fn-links" id="fnLinks">
+      <a href="/#situationer" data-da="Situationer" data-en="Situations">Situationer</a>
+      <span class="fn-dd">
+        <a href="/executive-coaching.html" class="fn-dd-t" aria-haspopup="true"><span data-da="Ydelser" data-en="Services">Ydelser</span> <span class="fn-dd-c" aria-hidden="true">▾</span></a>
+        <span class="fn-dd-m">
+          <a href="/executive-coaching.html" data-da="Executive Coaching" data-en="Executive Coaching">Executive Coaching</a>
+          <a href="/ceo-sparring.html" data-da="CEO-sparring" data-en="CEO sparring">CEO-sparring</a>
+          <a href="/seg.html" data-da="Ledergrupper (SEG)" data-en="Executive teams (SEG)">Ledergrupper (SEG)</a>
+          <a href="/#format" data-da="Sådan arbejder vi" data-en="How we work">Sådan arbejder vi</a>
+        </span>
+      </span>
+      <a href="/om.html" data-da="Om" data-en="About">Om</a>
+      <a href="/testimonials.html" data-da="Klienter" data-en="Clients">Klienter</a>
+      <span class="fn-dd">
+        <a href="/library.html" class="fn-dd-t active" aria-haspopup="true"><span data-da="Indsigter" data-en="Insights">Indsigter</span> <span class="fn-dd-c" aria-hidden="true">▾</span></a>
+        <span class="fn-dd-m">
+          <a href="/blog.html" data-da="Blogindlæg" data-en="Blog posts">Blogindlæg</a>
+          <a href="/library.html" data-da="Executive Library" data-en="Executive Library">Executive Library</a>
+          <a href="/library.html#brief" data-da="C-Level Brief" data-en="C-Level Brief">C-Level Brief</a>
+          <a href="/vaerktoejer.html" data-da="Værktøjer" data-en="Tools">Værktøjer</a>
+          <a href="/soeg.html" data-da="Søg" data-en="Search">Søg</a>
+        </span>
+      </span>
+      <a href="/boeger.html" data-da="Bøger" data-en="Books">Bøger</a>
+      <a href="/#kontakt" class="fn-cta" data-da="Aftal en samtale" data-en="Arrange a conversation">Aftal en samtale</a>
+    </div>
+  </div>
+</nav>
+
+<div class="print-only print-cover">
+  <div class="pc-badge">Før det knækker · Del 5: Systemet · Paper 11 af 12</div>
+  <div class="pc-title">Ansvar, mandat og rammer</div>
+  <div class="pc-sub">Stress forebygges ikke af den enkelte medarbejder alene og heller ikke af HR alene. Det forebygges, hvor kravene, bemandingen og prioriteringerne besluttes. Dette paper handler om, hvem der har ansvaret, hvem der har mandatet, og hvordan et problem kommer hele vejen op til dem, der kan løse det.</div>
+  <div class="pc-author">Af Thomas Friisnæs · executive coach · 22+ år · friisnaes.com · Version 16. oktober 2026</div>
+</div>
+
+<header class="wp-header">
+  <div class="container wp-header-inner">
+    <div class="wp-meta">
+      <span class="wp-badge">Før det knækker</span>
+      <span class="wp-series">Del 5: Systemet · Paper 11 af 12</span>
+      <span class="wp-readtime">ca. 16 min læsning</span>
+    </div>
+    <h1>Ansvar, mandat <em>og rammer</em></h1>
+    <p class="wp-subtitle">Stress forebygges ikke af den enkelte medarbejder alene og heller ikke af HR alene. Det forebygges, hvor kravene, bemandingen og prioriteringerne besluttes. Dette paper handler om, hvem der har ansvaret, hvem der har mandatet, og hvordan et problem kommer hele vejen op til dem, der kan løse det.</p>
+    <div class="wp-divider"></div>
+    <p class="wp-author">Af <strong>Thomas Friisnæs</strong> · executive coach · 22+ år</p>
+  </div>
+</header>
+
+<nav class="wp-toc" aria-label="Indholdsfortegnelse">
+  <div class="container">
+    <div class="wp-toc-label">Indholdsfortegnelse</div>
+    <ol><li><a href="#s01">Ansvaret ligger hos arbejdsgiveren</a></li><li><a href="#s02">Ansvar og medvirken er ikke det samme</a></li><li><a href="#s03">Casen: Henrik stopper et projekt</a></li><li><a href="#s04">Direktionens greb</a></li><li><a href="#s05">HR’s system</a></li><li><a href="#s06">Arbejdsmiljøorganisationen</a></li><li><a href="#s07">Eskalationsvejen</a></li><li><a href="#s08">Hvad virker på organisationsniveau?</a></li><li><a href="#s09">Casen: Henrik, Ali og rammen</a></li><li><a href="#roller">Til hver rolle</a></li><li><a href="#oevelse">Øvelse: Stop-listen</a></li><li><a href="#konkret">Gør det konkret</a></li><li><a href="#kilder">Evidens og kilder</a></li></ol>
+  </div>
+</nav>
+
+<main class="wp-body">
+<article>
+
+<section class="section first" id="s01">
+  <div class="container">
+    <div class="fdk-sechead"><div class="section-label">01</div>
+    <h2>Ansvaret ligger hos arbejdsgiveren</h2></div>
+<p>Den nuværende bekendtgørelse om psykisk arbejdsmiljø trådte i kraft 1. juli 2026 og afløste en tidligere bekendtgørelse. Den slår fast, at arbejdet skal planlægges, tilrettelægges og udføres, så påvirkningerne i det psykiske arbejdsmiljø er fuldt forsvarlige, både hver for sig og samlet, på kort og på lang sigt (BEK nr. 605/2026, § 5).</p><p>Ansvaret afhænger ikke af, at medarbejderen siger til. Arbejdsgiveren skal selv identificere, vurdere og forebygge påvirkningerne. Bekendtgørelsen har egne regler om blandt andet:</p><div class="fdk-tablewrap"><table class="sig-table fdk-table">
+
+<thead>
+<tr class="header">
+<th>Påvirkning</th>
+<th>Pligt til forebyggelse</th>
+<th>Definition</th>
+<th>Hvad skal vurderes</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td data-label="Påvirkning">Stor arbejdsmængde og tidspres</td>
+<td data-label="Pligt til forebyggelse">§ 13</td>
+<td data-label="Definition">§ 14</td>
+<td data-label="Hvad skal vurderes">§ 15</td>
+</tr>
+<tr class="even">
+<td data-label="Påvirkning">Uklare og modstridende krav</td>
+<td data-label="Pligt til forebyggelse">§ 16</td>
+<td data-label="Definition">§ 17</td>
+<td data-label="Hvad skal vurderes">§ 18</td>
+</tr>
+<tr class="odd">
+<td data-label="Påvirkning">Høje følelsesmæssige krav i arbejdet med mennesker</td>
+<td data-label="Pligt til forebyggelse">§ 19</td>
+<td data-label="Definition">§ 20</td>
+<td data-label="Hvad skal vurderes">§ 21</td>
+</tr>
+<tr class="even">
+<td data-label="Påvirkning">Krænkende handlinger</td>
+<td data-label="Pligt til forebyggelse">§ 22</td>
+<td data-label="Definition">§ 23</td>
+<td data-label="Hvad skal vurderes">§ 24</td>
+</tr>
+</tbody>
+</table></div><p>Stor arbejdsmængde og tidspres er defineret som en ubalance mellem det arbejde, der skal udføres, og den tid, der er til rådighed. Det betyder, at arbejdet udføres intensivt, i højt tempo eller uden pauser til restitution, eller i så mange timer, at det kan påvirke muligheden for restitution (§ 14). Med seriens ord svarer definitionen til to af de tre opmærksomhedspunkter: <em>For meget</em> og <em>For længe</em>. Koblingen er seriens fortolkning, ikke lovens model.</p><p>Bekendtgørelsens forebyggelsesprincipper peger samme vej som serien: Risici skal forhindres og bekæmpes ved kilden, og kollektiv beskyttelse går forud for individuel (bilag 1).</p><p class="pull-quote">Den, der sætter målene, ejer også ansvaret for belastningen.</p>
+  </div>
+</section>
+
+<section class="section" id="s02">
+  <div class="container">
+    <div class="fdk-sechead"><div class="section-label">02</div>
+    <h2>Ansvar og medvirken er ikke det samme</h2></div>
+<div class="fdk-tablewrap"><table class="sig-table fdk-table">
+
+<thead>
+<tr class="header">
+<th>Rolle</th>
+<th>Ansvar eller medvirken</th>
+<th>Mandat</th>
+<th>Typiske greb</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td data-label="Rolle">Direktionen</td>
+<td data-label="Ansvar eller medvirken">Ansvarlig beslutningstager</td>
+<td data-label="Mandat">Fastlægger mål, bemanding og budget; kan fjerne krav og tilføre ressourcer</td>
+<td data-label="Typiske greb">Stop-liste; prioritering mellem projekter; svarfrister på eskalationer</td>
+</tr>
+<tr class="even">
+<td data-label="Rolle">Lederen</td>
+<td data-label="Ansvar eller medvirken">Ansvar for daglig planlægning inden for sit mandat</td>
+<td data-label="Mandat">Kan omprioritere i teamet; eskalerer det, der ligger uden for mandatet</td>
+<td data-label="Typiske greb">Den første samtale (Paper 08); fravalg; aftaleskabelon</td>
+</tr>
+<tr class="odd">
+<td data-label="Rolle">HR</td>
+<td data-label="Ansvar eller medvirken">Ansvar for systemet</td>
+<td data-label="Mandat">Rådgiver og faciliterer; ejer ikke leverancerne</td>
+<td data-label="Typiske greb">Politik, procedurer, ledertræning, data</td>
+</tr>
+<tr class="even">
+<td data-label="Rolle">Arbejdsmiljøorganisationen og tillidsrepræsentanten</td>
+<td data-label="Ansvar eller medvirken">Medvirken i forebyggelse og opfølgning</td>
+<td data-label="Mandat">Deltager i arbejdspladsvurderingen og den årlige drøftelse</td>
+<td data-label="Typiske greb">En sikker vej uden om nærmeste leder</td>
+</tr>
+<tr class="odd">
+<td data-label="Rolle">Medarbejderen</td>
+<td data-label="Ansvar eller medvirken">Medvirken</td>
+<td data-label="Mandat">Kan rejse problemer og bidrage med viden om arbejdet</td>
+<td data-label="Typiske greb">Sig til tidligt; egen plan (Paper 09)</td>
+</tr>
+</tbody>
+</table></div><p>Fordelingen mellem direktion, ledere og HR i tabellen er seriens anbefalede arbejdsdeling, ikke en lovregel. Loven placerer ansvaret hos arbejdsgiveren.</p><p>Loven stiller dog krav til både ledere og medarbejdere:</p><ul>
+<li><strong>Arbejdslederen</strong> skal afværge fare og løse problemer i det fysiske eller psykiske arbejdsmiljø, som kan forringe sikkerhed eller sundhed. Kan han eller hun ikke det, skal arbejdsgiveren straks have besked (arbejdsmiljøloven § 26, stk. 2).</li>
+<li><strong>Medarbejderen</strong> skal give besked om problemer, som kan forringe sikkerhed eller sundhed, og som han eller hun ikke selv kan løse. Beskeden kan gå til et medlem af arbejdsmiljøorganisationen, arbejdslederen eller arbejdsgiveren (§ 28, stk. 2). Nærmeste leder er altså ikke et obligatorisk første trin.</li>
+</ul><p>Medarbejderens pligt er medvirken. Den flytter ikke ansvaret fra arbejdsgiveren.</p><p>Arbejdsmiljøorganisationen og tillidsrepræsentanten er to forskellige roller med hvert sit grundlag. Den samme person kan have begge, hvis valgene holdes hver for sig, og hvis alle ansatte, der ikke er ledere, har valgret og kan vælges som arbejdsmiljørepræsentant (BEK nr. 608/2026, § 28).</p>
+  </div>
+</section>
+
+<section class="section" id="s03">
+  <div class="container">
+    <div class="fdk-sechead"><div class="section-label">03 — Casen</div>
+    <h2>Henrik stopper et projekt</h2></div>
+<p class="fdk-note"><em>Casen er sammensat af typiske forløb og handler ikke om bestemte personer.</em></p><p>Mikkel har to gange eskaleret den modstridende prioritering mellem to direktører (Paper 08). Den anden gang skriver han til Henrik, den administrerende direktør, med en ny frist.</p><p>Henrik indkalder de to direktører og Lone fra HR. Han spørger ikke, hvem der har ret. Han spørger, hvad virksomheden kan levere med de mennesker, den har. Svaret er, at den ikke kan levere begge projekter i den aftalte tid.</p><p>Henrik beslutter at stoppe det ene projekt resten af kvartalet. Det koster noget: En kunde får besked om en senere levering, og en af direktørerne må opgive et mål, han havde lovet sin egen chef.</p><p>Bagefter beder Henrik Ali, arbejdsmiljørepræsentanten, om at sætte arbejdsmængde og modstridende krav på dagsordenen i arbejdsmiljøorganisationen. Han vil vide, om det samme sker andre steder i virksomheden.</p>
+  </div>
+</section>
+
+<section class="section" id="s04">
+  <div class="container">
+    <div class="fdk-sechead"><div class="section-label">04</div>
+    <h2>Direktionens greb</h2></div>
+<p>Direktionen kan ændre de rammer, som alle andre arbejder inden for. Grebene her er forfatterens anbefalinger, ikke lovkrav.</p><ul>
+<li><strong>Kapacitetsreglen og stop-listen.</strong> Nye opgaver kræver, at ledelsen viser, hvor kapaciteten kommer fra: fravalg, ændret omfang eller frist, tilførte ressourcer eller dokumenteret ledig kapacitet. Belastningen må ikke blot flyttes til andre. Stop-listen samler det, der stopper, udskydes eller nedskaleres.</li>
+<li><strong>Én prioritering pr. medarbejder.</strong> Når to ledere stiller krav til den samme person, afgøres rækkefølgen af den leder, der har mandat over begge, og i sidste ende af direktionen. Det må ikke ende hos medarbejderen.</li>
+<li><strong>Svarfrister på eskalationer.</strong> En eskalation er en beslutning, der venter. Aftal, hvor hurtigt den skal besvares. En svarfrist giver aldrig lov til at vente, hvis der er fare. Så skal arbejdsgiveren straks have besked (§ 26, stk. 2).</li>
+<li><strong>Kapacitet før mål.</strong> Mål fastlægges ud fra den kapacitet, der er eller bliver tilført, og ikke omvendt. Bemandingen er ikke en urørlig ramme; den kan også ændres.</li>
+<li><strong>Følg op på data.</strong> Sygefraværet skal inddrages i arbejdspladsvurderingen for at vurdere, om arbejdsmiljøet kan medvirke til fraværet (BEK nr. 608/2026, § 2, stk. 2). Direktionen bør se tallene sammen med arbejdsmængde og eskalationer, ikke kun som en HR-statistik.</li>
+</ul>
+  </div>
+</section>
+
+<section class="section" id="s05">
+  <div class="container">
+    <div class="fdk-sechead"><div class="section-label">05</div>
+    <h2>HR’s system</h2></div>
+<p>I seriens arbejdsdeling ejer HR ikke leverancerne, men systemet, der gør det muligt at opdage og håndtere belastning tidligt.</p><ul>
+<li><strong>Politik og procedurer:</strong> en stresspolitik, der beskriver ansvar, eskalationsvej og hvad der registreres. Se Paper 08 om helbredsoplysninger og data.</li>
+<li><strong>Ledertræning:</strong> WHO’s retningslinjer anbefaler at træne ledere i at støtte medarbejdernes mentale helbred. Det er en stærk anbefaling med moderat sikkerhed i evidensen. Den gælder ledernes viden, holdninger og adfærd og medarbejdernes tilbøjelighed til at søge hjælp. Den dokumenterer ikke i sig selv færre stresssygemeldinger (WHO 2022, anbefaling 4).</li>
+<li><strong>Rimelige tilpasninger:</strong> WHO anbefaler også, at medarbejdere med psykiske helbredsproblemer får rimelige tilpasninger i arbejdet. Anbefalingen er stærk, men evidensen er meget usikker (WHO 2022, anbefaling 3).</li>
+<li><strong>Vejen tilbage:</strong> Ved fravær med psykiske helbredsproblemer anbefaler WHO, at man overvejer arbejdsrettet støtte sammen med evidensbaseret klinisk behandling, eller klinisk behandling alene, for at mindske symptomer og fraværsdage. Arbejdsrettet støtte kan være bedre arbejdsforhold, færre timer, ændrede opgaver eller gradvis tilbagevenden. Anbefalingen er betinget, og evidensen er lav (WHO 2022, anbefaling 11).</li>
+</ul>
+  </div>
+</section>
+
+<section class="section" id="s06">
+  <div class="container">
+    <div class="fdk-sechead"><div class="section-label">06</div>
+    <h2>Arbejdsmiljøorganisationen</h2></div>
+<p>Virksomheder med 10 eller flere ansatte skal som hovedregel have en arbejdsmiljøorganisation. Der er særlige regler for, hvem der tælles med, og for bygge- og anlægsarbejde (BEK nr. 608/2026, §§ 12–14). To opgaver er centrale for forebyggelsen af stress:</p><ul>
+<li><strong>Arbejdspladsvurderingen (APV):</strong> Arbejdsgiveren skal sikre, at der er en skriftlig APV med en risikovurdering, en handlingsplan og opfølgning. Arbejdsforholdene skal afdækkes mindst hvert tredje år, og der skal laves en APV, når ændringer i arbejdet kan påvirke arbejdsmiljøet. Arbejdsmiljøorganisationen eller de ansatte skal deltage i hele processen (arbejdsmiljøloven § 15 a; BEK nr. 608/2026, §§ 2 og 3). Loven omfatter både det fysiske og det psykiske arbejdsmiljø (§ 1), og bekendtgørelsen om psykisk arbejdsmiljø stiller krav om at vurdere arbejdsmængde, tidspres og uklare krav. Er de relevante arbejdsmiljøproblemer i virksomheden, skal de derfor indgå i afdækningen og risikovurderingen.</li>
+<li><strong>Den årlige arbejdsmiljødrøftelse:</strong> Hvert år drøfter arbejdsgiveren og arbejdsmiljøorganisationen, om sidste års mål er nået, og hvilke mål der skal gælde for det kommende år. Også virksomheder uden arbejdsmiljøorganisation skal holde drøftelsen, og arbejdsgiveren skal kunne dokumentere, at den har fundet sted (BEK nr. 608/2026, § 4).</li>
+</ul><p>Hvis arbejdsgiveren ikke følger et forslag fra arbejdsmiljøudvalget, har udvalget krav på en begrundelse inden for tre uger (BEK nr. 608/2026, § 30, stk. 3). Fristen gælder begrundelsen. Den er ikke en ventetid, når der er risici.</p><p class="fdk-note"><em>Afsnit 01, 02 og 06 er en praktisk gennemgang af reglerne, ikke juridisk rådgivning. Konkrete spørgsmål kan rettes til Arbejdstilsynet, din faglige organisation eller din arbejdsgiverorganisation.</em></p>
+  </div>
+</section>
+
+<section class="section" id="s07">
+  <div class="container">
+    <div class="fdk-sechead"><div class="section-label">07</div>
+    <h2>Eskalationsvejen</h2></div>
+<p>Eskalationsvejen er den samme i hele serien:</p><ol type="1">
+<li>Medarbejderen kan gå direkte til nærmeste leder, arbejdsmiljørepræsentanten, tillidsrepræsentanten eller HR. Nærmeste leder behøver ikke være første kontakt, især ikke hvis lederen er en del af problemet.</li>
+<li>Lederen løser det, der ligger inden for mandatet, og eskalerer resten til en navngivet beslutningstager. Kan problemet ikke løses, skal arbejdsgiveren straks have besked (§ 26, stk. 2).</li>
+<li>Beslutningstageren svarer inden for en aftalt frist. Indtil da gælder en midlertidig prioritering, der beskytter medarbejderen. Er der fare, venter ingen på fristen.</li>
+<li>Overskrides fristen, følger den leder, der har eskaleret, op hos den navngivne beslutningstager og om nødvendigt hos direktionen. Den midlertidige beskyttelse opretholdes og revurderes. Opgaven falder ikke automatisk tilbage til medarbejderen.</li>
+</ol><p>“Sig det tidligt” er en invitation, aldrig en anklage. Hvis det ikke blev sagt tidligt, er spørgsmålet ikke “hvorfor sagde du ikke noget?”, men “hvad gør vi nu?”.</p>
+  </div>
+</section>
+
+<section class="section" id="s08">
+  <div class="container">
+    <div class="fdk-sechead"><div class="section-label">08</div>
+    <h2>Hvad virker på organisationsniveau?</h2></div>
+<p>Det ærlige svar er, at evidensen er tyndere, end debatten ofte giver indtryk af.</p><ul>
+<li><strong>Organisatoriske indsatser:</strong> WHO anbefaler, at man overvejer indsatser, der tager fat på de psykosociale risici, gerne med inddragelse af medarbejderne. Anbefalingen er betinget, og evidensen er meget usikker (WHO 2022, anbefaling 1).</li>
+<li><strong>Individuelle tilbud:</strong> En britisk undersøgelse af over 46.000 ansatte i 233 organisationer fandt, at deltagere i individuelle tilbud som mindfulness, kurser i robusthed og stresshåndtering, afspænding og trivselsapps ikke havde det bedre end andre. Undersøgelsen er et øjebliksbillede. Den kan ikke vise årsag og dokumenterer ikke, at tilbuddene er virkningsløse (Fleming 2024). WHO anbefaler selv, at man overvejer universelle kurser i stresshåndtering, men det er en betinget anbefaling med lav evidens (WHO 2022, anbefaling 8).</li>
+<li><strong>Tilbagevenden efter sygemelding:</strong> En metaanalyse fandt stærk evidens for, at indsatser med kontakt til arbejdspladsen og indsatser med flere komponenter fremmer tilbagevenden blandt sygemeldte med psykiske lidelser. Den samlede effekt var lille (Mikkelsen og Rosholm 2018). Men i et dansk randomiseret forsøg med 631 sygemeldte kom deltagerne i den almindelige indsats hurtigere tilbage i arbejde end dem, der fik integreret behandling og rehabilitering. Forfatterne peger på mangelfuld implementering som en mulig forklaring (Hoff m.fl. 2023).</li>
+</ul><p class="fdk-takeaway"><strong>Hvad det betyder:</strong> Serien påstår ikke, at organisatoriske indsatser er bevist bedre end individuelle. Men loven placerer ansvaret ved kilden, og der er ingen dokumentation for, at individuelle tilbud kan erstatte ændringer i arbejdet. Mere indsats er heller ikke automatisk bedre. God gennemførelse er en forudsætning, men ingen garanti for effekt.</p>
+  </div>
+</section>
+
+<section class="section" id="s09">
+  <div class="container">
+    <div class="fdk-sechead"><div class="section-label">09 — Casen</div>
+    <h2>Henrik, Ali og rammen</h2></div>
+<p>Tre måneder senere har arbejdsmiljøorganisationen gennemgået arbejdsmængde og modstridende krav i alle afdelinger. To andre teams havde samme problem som Saras: to ledere, én medarbejder, ingen afklaring.</p><p>Direktionen indfører tre regler: Ingen nye projekter, uden at det er vist, hvor kapaciteten kommer fra. Én prioritering pr. medarbejder, afgjort af den leder, der har mandat over begge, og ellers af direktionen. Svar på eskalationer inden for fem arbejdsdage, og straks, hvis der er fare.</p><p>Ved den årlige arbejdsmiljødrøftelse bliver reglerne et mål for det kommende år. Ali spørger, hvordan de vil vide, om reglerne virker. Ingen har et godt svar endnu. Det er udgangspunktet for 90-dages planen i Paper 12.</p>
+  </div>
+</section>
+
+<section class="section" id="roller">
+  <div class="container">
+    <div class="fdk-sechead"><div class="section-label">Til hver rolle</div>
+    <h2>Hvad du kan gøre</h2></div>
+    <div class="fdk-roles"><div class="fdk-role"><div class="fdk-role-h">Til dig som medarbejder</div><ul>
+<li>Kan du ikke selv løse et problem i arbejdsmiljøet, skal du give besked til arbejdsmiljøorganisationen, din leder eller arbejdsgiveren. Ansvaret for at løse det ligger hos arbejdsgiveren.</li>
+<li>Du kan altid gå til arbejdsmiljørepræsentanten, tillidsrepræsentanten eller HR.</li>
+</ul></div><div class="fdk-role"><div class="fdk-role-h">Til dig som leder</div><ul>
+<li>Løs det, du kan, inden for dit mandat. Kan du ikke løse et problem, der kan forringe sikkerhed eller sundhed, skal arbejdsgiveren straks have besked.</li>
+<li>Skriv eskalationen ned med en navngivet beslutningstager, en konkret frist og en midlertidig løsning. Følg op, hvis fristen overskrides.</li>
+</ul></div><div class="fdk-role"><div class="fdk-role-h">Til dig i HR</div><ul>
+<li>Gør eskalationsvejen synlig for alle medarbejdere.</li>
+<li>Sørg for, at ledertræning og en enkel procedure for den første samtale er på plads.</li>
+<li>Bring sygefravær, arbejdsmængde og eskalationer sammen i ét billede til direktionen.</li>
+</ul></div><div class="fdk-role"><div class="fdk-role-h">Til direktionen</div><ul>
+<li>Indfør kapacitetsreglen: Nye opgaver kræver, at det er vist, hvor kapaciteten kommer fra. Brug stop-listen til fravalgene.</li>
+<li>Afgør prioriteringen, når to ledere stiller krav til samme medarbejder.</li>
+<li>Aftal en svarfrist på eskalationer, og overhold den.</li>
+</ul></div><div class="fdk-role"><div class="fdk-role-h">Til arbejdsmiljøorganisationen</div><ul>
+<li>Sæt arbejdsmængde, tidspres og uklare krav på dagsordenen i APV’en og ved den årlige drøftelse.</li>
+<li>Følg op på, om direktionens beslutninger faktisk fjerner belastning.</li>
+</ul></div></div>
+  </div>
+</section>
+
+<section class="section" id="oevelse">
+  <div class="container">
+    <div class="exercise-box fdk-ex">
+      <div class="fdk-sechead"><div class="ex-tag">Øvelse</div>
+      <h3>Stop-listen</h3></div>
+<p>Brug 20 minutter på næste direktions- eller ledermøde:</p><ol type="1">
+<li>Hvilke projekter og opgaver er sat i gang det seneste halve år?</li>
+<li>Hvor kom kapaciteten fra, da de blev sat i gang?</li>
+<li>Hvor stiller to ledere krav til de samme medarbejdere?</li>
+<li>Hvad stopper, udskydes, nedskaleres eller får tilført ressourcer nu?</li>
+<li>Hvem fortæller det til de berørte, og hvornår?</li>
+</ol>
+    </div>
+  </div>
+</section>
+
+<section class="section" id="konkret">
+  <div class="container">
+    <div class="fdk-sechead"><div class="section-label">Gør det konkret</div>
+    <h2>Dit næste skridt</h2></div>
+<p>Sæt kapacitetsreglen og stop-listen på dagsordenen for næste direktionsmøde. Kom med ét forslag til noget, der kan stoppe eller ændres.</p>
+    <div class="commit-box" id="commit">
+      <div class="commit-head"><span class="ch-paper">Min aftale</span><span class="ch-status" id="commitStatus">Ikke gennemført endnu</span></div>
+      <label for="commitText">Jeg sætter stop-listen på dagsordenen den …</label>
+      <textarea id="commitText" placeholder="Skriv dit næste skridt og en dato"></textarea>
+      <div class="commit-actions">
+        <button class="commit-btn primary" type="button" onclick="saveCommit()">Gem dit næste skridt</button>
+        <button class="commit-btn ghost" type="button" onclick="markDone()">Markér paper som læst</button>
+        <span class="commit-saved" id="commitSaved" aria-live="polite">✓ Gemt i din browser</span>
+      </div>
+      <p class="fdk-privacy">Det, du skriver, gemmes kun i din egen browser på denne enhed. Intet sendes eller gemmes andre steder.</p>
+      <div class="commit-progress">
+        <div class="cp-label"><span>Din læsning af serien</span><span id="cpCount">0 af 12 læst</span></div>
+        <div class="cp-track" id="cpTrack" role="progressbar" aria-valuemin="0" aria-valuemax="12" aria-valuenow="0"><div class="cp-fill" id="cpFill"></div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="section" id="naeste">
+  <div class="container">
+    <div class="section-label">Næste i serien</div>
+    <div class="next-grid"><a class="next-card" href="12-doser-afbryd-forbind.html"><div class="nc-tag">Næste · Paper 12</div><div class="nc-text"><strong>Dosér. Afbryd. Forbind.</strong> — en 90-dages plan for hver rolle.</div></a><a class="next-card" href="index.html"><div class="nc-tag">Serien</div><div class="nc-text"><strong>Før det knækker</strong> — alle tolv papers samlet ét sted.</div></a></div>
+    
+  </div>
+</section>
+
+</article>
+</main>
+
+<section class="sources-block" id="kilder" aria-label="Kilder">
+  <div class="container">
+    <div class="sb-label">Evidens og kilder</div>
+    <div class="fdk-sources"><p>Paperet bygger på dansk arbejdsmiljøregulering og på international forskning om organisatoriske og individuelle indsatser. Grebene i afsnit 04 er forfatterens praksissyntese, ikke testede indsatser.</p><ul>
+<li>Bekendtgørelse om psykisk arbejdsmiljø, BEK nr. 605 af 29. juni 2026, §§ 5–8, 13–24 og bilag 1.</li>
+<li>Bekendtgørelse om systematisk arbejdsmiljøarbejde, BEK nr. 608 af 29. juni 2026, §§ 2–4, 12–14, 28 og 30.</li>
+<li>Bekendtgørelse af lov om arbejdsmiljø, LBK nr. 442 af 24. april 2026, §§ 1, 15, 15 a, 26 og 28.</li>
+<li>World Health Organization (2022). <em>WHO guidelines on mental health at work</em>, anbefaling 1, 3, 4, 8 og 11. ISBN 978-92-4-005305-2.</li>
+<li>Fleming, W. J. (2024). Employee well-being outcomes from individual-level mental health interventions: cross-sectional evidence from the United Kingdom. <em>Industrial Relations Journal</em>, 55(2), 162–182. <a href="https://doi.org/10.1111/irj.12418" rel="noopener" target="_blank">doi.org/10.1111/irj.12418</a></li>
+<li>Mikkelsen, M. B. og Rosholm, M. (2018). Systematic review and meta-analysis of interventions aimed at enhancing return to work for sick-listed workers with common mental disorders, stress-related disorders, somatoform disorders and personality disorders. <em>Occupational and Environmental Medicine</em>, 75(9), 675–686. <a href="https://doi.org/10.1136/oemed-2018-105073" rel="noopener" target="_blank">doi.org/10.1136/oemed-2018-105073</a></li>
+<li>Hoff, A., Poulsen, R. M., Fisker, J. P., Hjorthøj, C., Nordentoft, M., Bojesen, A. B. og Eplov, L. F. (2023). Integrated mental healthcare and vocational rehabilitation for people on sick leave with stress-related disorders: 24-month follow-up of the randomized IBBIS trial. <em>Scandinavian Journal of Work, Environment &amp; Health</em>, 49(4), 303–308. <a href="https://doi.org/10.5271/sjweh.4084" rel="noopener" target="_blank">doi.org/10.5271/sjweh.4084</a></li>
+</ul></div>
+    <p class="fdk-author"><strong>Om forfatteren:</strong> <em>Thomas Friisnæs er executive coach og forfatter til flere bøger og paper-serier om ledelse, struktur og de samtaler, der bliver udskudt. friisnaes.com</em></p>
+  </div>
+</section>
+
+<section class="wp-collection">
+  <div class="container">
+    <div class="collection-label">Før det knækker — serien</div>
+    <h2 class="collection-title">Forebyg og håndtér stress på arbejdet — en praktisk guide til medarbejdere, ledere og HR</h2>
+    <p class="collection-intro">Tolv papers om at forebygge og håndtere stress på arbejdet, før det bliver en sygemelding. Bygget op om tre opmærksomhedspunkter: For meget. For længe. For alene.</p>
+    <div class="collection-part"><div class="cpart-head"><span class="cpart-num">Del 1</span><span class="cpart-name">Sandheden om presset</span></div><p class="cpart-desc">Hvad tallene måler, og hvad stress er og ikke er.</p><ol class="cpart-papers"><li data-n="01"><a href="01-en-million-eller-seks-procent.html">En million eller seks procent?</a></li><li data-n="02"><a href="02-travlhed-er-ikke-stress.html">Travlhed er ikke stress</a></li></ol></div><div class="collection-part"><div class="cpart-head"><span class="cpart-num">Del 2</span><span class="cpart-name">For meget</span></div><p class="cpart-desc">Krav i forhold til tid, ressourcer og indflydelse.</p><ol class="cpart-papers"><li data-n="03"><a href="03-krav-uden-kontrol.html">Krav uden kontrol</a></li><li data-n="04"><a href="04-uklare-krav-er-ogsaa-krav.html">Uklare krav er også krav</a></li></ol></div><div class="collection-part"><div class="cpart-head"><span class="cpart-num">Del 3</span><span class="cpart-name">For længe</span></div><p class="cpart-desc">Restitution, frakobling og det, ledelsen belønner.</p><ol class="cpart-papers"><li data-n="05"><a href="05-arbejdsdagen-der-aldrig-slutter.html">Arbejdsdagen, der aldrig slutter</a></li><li data-n="06"><a href="06-frakoblingsparadokset.html">Frakoblingsparadokset</a></li></ol></div><div class="collection-part"><div class="cpart-head"><span class="cpart-num">Del 4</span><span class="cpart-name">For alene</span></div><p class="cpart-desc">Anerkendelse, den første samtale og vejen tilbage.</p><ol class="cpart-papers"><li data-n="07"><a href="07-naar-indsatsen-ikke-bliver-set.html">Når indsatsen ikke bliver set</a></li><li data-n="08"><a href="08-den-foerste-samtale.html">Den første samtale</a></li><li data-n="09"><a href="09-overblik-foer-overskud.html">Overblik før overskud</a></li></ol></div><div class="collection-part"><div class="cpart-head"><span class="cpart-num">Del 5</span><span class="cpart-name">Systemet</span></div><p class="cpart-desc">Økonomien, ansvaret og rammerne.</p><ol class="cpart-papers"><li data-n="10"><a href="10-regnestykket.html">Regnestykket</a></li><li data-n="11"><span class="current">Ansvar, mandat og rammer — du læser dette</span></li></ol></div><div class="collection-part"><div class="cpart-head"><span class="cpart-num">Finale</span><span class="cpart-name">Planen</span></div><p class="cpart-desc">Én plan for de næste 90 dage, én for hver rolle.</p><ol class="cpart-papers"><li data-n="12"><a href="12-doser-afbryd-forbind.html">Dosér. Afbryd. Forbind.</a></li></ol></div>
+  </div>
+</section>
+
+<section class="pdf-cta">
+  <div class="container">
+    <div class="pdf-cta-label">Tag paperet med dig</div>
+    <div class="pdf-cta-title">Gem som PDF</div>
+    <div class="pdf-cta-sub">Hele paperet i A4, klar til at læse, gemme eller tage med til næste samtale.</div>
+    <div class="pdf-btn-row">
+      <button class="pdf-btn primary" type="button" onclick="friisnaesPdf(false)">Gem som PDF</button>
+      <button class="pdf-btn ghost" type="button" onclick="friisnaesPdf(true)">Printvenlig PDF</button>
+    </div>
+    <div class="pdf-hint">Åbner din browsers udskriv-dialog — vælg “Gem som PDF” som destination.</div>
+  </div>
+</section>
+
+<section class="read-also">
+  <div class="container">
+    <h2>Læs videre</h2>
+    <a href="10-regnestykket.html"><span class="ra-tag">Forrige · Paper 10</span><span class="ra-title">Regnestykket</span></a><a href="12-doser-afbryd-forbind.html"><span class="ra-tag">Næste · Paper 12</span><span class="ra-title">Dosér. Afbryd. Forbind.</span></a><a href="index.html"><span class="ra-tag">Serien</span><span class="ra-title">Før det knækker — alle tolv papers</span></a><a href="/library.html"><span class="ra-tag">Executive Library</span><span class="ra-title">Alle serier og papers</span></a>
+  </div>
+</section>
+
+<footer class="site-footer">
+  <div class="container">
+    <div class="footer-inner">
+      <div>
+        <div class="footer-brand">Friisn&aelig;s</div>
+        <div class="footer-tagline">Karakter · Disciplin · Klarhed</div>
+      </div>
+      <div class="footer-series-info">
+        <div class="series-label">Før det knækker · Del 5: Systemet · Paper 11 af 12</div>
+        <div class="series-next">Næste: <a href="12-doser-afbryd-forbind.html">Dosér. Afbryd. Forbind.</a></div>
+        <a href="/library.html">Se Executive Library →</a>
+      </div>
+    </div>
+  </div>
+</footer>
+
+<script>
+
+  var pb = document.getElementById('progressBar');
+  window.addEventListener('scroll', function () {
+    var h = document.documentElement.scrollHeight - window.innerHeight;
+    pb.style.width = (h > 0 ? (window.scrollY / h) * 100 : 0) + '%';
+  }, { passive: true });
+  // Gemmes kun lokalt i læserens egen browser (namespace fdk_). Intet sendes.
+  var LS_C = 'fdk_p' + ('0' + 11).slice(-2) + '_commit', LS_D = 'fdk_done', PAPER_N = 11, TOTAL = 12;
+  (function () { try { var c = localStorage.getItem(LS_C); if (c) document.getElementById('commitText').value = c; renderProgress(); } catch (e) {} })();
+  function saveCommit() { try { localStorage.setItem(LS_C, document.getElementById('commitText').value); var s = document.getElementById('commitSaved'); s.classList.add('show'); setTimeout(function () { s.classList.remove('show'); }, 2000); } catch (e) {} }
+  function markDone() { try { var d = JSON.parse(localStorage.getItem(LS_D) || '[]'); if (d.indexOf(PAPER_N) === -1) d.push(PAPER_N); localStorage.setItem(LS_D, JSON.stringify(d)); renderProgress(); } catch (e) {} }
+  function renderProgress() { try { var d = JSON.parse(localStorage.getItem(LS_D) || '[]'); var k = d.length; document.getElementById('cpCount').textContent = k + ' af ' + TOTAL + ' læst'; document.getElementById('cpFill').style.width = Math.min(100, k / TOTAL * 100) + '%'; document.getElementById('cpTrack').setAttribute('aria-valuenow', k); if (d.indexOf(PAPER_N) !== -1) document.getElementById('commitStatus').textContent = 'Læst ✓'; } catch (e) {} }
+  function friisnaesPdf(econo) {
+    try {
+      if (econo) document.body.classList.add('print-econo');
+      var cleanup = function () { if (econo) document.body.classList.remove('print-econo'); window.removeEventListener('afterprint', cleanup); };
+      window.addEventListener('afterprint', cleanup); window.print(); setTimeout(cleanup, 1500);
+    } catch (e) { window.print(); }
+  }
+
+</script>
+<footer class="fn-legal fn-legal--slim" role="contentinfo">
+  <div class="fn-legal-in">
+    <a href="/" class="fn-legal-brand" aria-label="Friisnæs – forside">Fr<em>ii</em>snæs</a>
+    <nav class="fn-legal-links" aria-label="Sidefod">
+      <a href="/" data-da="Forside" data-en="Home">Forside</a>
+      <a href="/blog.html" data-da="Blogindlæg" data-en="Blog posts">Blogindlæg</a>
+      <a href="/library.html" data-da="Executive Library" data-en="Executive Library">Executive Library</a>
+      <a href="/boeger.html" data-da="Bøger" data-en="Books">Bøger</a>
+      <a href="/#kontakt" data-da="Kontakt" data-en="Contact">Kontakt</a>
+      <a href="/vilkaar.html" data-da="Vilkår, privatliv og ansvar" data-en="Terms, privacy and liability">Vilkår, privatliv og ansvar</a>
+      <a href="/fortryd.html" data-da="Fortryd aftale" data-en="Cancel a purchase">Fortryd aftale</a>
+    </nav>
+    <div class="fn-legal-copy">&copy; 2026 Friisnæs · CVR-nr. 26569346. <span data-da="Alle rettigheder forbeholdes." data-en="All rights reserved.">Alle rettigheder forbeholdes.</span></div>
+  </div>
+</footer>
+</body>
+</html>
