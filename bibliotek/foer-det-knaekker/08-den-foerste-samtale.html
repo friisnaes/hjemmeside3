@@ -1,0 +1,800 @@
+<!DOCTYPE html>
+<html lang="da">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Den første samtale | Før det knækker | Thomas Friisnæs</title>
+<meta name="description" content="Når en medarbejder bliver presset for hårdt, er den første samtale med lederen ofte det sted, hvor det bliver muligt at gøre noget. Den er ikke en behandling.">
+<meta name="author" content="Thomas Friisnæs">
+<meta name="robots" content="noindex, nofollow, noarchive, nosnippet, noimageindex">
+<meta name="googlebot" content="noindex, nofollow">
+<meta name="referrer" content="no-referrer">
+<link rel="icon" href="/favicon.ico" sizes="any">
+<link rel="icon" href="/favicon-32.png" type="image/png" sizes="32x32">
+<link rel="apple-touch-icon" href="/favicon-apple.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,500;0,600;0,700;0,800;1,400;1,500;1,600&family=Outfit:wght@200;300;400;500;600;700&display=swap" rel="stylesheet">
+<style>
+
+  :root {
+    --navy: #111111; --navy-mid: #1a1a1a; --navy-light: #222222;
+    --gold: #c0392b; --gold-light: #e74c3c; --gold-pale: #f5f4f0;
+    --cream: #faf7f2; --warm-white: #fafaf8;
+    --text: #111111; --text-mid: #444444; --text-light: #777777;
+    --border: #e8e0d0;
+  }
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  body { font-family: 'Outfit', -apple-system, sans-serif; background: var(--warm-white); color: var(--text); font-size: 17px; line-height: 1.75; font-weight: 300; -webkit-font-smoothing: antialiased; }
+  .container { max-width: 760px; margin: 0 auto; padding: 0 32px; }
+
+  /* PROGRESS BAR */
+  .progress-bar { position: fixed; top: 0; left: 0; height: 3px; background: var(--gold); width: 0; z-index: 100; transition: width 0.1s ease; }
+
+  /* NAV */
+  .site-nav { background: var(--navy); border-bottom: 1px solid rgba(192,57,43,0.14); position: sticky; top: 0; z-index: 50; }
+  .nav-inner { max-width: 1100px; margin: 0 auto; padding: 0 32px; display: flex; align-items: center; justify-content: space-between; height: 62px; }
+  .nav-brand { font-family: 'Playfair Display', Georgia, serif; font-size: 24px; font-weight: 500; color: white; text-decoration: none; }
+  .nav-brand em { font-style: italic; color: var(--gold-light); }
+  .nav-links { display: flex; gap: 26px; align-items: center; }
+  .nav-links a { font-size: 13px; color: rgba(255,255,255,0.72); text-decoration: none; letter-spacing: 0.02em; transition: color 0.2s; }
+  .nav-links a:hover, .nav-links a.active { color: var(--gold-light); }
+  .nav-cta { color: var(--navy) !important; background: var(--gold); padding: 8px 16px; border-radius: 2px; font-weight: 500; }
+  .nav-cta:hover { background: var(--gold-light); color: var(--navy) !important; }
+  .nav-toggle { display: none; }
+  .nav-nd { position: relative; display: inline-flex; align-items: center; }
+  .nav-nd-t { display: inline-flex; align-items: center; gap: 4px; cursor: default; }
+  .nav-nd-c { font-size: 9px; opacity: .7; transition: transform .2s; }
+  .nav-nd:hover .nav-nd-c { transform: rotate(180deg); }
+  .nav-nd-m { position: absolute; top: 100%; left: 50%; transform: translateX(-50%) translateY(6px); background: var(--navy-mid); border: 1px solid rgba(192,57,43,0.18); padding: 6px 0; min-width: 180px; opacity: 0; visibility: hidden; transition: all .2s; z-index: 60; display: flex; flex-direction: column; }
+  .nav-nd:hover .nav-nd-m { opacity: 1; visibility: visible; transform: translateX(-50%) translateY(2px); }
+  .nav-nd-m a { padding: 9px 18px !important; font-size: 12.5px; white-space: nowrap; }
+  @media (max-width: 780px) {
+    .nav-links { display: none; }
+    .nav-links.open { display: flex; position: absolute; top: 62px; left: 0; right: 0; background: var(--navy); flex-direction: column; gap: 0; padding: 8px 0; border-bottom: 1px solid rgba(192,57,43,0.14); }
+    .nav-links.open a { padding: 12px 32px; }
+    .nav-toggle { display: block; background: none; border: none; color: white; font-size: 22px; cursor: pointer; padding: 4px 8px; }
+    .nav-nd { flex-direction: column; align-items: flex-start; width: 100%; }
+    .nav-nd-m { position: static; transform: none; opacity: 1; visibility: visible; background: none; border: none; padding: 0 0 0 16px; min-width: 0; }
+    .nav-nd-c { display: none; }
+  }
+
+  /* ARTICLE HEADER */
+  .wp-header { background: var(--navy); color: white; padding: 60px 0 46px; position: relative; overflow: hidden; }
+  .wp-header::before { content: ''; position: absolute; top: -140px; right: -120px; width: 460px; height: 460px; border-radius: 50%; border: 1px solid rgba(192,57,43,0.10); pointer-events: none; }
+  .wp-header-inner { position: relative; z-index: 1; }
+  .wp-meta { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; font-size: 11px; letter-spacing: 0.14em; text-transform: uppercase; margin-bottom: 26px; }
+  .wp-badge { color: var(--navy); background: var(--gold); padding: 4px 11px; border-radius: 2px; font-weight: 600; }
+  .wp-series { color: rgba(255,255,255,0.6); font-weight: 500; }
+  .wp-readtime { color: rgba(255,255,255,0.45); font-weight: 400; }
+  .wp-header h1 { font-family: 'Playfair Display', Georgia, serif; font-size: clamp(36px, 5.6vw, 58px); font-weight: 400; line-height: 1.04; letter-spacing: -0.01em; color: white; margin-bottom: 22px; }
+  .wp-header h1 em { font-style: italic; color: var(--gold-light); }
+  .wp-subtitle { font-size: 18px; line-height: 1.7; color: rgba(255,255,255,0.78); max-width: 600px; font-weight: 300; margin-bottom: 30px; }
+  .wp-divider { width: 46px; height: 2px; background: var(--gold); margin-bottom: 22px; }
+  .wp-author { font-size: 14px; color: rgba(255,255,255,0.62); line-height: 1.7; font-weight: 300; }
+  .wp-author strong { color: white; font-weight: 500; }
+
+  /* TOC */
+  .wp-toc { background: var(--cream); border-bottom: 1px solid var(--border); padding: 34px 0; }
+  .wp-toc-label { font-size: 10px; letter-spacing: 0.2em; text-transform: uppercase; color: var(--gold); font-weight: 600; margin-bottom: 18px; }
+  .wp-toc ol { list-style: none; counter-reset: toc; columns: 2; column-gap: 40px; }
+  .wp-toc li { counter-increment: toc; break-inside: avoid; margin-bottom: 9px; }
+  .wp-toc a { display: flex; gap: 11px; text-decoration: none; color: var(--text-mid); font-size: 14.5px; line-height: 1.45; transition: color 0.2s; }
+  .wp-toc a::before { content: counter(toc, decimal-leading-zero); color: var(--gold); font-size: 11px; font-weight: 600; padding-top: 2px; min-width: 20px; }
+  .wp-toc a:hover { color: var(--gold); }
+  @media (max-width: 600px) { .wp-toc ol { columns: 1; } }
+
+  /* BODY */
+  main.wp-body { padding: 8px 0 0; }
+  .section { padding: 46px 0 4px; }
+  .section-label { font-size: 11px; letter-spacing: 0.16em; text-transform: uppercase; color: var(--gold); font-weight: 600; margin-bottom: 14px; }
+  .section h2 { font-family: 'Playfair Display', Georgia, serif; font-size: clamp(26px, 4vw, 36px); font-weight: 400; line-height: 1.12; color: var(--navy); margin-bottom: 24px; letter-spacing: -0.005em; }
+  .section h3 { font-family: 'Playfair Display', Georgia, serif; font-size: 25px; font-weight: 500; color: var(--navy); margin: 8px 0 16px; }
+  .section p { font-size: 17.5px; line-height: 1.85; color: var(--text-mid); margin-bottom: 20px; }
+  .section p strong { color: var(--navy); font-weight: 500; }
+  .first p:first-of-type::first-letter { font-family: 'Playfair Display', Georgia, serif; font-size: 62px; line-height: 0.8; float: left; color: var(--gold); margin: 8px 12px 0 0; font-weight: 500; }
+
+  /* PULL QUOTE */
+  .pull-quote { font-family: 'Playfair Display', Georgia, serif; font-size: clamp(21px, 3vw, 27px); font-style: italic; font-weight: 400; color: var(--navy); line-height: 1.4; margin: 34px 0; padding-left: 24px; border-left: 2px solid var(--gold); }
+  .pull-quote cite { display: block; font-family: 'Outfit', sans-serif; font-size: 14px; font-style: normal; color: var(--text-light); margin-top: 12px; letter-spacing: 0.02em; }
+
+  /* RESEARCH NOTE */
+  .research-note { background: var(--cream); border-left: 2px solid var(--border); padding: 16px 22px; margin: 22px 0; font-size: 13.5px; line-height: 1.6; color: var(--text-light); }
+  .research-note strong { color: var(--text-mid); font-weight: 500; }
+
+  /* COST BOX */
+  .cost-box { background: var(--navy); color: white; border-radius: 5px; padding: 40px 38px; margin: 40px 0; }
+  .cost-box .cb-label { font-size: 11px; letter-spacing: 0.16em; text-transform: uppercase; color: var(--gold-light); font-weight: 600; margin-bottom: 24px; }
+  .cost-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 26px 34px; }
+  .cost-item .ci-h { font-family: 'Playfair Display', Georgia, serif; font-size: 18px; color: var(--gold-light); font-weight: 500; margin-bottom: 7px; }
+  .cost-item p { font-size: 14.5px; line-height: 1.6; color: rgba(255,255,255,0.72); margin: 0; font-weight: 300; }
+  @media (max-width: 600px) { .cost-grid { grid-template-columns: 1fr; } }
+
+  /* FRAMEWORK BOX */
+  .framework-box { background: var(--cream); border: 1px solid var(--border); border-radius: 5px; padding: 40px 38px; margin: 34px 0; position: relative; }
+  .framework-box::before { content: ''; position: absolute; top: 0; left: 38px; right: 38px; height: 3px; background: var(--gold); }
+  .fw-label { font-size: 11px; letter-spacing: 0.16em; text-transform: uppercase; color: var(--gold); font-weight: 600; margin-bottom: 6px; }
+  .fw-title { font-family: 'Playfair Display', Georgia, serif; font-size: 27px; font-weight: 500; color: var(--navy); margin-bottom: 8px; }
+  .fw-sub { font-size: 14.5px; color: var(--text-mid); margin-bottom: 28px; font-weight: 300; }
+  .fw-step { display: flex; gap: 20px; padding: 20px 0; border-top: 1px solid var(--border); }
+  .fw-step:first-of-type { border-top: none; }
+  .fw-letter { font-family: 'Playfair Display', Georgia, serif; font-size: 30px; font-weight: 600; color: var(--gold); line-height: 1; min-width: 34px; }
+  .fw-step-body h4 { font-family: 'Playfair Display', Georgia, serif; font-size: 20px; font-weight: 500; color: var(--navy); margin-bottom: 5px; }
+  .fw-step-body p { font-size: 15px; line-height: 1.65; color: var(--text-mid); margin: 0; font-weight: 300; }
+
+  /* SCENARIO */
+  .scenario { background: var(--gold-pale); border-radius: 5px; padding: 26px 30px; margin: 26px 0; }
+  .scenario .sc-label { font-size: 10px; letter-spacing: 0.16em; text-transform: uppercase; color: var(--gold); font-weight: 600; margin-bottom: 14px; }
+  .scenario p { font-size: 16px; line-height: 1.75; color: var(--text-mid); margin: 0; font-style: italic; }
+
+  /* SIGNS LIST */
+  .signs { margin: 22px 0; }
+  .signs .signs-h { font-size: 15px; font-weight: 600; color: var(--navy); margin-bottom: 12px; }
+  .signs ul { list-style: none; }
+  .signs li { position: relative; padding-left: 24px; margin-bottom: 10px; font-size: 15.5px; line-height: 1.6; color: var(--text-mid); }
+  .signs li::before { content: '—'; position: absolute; left: 0; color: var(--gold); }
+
+  /* REFLECTION */
+  .reflection { border-top: 1px solid var(--border); border-bottom: 1px solid var(--border); padding: 20px 0; margin: 26px 0; font-family: 'Playfair Display', Georgia, serif; font-style: italic; font-size: 19px; line-height: 1.5; color: var(--navy); }
+
+  /* EXERCISE */
+  .exercise-box { background: white; border: 1px solid var(--border); border-radius: 5px; padding: 38px 36px; margin: 30px 0; }
+  .ex-tag { display: inline-flex; align-items: center; gap: 8px; font-size: 11px; letter-spacing: 0.1em; text-transform: uppercase; color: var(--gold); font-weight: 600; margin-bottom: 6px; }
+  .ex-meta { font-size: 13.5px; color: var(--text-light); margin-bottom: 22px; }
+  .exercise-box ol { counter-reset: ex; list-style: none; }
+  .exercise-box ol li { counter-increment: ex; position: relative; padding-left: 40px; margin-bottom: 16px; font-size: 15.5px; line-height: 1.65; color: var(--text-mid); }
+  .exercise-box ol li::before { content: counter(ex); position: absolute; left: 0; top: 0; width: 26px; height: 26px; background: var(--navy); color: white; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 13px; font-weight: 500; }
+  .exercise-box ol li strong { color: var(--navy); font-weight: 600; }
+
+  /* MICRO ACTION */
+  .micro-action { background: var(--navy); color: white; border-radius: 5px; padding: 36px 34px; margin: 30px 0; }
+  .micro-action .ma-tag { display: inline-block; font-size: 11px; letter-spacing: 0.12em; text-transform: uppercase; color: var(--navy); background: var(--gold); padding: 4px 11px; border-radius: 2px; font-weight: 600; margin-bottom: 18px; }
+  .micro-action h3 { font-family: 'Playfair Display', Georgia, serif; font-size: 23px; color: white; font-weight: 500; margin-bottom: 14px; }
+  .micro-action p { font-size: 15.5px; line-height: 1.7; color: rgba(255,255,255,0.8); margin-bottom: 14px; font-weight: 300; }
+  .micro-action p:last-child { margin-bottom: 0; }
+  .micro-action strong { color: var(--gold-light); font-weight: 500; }
+
+  /* COMMITMENT */
+  .commit-box { background: var(--cream); border: 1px solid var(--border); border-radius: 5px; padding: 36px 34px; margin: 30px 0; }
+  .commit-head { display: flex; justify-content: space-between; align-items: baseline; flex-wrap: wrap; gap: 8px; margin-bottom: 8px; }
+  .commit-head .ch-paper { font-family: 'Playfair Display', Georgia, serif; font-size: 19px; color: var(--navy); font-weight: 500; }
+  .commit-head .ch-status { font-size: 12px; color: var(--text-light); }
+  .commit-box > p { font-size: 15px; color: var(--text-mid); margin-bottom: 18px; }
+  .commit-box label { display: block; font-size: 13px; font-weight: 600; color: var(--navy); margin-bottom: 8px; }
+  .commit-box textarea { width: 100%; min-height: 74px; border: 1px solid var(--border); border-radius: 3px; padding: 12px 14px; font-family: 'Outfit', sans-serif; font-size: 15px; color: var(--text); resize: vertical; background: white; }
+  .commit-box textarea:focus { outline: 2px solid var(--gold-light); outline-offset: 1px; border-color: var(--gold); }
+  .commit-actions { display: flex; gap: 12px; flex-wrap: wrap; margin-top: 16px; align-items: center; }
+  .commit-btn { font-family: 'Outfit', sans-serif; font-size: 14px; font-weight: 500; padding: 11px 22px; border-radius: 2px; border: none; cursor: pointer; transition: all 0.2s; }
+  .commit-btn.primary { background: var(--navy); color: white; }
+  .commit-btn.primary:hover { background: var(--navy-light); }
+  .commit-btn.ghost { background: transparent; color: var(--navy); border: 1px solid var(--border); }
+  .commit-btn.ghost:hover { border-color: var(--gold); }
+  .commit-saved { font-size: 13px; color: var(--gold); font-weight: 500; opacity: 0; transition: opacity 0.3s; }
+  .commit-saved.show { opacity: 1; }
+  .commit-progress { margin-top: 24px; padding-top: 20px; border-top: 1px solid var(--border); }
+  .cp-label { display: flex; justify-content: space-between; font-size: 13px; color: var(--text-mid); margin-bottom: 8px; }
+  .cp-track { height: 6px; background: var(--border); border-radius: 3px; overflow: hidden; }
+  .cp-fill { height: 100%; width: 0%; background: var(--gold); border-radius: 3px; transition: width 0.4s ease; }
+  .cp-link { display: inline-block; margin-top: 14px; font-size: 13px; color: var(--gold); text-decoration: none; }
+  .cp-link:hover { color: var(--navy); }
+
+  /* FAQ */
+  .faq-item { border-bottom: 1px solid var(--border); }
+  .faq-q { display: flex; justify-content: space-between; align-items: center; gap: 16px; padding: 20px 0; cursor: pointer; font-size: 17px; font-weight: 500; color: var(--navy); list-style: none; }
+  .faq-q::-webkit-details-marker { display: none; }
+  .faq-icon { color: var(--gold); font-size: 20px; transition: transform 0.2s; flex-shrink: 0; }
+  .faq-item[open] .faq-icon { transform: rotate(45deg); }
+  .faq-a { padding: 0 0 22px; font-size: 15.5px; line-height: 1.75; color: var(--text-mid); }
+
+  /* NEXT STEPS */
+  .next-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; margin: 26px 0; }
+  .next-card { background: var(--cream); border: 1px solid var(--border); border-radius: 4px; padding: 22px 24px; text-decoration: none; transition: all 0.2s; }
+  .next-card:hover { border-color: var(--gold); }
+  .next-card .nc-tag { font-size: 10px; letter-spacing: 0.14em; text-transform: uppercase; color: var(--gold); font-weight: 600; margin-bottom: 8px; }
+  .next-card .nc-text { font-size: 14.5px; color: var(--text-mid); line-height: 1.55; }
+  .next-card .nc-text strong { color: var(--navy); font-weight: 600; }
+  @media (max-width: 600px) { .next-grid { grid-template-columns: 1fr; } }
+  .start-btn { display: inline-block; background: var(--navy); color: white; padding: 14px 30px; border-radius: 2px; text-decoration: none; font-size: 15px; font-weight: 500; margin-top: 8px; transition: background 0.2s; }
+  .start-btn:hover { background: var(--navy-light); }
+
+  /* SOURCES */
+  .sources-block { background: var(--cream); border-top: 1px solid var(--border); padding: 44px 0; margin-top: 40px; }
+  .sources-block .sb-label { font-size: 11px; letter-spacing: 0.18em; text-transform: uppercase; color: var(--gold); font-weight: 600; margin-bottom: 20px; }
+  .sources-block ul { list-style: none; }
+  .sources-block li { font-size: 14px; line-height: 1.6; color: var(--text-mid); margin-bottom: 12px; padding-left: 16px; position: relative; }
+  .sources-block li::before { content: '·'; position: absolute; left: 0; color: var(--gold); font-weight: 700; }
+  .sources-block li em { font-style: italic; color: var(--navy); }
+  .sources-block li a { color: var(--gold); text-decoration: none; border-bottom: 1px solid rgba(192,57,43,0.3); }
+  .sources-block li a:hover { border-bottom-color: var(--gold); }
+
+  /* COLLECTION (series overview at bottom) */
+  .wp-collection { background: var(--navy); color: white; padding: 60px 0; position: relative; overflow: hidden; }
+  .collection-label { font-size: 10px; letter-spacing: 0.2em; text-transform: uppercase; color: var(--gold); font-weight: 500; margin-bottom: 14px; }
+  .collection-title { font-family: 'Playfair Display', Georgia, serif; font-size: clamp(26px, 4vw, 34px); font-weight: 400; color: white; margin-bottom: 18px; }
+  .collection-intro { font-size: 15px; color: rgba(255,255,255,0.6); max-width: 580px; line-height: 1.7; margin-bottom: 40px; font-weight: 300; }
+  .collection-part { margin-bottom: 32px; padding-bottom: 32px; border-bottom: 1px solid rgba(255,255,255,0.08); }
+  .collection-part:last-child { border-bottom: none; margin-bottom: 0; padding-bottom: 0; }
+  .cpart-head { display: flex; align-items: baseline; gap: 12px; margin-bottom: 8px; }
+  .cpart-num { font-size: 11px; letter-spacing: 0.16em; text-transform: uppercase; color: var(--gold); font-weight: 500; }
+  .cpart-name { font-family: 'Playfair Display', Georgia, serif; font-size: 22px; color: white; font-weight: 500; }
+  .cpart-desc { font-size: 13.5px; color: rgba(255,255,255,0.5); line-height: 1.6; margin-bottom: 18px; font-weight: 300; }
+  .cpart-papers { list-style: none; counter-reset: cpaper; }
+  .cpart-papers.cont { counter-reset: none; }
+  .cpart-papers li { counter-increment: cpaper; display: flex; gap: 14px; padding: 9px 0; align-items: baseline; }
+  .cpart-papers li::before { content: attr(data-n); font-size: 10px; color: rgba(192,57,43,0.7); font-weight: 500; min-width: 20px; }
+  .cpart-papers a { color: rgba(255,255,255,0.82); text-decoration: none; font-size: 15px; transition: color 0.2s; }
+  .cpart-papers a:hover { color: var(--gold-light); }
+  .cpart-papers .current { color: rgba(255,255,255,0.4); font-size: 15px; }
+
+  /* PDF CTA */
+  .pdf-cta { background: var(--cream); border-top: 1px solid var(--border); padding: 44px 0 56px; }
+  .pdf-cta .container { text-align: center; }
+  .pdf-cta-label { font-size: 11px; letter-spacing: 0.18em; text-transform: uppercase; color: var(--gold); font-weight: 500; margin-bottom: 8px; }
+  .pdf-cta-title { font-family: 'Playfair Display', Georgia, serif; font-size: 26px; color: var(--navy); font-weight: 400; margin-bottom: 6px; }
+  .pdf-cta-sub { font-size: 14px; color: var(--text-mid); margin-bottom: 24px; font-weight: 300; }
+  .pdf-btn-row { display: flex; gap: 14px; justify-content: center; flex-wrap: wrap; }
+  .pdf-btn { display: inline-flex; align-items: center; gap: 9px; padding: 13px 24px; border-radius: 3px; font-family: 'Outfit', sans-serif; font-size: 14px; font-weight: 500; letter-spacing: 0.02em; cursor: pointer; border: 1px solid var(--navy); transition: transform 0.15s ease, box-shadow 0.15s ease, background 0.15s ease; text-decoration: none; }
+  .pdf-btn svg { width: 17px; height: 17px; flex-shrink: 0; }
+  .pdf-btn.primary { background: var(--navy); color: #fff; }
+  .pdf-btn.primary:hover { transform: translateY(-1px); box-shadow: 0 6px 18px rgba(17,17,17,0.22); }
+  .pdf-btn.ghost { background: transparent; color: var(--navy); }
+  .pdf-btn.ghost:hover { background: rgba(17,17,17,0.05); transform: translateY(-1px); }
+  .pdf-hint { font-size: 12px; color: var(--text-light); margin-top: 16px; font-weight: 300; }
+
+  /* READ ALSO + FOOTER */
+  .read-also { padding: 46px 0; }
+  .read-also h2 { font-family: 'Playfair Display', Georgia, serif; font-size: 24px; color: var(--navy); font-weight: 500; margin-bottom: 20px; }
+  .read-also a { display: block; padding: 16px 0; border-top: 1px solid var(--border); text-decoration: none; color: var(--text-mid); }
+  .read-also a .ra-tag { font-size: 10px; letter-spacing: 0.14em; text-transform: uppercase; color: var(--gold); font-weight: 600; display: block; margin-bottom: 5px; }
+  .read-also a .ra-title { font-size: 16px; color: var(--navy); }
+  .read-also a:hover .ra-title { color: var(--gold); }
+
+  .site-footer { background: var(--navy); color: white; padding: 44px 0; }
+  .footer-inner { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 24px; }
+  .footer-brand { font-family: 'Playfair Display', Georgia, serif; font-size: 26px; font-weight: 500; color: white; }
+  .footer-tagline { font-size: 12px; letter-spacing: 0.14em; text-transform: uppercase; color: var(--gold); margin-top: 4px; }
+  .footer-series-info { text-align: right; }
+  .footer-series-info .series-label { font-size: 10px; letter-spacing: 0.16em; text-transform: uppercase; color: rgba(255,255,255,0.45); margin-bottom: 4px; }
+  .footer-series-info .series-next { font-family: 'Playfair Display', Georgia, serif; font-size: 18px; color: white; font-weight: 400; }
+  .footer-series-info a { display: inline-block; margin-top: 10px; font-size: 13px; color: var(--gold-light); text-decoration: none; }
+  @media (max-width: 600px) {
+    .container { padding: 0 22px; }
+    .footer-inner { flex-direction: column; align-items: flex-start; }
+    .footer-series-info { text-align: left; }
+    .first p:first-of-type::first-letter { font-size: 50px; }
+  }
+
+  :focus-visible { outline: 2px solid var(--gold-light); outline-offset: 3px; }
+
+  /* PRINT */
+  .print-only { display: none; }
+  @page { size: A4; margin: 20mm 18mm; }
+  @media print {
+    .progress-bar, .site-nav, .wp-toc, .pdf-cta, .commit-actions, .cp-link, .next-grid, .start-btn, .read-also, .faq-icon { display: none !important; }
+    html, body { background: #fff !important; }
+    body { font-size: 10.5pt; line-height: 1.5; color: #1a1a1a; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+    .container { max-width: 100% !important; padding: 0 !important; }
+    .print-only { display: block; }
+    .print-cover { text-align: left; padding: 0 0 20pt; border-bottom: 2pt solid var(--gold); margin-bottom: 20pt; }
+    .print-cover .pc-badge { font-size: 8pt; letter-spacing: 0.2em; text-transform: uppercase; color: var(--gold); font-weight: 600; }
+    .print-cover .pc-title { font-family: 'Playfair Display', Georgia, serif; font-size: 24pt; line-height: 1.1; color: var(--navy); margin: 8pt 0; font-weight: 500; }
+    .print-cover .pc-sub { font-size: 11pt; color: #555; font-style: italic; }
+    .print-cover .pc-author { font-size: 9pt; color: #555; margin-top: 10pt; }
+    .wp-header { background: #fff !important; color: #1a1a1a !important; padding: 0 0 12pt !important; }
+    .wp-header::before { display: none !important; }
+    .wp-header h1, .wp-subtitle, .wp-author { display: none !important; }
+    .wp-meta { display: none !important; }
+    .wp-divider { display: none !important; }
+    .cost-box, .micro-action { background: #fff !important; border: 0.75pt solid #ccc !important; }
+    .cost-box *, .micro-action * { color: #1a1a1a !important; }
+    .framework-box, .exercise-box, .commit-box, .scenario { background: #fff !important; border: 0.75pt solid #ddd !important; }
+    .section-label, .fw-label, .cb-label, .sb-label, .collection-label { color: var(--gold) !important; }
+    .pull-quote, .cost-box, .framework-box, .exercise-box, .scenario, .faq-item, .research-note { page-break-inside: avoid; }
+    h2, h3, h4 { page-break-after: avoid; }
+    .wp-collection { background: #fff !important; color: #1a1a1a !important; }
+    .wp-collection * { color: #1a1a1a !important; }
+    .cpart-name, .collection-title { color: var(--navy) !important; }
+    .cpart-num, .cpart-papers li::before { color: var(--gold) !important; }
+    .faq-item[open] .faq-a { display: block !important; }
+    body.print-econo * { color: #000 !important; background: #fff !important; box-shadow: none !important; }
+    body.print-econo .framework-box::before { display: none !important; }
+    body.print-econo .section-label, body.print-econo .fw-label, body.print-econo .cb-label,
+    body.print-econo .sb-label, body.print-econo .print-cover .pc-badge { color: #333 !important; }
+    body.print-econo .print-cover { border-bottom-color: #333 !important; }
+    body.print-econo .cost-box, body.print-econo .framework-box, body.print-econo .exercise-box,
+    body.print-econo .commit-box, body.print-econo .scenario, body.print-econo .micro-action { border-color: #999 !important; }
+  }
+
+  
+  /* Tabeller (fra seriernes sig-table) */
+  .sig-table { width: 100%; border-collapse: collapse; }
+  .sig-table th { text-align: left; font-size: 10.5px; letter-spacing: 0.12em; text-transform: uppercase; color: var(--text-light); font-weight: 600; padding: 0 18px 10px 0; border-bottom: 1px solid var(--border); vertical-align: bottom; }
+  .sig-table td { font-size: 15px; line-height: 1.55; color: var(--text-mid); padding: 13px 18px 13px 0; border-bottom: 1px solid var(--border); vertical-align: top; }
+  .sig-table td:first-child { color: var(--navy); font-weight: 500; }
+  .sig-table tbody tr:last-child td { border-bottom: 0; }
+  @media screen and (max-width: 700px) {
+    .sig-table thead { display: none; }
+    .sig-table, .sig-table tbody, .sig-table tr, .sig-table td { display: block; width: 100%; }
+    .sig-table tr { padding: 12px 0; border-bottom: 1px solid var(--border); }
+    .sig-table tbody tr:last-child { border-bottom: 0; }
+    .sig-table td, .sig-table td:first-child { border: 0; padding: 0; width: 100%; font-size: 16px; }
+    .sig-table td + td::before { content: attr(data-label); display: block; font-size: 12px; letter-spacing: 0.12em; text-transform: uppercase; color: var(--text-light); font-weight: 600; margin: 8px 0 2px; }
+  }
+
+  /* Før det knækker — seriens komponenter */
+  .wp-subtitle { max-width: 640px; }
+  .nav-nd-t { color: rgba(255,255,255,0.72); font-size: 13px; letter-spacing: 0.02em; }
+  .nav-nd:hover .nav-nd-t { color: var(--gold-light); }
+  .section ul, .section ol { margin: 0 0 22px 0; padding-left: 0; list-style: none; }
+  .section li { position: relative; padding-left: 26px; font-size: 17.5px; line-height: 1.75; color: var(--text-mid); margin-bottom: 10px; }
+  .section ul > li::before { content: '—'; position: absolute; left: 0; color: var(--gold); }
+  .section ol { counter-reset: fl; }
+  .section ol > li { counter-increment: fl; padding-left: 34px; }
+  .section ol > li::before { content: counter(fl); position: absolute; left: 0; top: 2px; font-family: 'Playfair Display', Georgia, serif; font-size: 18px; color: var(--gold); font-weight: 600; }
+  .section li strong { color: var(--navy); font-weight: 500; }
+  .section .exercise-box ol > li { padding-left: 40px; }
+  .section .exercise-box ol > li::before { top: 2px; width: 26px; height: 26px; background: var(--navy); color: #fff; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-family: 'Outfit', sans-serif; font-size: 13px; font-weight: 600; }
+  .section h3 { font-size: 22px; margin-top: 28px; }
+  .fdk-tablewrap { margin: 26px 0 30px; border-top: 2px solid var(--navy); padding-top: 14px; }
+  .fdk-table td strong { color: var(--navy); font-weight: 600; }
+  .fdk-takeaway { background: var(--gold-pale); border-left: 3px solid var(--gold); padding: 18px 22px; border-radius: 0 4px 4px 0; }
+  .section p.fdk-note { font-size: 15px; color: var(--text-light); font-style: italic; }
+  .section p.pull-quote { font-size: clamp(22px, 3vw, 27px); color: var(--navy); line-height: 1.4; }
+  .fdk-roles { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+  .fdk-role { background: var(--cream); border: 1px solid var(--border); border-radius: 4px; padding: 24px 26px 8px; }
+  .fdk-role-h { font-family: 'Playfair Display', Georgia, serif; font-size: 20px; color: var(--navy); font-weight: 500; margin-bottom: 12px; }
+  .fdk-role li { font-size: 16px; line-height: 1.65; }
+  .fdk-role p { font-size: 16px !important; }
+  @media screen and (max-width: 700px) { .fdk-roles { grid-template-columns: 1fr; } }
+  .fdk-ex h3 { margin: 4px 0 16px; }
+  .fdk-ex p, .fdk-ex li { font-size: 17px; }
+  .commit-box label { font-size: 15px; font-weight: 500; line-height: 1.6; }
+  .fdk-privacy { font-size: 13px !important; color: var(--text-light) !important; margin: 14px 0 0 !important; }
+  .commit-head .ch-status { font-size: 13px; }
+  .fdk-nolink { cursor: default; }
+  .fdk-sources > p { font-size: 15px; line-height: 1.7; color: var(--text-mid); margin-bottom: 18px; }
+  .fdk-sources ul { list-style: none; }
+  .sources-block li { font-size: 15px; }
+  .fdk-author { font-size: 15px; color: var(--text-mid); margin-top: 26px; padding-top: 18px; border-top: 1px solid var(--border); }
+  .fdk-author em { font-style: normal; }
+  .wp-toc a { font-size: 15px; }
+  .cpart-papers a, .cpart-papers .current { font-size: 16px; }
+  .cpart-desc { font-size: 14px; }
+  .collection-intro { font-size: 16px; }
+  .wp-meta { font-size: 12px; }
+  .section-label { font-size: 12px; }
+  .sources-block .sb-label { font-size: 12px; }
+  @media (min-width: 1180px) { .container { max-width: 800px; } }
+  @media screen {
+    .wp-toc-label, .ex-tag, .next-card .nc-tag, .collection-label, .cpart-num, .pdf-cta-label, .read-also a .ra-tag,
+    .sig-table th, .nav-nd-c, .cpart-papers li::before, .footer-series-info .series-label, .footer-tagline, .pdf-hint,
+    .cp-label, .research-note, .wp-meta, .section-label, .sources-block .sb-label { font-size: 12px; }
+  }
+  @media print {
+    .fdk-roles { display: block; }
+    .fdk-role { background: #fff !important; border: 0.75pt solid #ddd !important; margin-bottom: 8pt; page-break-inside: avoid; }
+    .fdk-takeaway { background: #fff !important; border-left: 2pt solid var(--gold) !important; page-break-inside: avoid; }
+    .fdk-tablewrap { page-break-inside: auto; }
+    .sig-table tr { page-break-inside: avoid; }
+    .section { padding: 14pt 0 0; }
+    .section p, .section li { font-size: 10.5pt; line-height: 1.55; margin-bottom: 7pt; }
+    .section h2 { font-size: 19pt; margin-bottom: 10pt; }
+    .section h3 { font-size: 13pt; }
+    .sig-table td { font-size: 9pt; padding: 6pt 10pt 6pt 0; }
+    .sig-table th { font-size: 7.5pt; }
+    .pull-quote, .section p.pull-quote { font-size: 15pt; margin: 14pt 0; }
+    .first p:first-of-type::first-letter { font-size: 40pt; }
+    .commit-box textarea { min-height: 70pt; }
+    .commit-progress, .fdk-privacy, .ch-status { display: none !important; }
+    #naeste .next-grid { display: grid !important; grid-template-columns: 1fr 1fr; gap: 8pt; }
+    #naeste .next-card { background: #fff !important; border: 0.75pt solid #ddd !important; padding: 10pt 12pt; page-break-inside: avoid; }
+    .sources-block { background: #fff !important; padding: 18pt 0; }
+    .sources-block li, .fdk-sources > p, .fdk-author { font-size: 9pt; }
+    .wp-collection { padding: 18pt 0 0; page-break-before: always; }
+    .site-footer { display: none !important; }
+    .collection-part { display: inline-block; width: 48%; vertical-align: top; margin: 0 1.5% 8pt 0 !important; padding-bottom: 8pt !important; page-break-inside: avoid; border-bottom: 0 !important; }
+    .cpart-papers li { padding: 2pt 0 !important; }
+    .cpart-desc { margin-bottom: 4pt !important; }
+    .collection-intro { margin-bottom: 12pt !important; }
+    .collection-title { font-size: 16pt !important; margin-bottom: 8pt !important; }
+    .exercise-box { padding: 16pt 18pt; page-break-inside: avoid; }
+    .fdk-sechead { break-inside: avoid; page-break-inside: avoid; break-after: avoid; page-break-after: avoid; }
+    .fdk-sechead + * { break-before: avoid; page-break-before: avoid; }
+    .section-label { break-after: avoid; page-break-after: avoid; }
+    .commit-box { page-break-inside: avoid; padding: 16pt 18pt; }
+  }
+
+</style>
+<link rel="stylesheet" href="/assets/site.css">
+</head>
+<body>
+
+<div class="progress-bar" id="progressBar"></div>
+
+<nav class="fn-nav" aria-label="Hovednavigation">
+  <div class="fn-in">
+    <a href="/" class="fn-brand" aria-label="Friisnæs – forside">Fr<em>ii</em>snæs</a>
+    <button class="fn-toggle" type="button" aria-label="Menu" aria-controls="fnLinks" aria-expanded="false" onclick="var n=document.getElementById('fnLinks');var o=n.classList.toggle('open');this.setAttribute('aria-expanded',o)">☰</button>
+    <div class="fn-links" id="fnLinks">
+      <a href="/#situationer" data-da="Situationer" data-en="Situations">Situationer</a>
+      <span class="fn-dd">
+        <a href="/executive-coaching.html" class="fn-dd-t" aria-haspopup="true"><span data-da="Ydelser" data-en="Services">Ydelser</span> <span class="fn-dd-c" aria-hidden="true">▾</span></a>
+        <span class="fn-dd-m">
+          <a href="/executive-coaching.html" data-da="Executive Coaching" data-en="Executive Coaching">Executive Coaching</a>
+          <a href="/ceo-sparring.html" data-da="CEO-sparring" data-en="CEO sparring">CEO-sparring</a>
+          <a href="/seg.html" data-da="Ledergrupper (SEG)" data-en="Executive teams (SEG)">Ledergrupper (SEG)</a>
+          <a href="/#format" data-da="Sådan arbejder vi" data-en="How we work">Sådan arbejder vi</a>
+        </span>
+      </span>
+      <a href="/om.html" data-da="Om" data-en="About">Om</a>
+      <a href="/testimonials.html" data-da="Klienter" data-en="Clients">Klienter</a>
+      <span class="fn-dd">
+        <a href="/library.html" class="fn-dd-t active" aria-haspopup="true"><span data-da="Indsigter" data-en="Insights">Indsigter</span> <span class="fn-dd-c" aria-hidden="true">▾</span></a>
+        <span class="fn-dd-m">
+          <a href="/blog.html" data-da="Blogindlæg" data-en="Blog posts">Blogindlæg</a>
+          <a href="/library.html" data-da="Executive Library" data-en="Executive Library">Executive Library</a>
+          <a href="/library.html#brief" data-da="C-Level Brief" data-en="C-Level Brief">C-Level Brief</a>
+          <a href="/vaerktoejer.html" data-da="Værktøjer" data-en="Tools">Værktøjer</a>
+          <a href="/soeg.html" data-da="Søg" data-en="Search">Søg</a>
+        </span>
+      </span>
+      <a href="/boeger.html" data-da="Bøger" data-en="Books">Bøger</a>
+      <a href="/#kontakt" class="fn-cta" data-da="Aftal en samtale" data-en="Arrange a conversation">Aftal en samtale</a>
+    </div>
+  </div>
+</nav>
+
+<div class="print-only print-cover">
+  <div class="pc-badge">Før det knækker · Del 4: For alene · Paper 08 af 12</div>
+  <div class="pc-title">Den første samtale</div>
+  <div class="pc-sub">Når en medarbejder bliver presset for hårdt, er den første samtale med lederen ofte det sted, hvor det bliver muligt at gøre noget. Den er ikke en behandling. Den er en arbejdssamtale om krav, restitution og støtte — og om, hvem der kan beslutte hvad.</div>
+  <div class="pc-author">Af Thomas Friisnæs · executive coach · 22+ år · friisnaes.com · Version 16. oktober 2026</div>
+</div>
+
+<header class="wp-header">
+  <div class="container wp-header-inner">
+    <div class="wp-meta">
+      <span class="wp-badge">Før det knækker</span>
+      <span class="wp-series">Del 4: For alene · Paper 08 af 12</span>
+      <span class="wp-readtime">ca. 17 min læsning</span>
+    </div>
+    <h1>Den første <em>samtale</em></h1>
+    <p class="wp-subtitle">Når en medarbejder bliver presset for hårdt, er den første samtale med lederen ofte det sted, hvor det bliver muligt at gøre noget. Den er ikke en behandling. Den er en arbejdssamtale om krav, restitution og støtte — og om, hvem der kan beslutte hvad.</p>
+    <div class="wp-divider"></div>
+    <p class="wp-author">Af <strong>Thomas Friisnæs</strong> · executive coach · 22+ år</p>
+  </div>
+</header>
+
+<nav class="wp-toc" aria-label="Indholdsfortegnelse">
+  <div class="container">
+    <div class="wp-toc-label">Indholdsfortegnelse</div>
+    <ol><li><a href="#s01">Hvorfor den første samtale betyder noget</a></li><li><a href="#s02">Casen: Mikkel og Sara</a></li><li><a href="#s03">Hvornår skal samtalen tages?</a></li><li><a href="#s04">Værktøjet: Den første samtale i fem trin</a></li><li><a href="#s05">Når samtalen går anderledes</a></li><li><a href="#s06">Hvad lederen må spørge om — og hvad HR må vide</a></li><li><a href="#s07">Når lederen er en del af problemet</a></li><li><a href="#s08">Når samtalen ikke er nok</a></li><li><a href="#s09">Casen: Mikkel og Sara, igen</a></li><li><a href="#roller">Til hver rolle</a></li><li><a href="#oevelse">Øvelse: Forbered din første samtale</a></li><li><a href="#konkret">Gør det konkret</a></li><li><a href="#kilder">Evidens og kilder</a></li></ol>
+  </div>
+</nav>
+
+<main class="wp-body">
+<article>
+
+<section class="section first" id="s01">
+  <div class="container">
+    <div class="fdk-sechead"><div class="section-label">01</div>
+    <h2>Hvorfor den første samtale betyder noget</h2></div>
+<p>Det tredje opmærksomhedspunkt i serien hedder <em>For alene</em>: presset bæres uden støtte, uden indflydelse og uden en sikker måde at sige det højt på. Den første samtale er det mest direkte greb mod netop det.</p><p>Forskningen giver samtalen et grundlag, men et afgrænset et. En stor svensk undersøgelse af næsten 14.000 lønmodtagere fandt en sammenhæng mellem høje krav, lav kontrol, lav støtte fra kolleger og hjerte-kar-sygdom. Undersøgelsen var et øjebliksbillede og kan ikke vise, hvad der er årsag (Johnson og Hall 1988).</p><p>WHO anbefaler at træne ledere i at støtte medarbejdernes mentale helbred. Formålet er at forbedre ledernes viden, holdninger og adfærd og at gøre det lettere for medarbejderne at søge hjælp. Det er en stærk anbefaling med moderat sikkerhed i evidensen (WHO 2022). Anbefalingen gælder ledertræning som sådan, ikke en bestemt guide — heller ikke denne.</p><p>En metaanalyse af ti kontrollerede forsøg fandt, at træning forbedrer lederes viden, holdninger og deres egen vurdering af, hvordan de støtter medarbejdere. Der blev ikke fundet en statistisk sikker samlet effekt på medarbejdernes symptomer, og kun få studier undersøgte det. Forfatterne kalder resultaterne for medarbejderne foreløbige (Gayed m.fl. 2018).</p><p>I et randomiseret forsøg i et australsk brand- og redningsvæsen fik ledere fire timers træning. I forsøgets planlagte analyse faldt det arbejdsrelaterede sygefravær blandt deres medarbejdere i de følgende seks måneder, mens det steg i kontrolgruppen. En alternativ analyse, som ikke var planlagt på forhånd, fandt ingen sikker forskel. Årsagen til fraværet blev ikke registreret, så forsøget kan ikke sige noget specifikt om stress. Blandt de ledere, der havde haft en medarbejder langtidssygemeldt med psykisk sygdom, sagde 10 ud af 10 trænede ledere, at de selv havde taget tidlig kontakt, mod 8 ud af 12 i kontrolgruppen (Milligan-Saville m.fl. 2017). Det er ét forsøg i én type organisation, og resultatet kan ikke uden videre overføres til en dansk servicevirksomhed.</p><p class="fdk-takeaway"><strong>Hvad det betyder:</strong> Der er god grund til at lære ledere at tage samtalen. Der er ikke dokumentation for, at én samtale forebygger stress. Samtalen er et begyndelsessted, ikke en løsning.</p><p class="pull-quote">Presset skal kunne bæres. Det kræver pause og opbakning.</p>
+  </div>
+</section>
+
+<section class="section" id="s02">
+  <div class="container">
+    <div class="fdk-sechead"><div class="section-label">02 — Casen</div>
+    <h2>Mikkel og Sara</h2></div>
+<p class="fdk-note"><em>Casen er sammensat af typiske forløb og handler ikke om bestemte personer.</em></p><p>Sara er projektleder i en servicevirksomhed med 180 ansatte. Hendes projekt har fået nye krav to gange på en måned, uden at noget andet er taget af hendes bord (Paper 03). To direktører prioriterer hver sit (Paper 04). Hun svarer på mails om aftenen (Paper 05), og den ekstra indsats er gået ubemærket hen (Paper 07).</p><p>Mikkel er hendes leder. Han er nyudnævnt, og hans mandat er smalt. Han har lagt mærke til, at Sara er holdt op med at sige noget på teammøderne, og at to leverancer er skredet, hvilket ikke ligner hende. Han er usikker. Han vil ikke blande sig i noget privat, og han ved ikke, om han kan ændre på det, der fylder.</p><p>Han beslutter at spørge.</p>
+  </div>
+</section>
+
+<section class="section" id="s03">
+  <div class="container">
+    <div class="fdk-sechead"><div class="section-label">03</div>
+    <h2>Hvornår skal samtalen tages?</h2></div>
+<p>Tidligt. Du skal ikke vide, om det er stress, før du spørger. Du skal kun have set noget, der er værd at spørge til.</p><p>Hold dig til det, du kan se i arbejdet:</p><ul>
+<li>ændringer i, hvordan opgaverne løses, eller i hvordan personen deltager</li>
+<li>leverancer eller aftaler, der skrider, hvor de plejer at holde</li>
+<li>personen siger selv, at det er for meget, eller at det har stået på længe</li>
+<li>kolleger eller arbejdsmiljørepræsentanten gør dig opmærksom på noget</li>
+</ul><p>Du skal ikke screene for symptomer, stille diagnoser eller vurdere helbred. Det er ikke din opgave, og det er ikke din kompetence. Men du skal heller ikke overse tydelige tegn på, at en medarbejder har det meget dårligt. Så reagerer du, spørger og hjælper videre (afsnit 08).</p>
+  </div>
+</section>
+
+<section class="section" id="s04">
+  <div class="container">
+    <div class="fdk-sechead"><div class="section-label">04 — Værktøjet</div>
+    <h2>Den første samtale i fem trin</h2></div>
+<h3 id="trin-1-forbered-dig">Trin 1 · Forbered dig</h3><ul>
+<li>Find et uforstyrret sted og afsæt tid nok. Samtalen må ikke ligge i døren mellem to møder.</li>
+<li>Afklar dit eget mandat: Hvad kan du selv beslutte (prioriteter, frister, opgavefordeling i teamet)? Hvad kræver en beslutning højere oppe?</li>
+<li>Afklar, hvad du vil skrive ned, hvor det opbevares, hvem der har adgang, og hvilke oplysninger der kan blive nødvendige at dele for at gennemføre aftalerne.</li>
+<li>Mind dig selv om din rolle: Du er leder, ikke behandler.</li>
+</ul><h3 id="trin-2-sig-hvad-du-skriver-ned-og-åbn-med-det-du-har-set">Trin 2 · Sig, hvad du skriver ned — og åbn med det, du har set</h3><p>Start med rammen: “Jeg skriver kun ned, hvad vi aftaler om arbejdet, og du får en kopi. Noterne ligger [hvor], og [hvem] har adgang til dem. Skal vi gennemføre en aftale, der kræver andres beslutning, fortæller jeg dig, hvad jeg deler, og med hvem.” Lov ikke mere fortrolighed, end du kan holde.</p><p>Beskriv derefter det konkrete, du har lagt mærke til, og spørg åbent. For eksempel: “Jeg har lagt mærke til, at to leverancer er skredet, og at du har været stille på møderne. Det ligner ikke dig. Hvordan har du det med arbejdet lige nu?”</p><p>Undgå at give det et navn. I praksis åbner det, du konkret har set, ofte mere end spørgsmålet “Er du stresset?”. Lad medarbejderen beskrive sin oplevelse med egne ord.</p><h3 id="trin-3-lyt-efter-de-tre-opmærksomhedspunkter">Trin 3 · Lyt efter de tre opmærksomhedspunkter</h3><p>Spørgsmålene handler om arbejdet, ikke om helbredet.</p><div class="fdk-tablewrap"><table class="sig-table fdk-table">
+
+<thead>
+<tr class="header">
+<th>Opmærksomhedspunkt</th>
+<th>Spørgsmål, du kan stille</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td data-label="Opmærksomhedspunkt">For meget</td>
+<td data-label="Spørgsmål, du kan stille">Hvad fylder mest i dine opgaver lige nu? Er der krav, der er uklare eller modstridende? Hvad ville du sige nej til, hvis du kunne?</td>
+</tr>
+<tr class="even">
+<td data-label="Opmærksomhedspunkt">For længe</td>
+<td data-label="Spørgsmål, du kan stille">Hvor længe har arbejdsmængden eller de modstridende krav stået på? Er der opgaver eller forventninger om at være tilgængelig, som gør det svært at holde fri?</td>
+</tr>
+<tr class="odd">
+<td data-label="Opmærksomhedspunkt">For alene</td>
+<td data-label="Spørgsmål, du kan stille">Hvem kan du sparre med om opgaverne? Hvad har du brug for fra mig?</td>
+</tr>
+</tbody>
+</table></div><p>Lyt mere, end du taler. Det er ikke nødvendigt at løse noget i trin 3.</p><p><strong>Hvis medarbejderen selv fortæller om sit helbred:</strong> Lyt respektfuldt. Spørg ikke ind til diagnose eller behandling. Spørg i stedet, hvilke ændringer i arbejdet der kan hjælpe. At medarbejderen fortæller noget, betyder ikke, at du må skrive det ned eller give det videre.</p><h3 id="trin-4-aftal-inden-for-dit-mandat-og-eskalér-resten">Trin 4 · Aftal inden for dit mandat — og eskalér resten</h3><ul>
+<li>Aftal mindst én konkret ændring, du selv kan beslutte: noget, der stopper, udskydes eller flyttes.</li>
+<li>Flyttes en opgave til en kollega, så tjek, at kollegaen har plads til den, eller tag noget andet af hans eller hendes bord. Ellers flytter du bare belastningen.</li>
+<li>Sig tydeligt, hvad du ikke selv kan beslutte, og hvornår du vender tilbage med svar fra dem, der kan.</li>
+<li>Spørg, om personen ønsker at inddrage HR, arbejdsmiljørepræsentanten eller tillidsrepræsentanten.</li>
+</ul><p>Brug en enkel aftaleskabelon:</p><div class="fdk-tablewrap"><table class="sig-table fdk-table">
+
+<thead>
+<tr class="header">
+<th>Ændring</th>
+<th>Ansvarlig</th>
+<th>Frist</th>
+<th>Midlertidig løsning, til der er en beslutning</th>
+<th>Opfølgning</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td data-label="Ændring"><em>Fristen for leverance B flyttes to uger</em></td>
+<td data-label="Ansvarlig"><em>Mikkel</em></td>
+<td data-label="Frist"><em>I dag</em></td>
+<td data-label="Midlertidig løsning, til der er en beslutning"><em>—</em></td>
+<td data-label="Opfølgning"><em>Tirsdag om en uge</em></td>
+</tr>
+<tr class="even">
+<td data-label="Ændring"><em>Prioritering mellem projekt X og Y</em></td>
+<td data-label="Ansvarlig"><em>Direktionen (Mikkel eskalerer)</em></td>
+<td data-label="Frist"><em>Fredag</em></td>
+<td data-label="Midlertidig løsning, til der er en beslutning"><em>X sættes på pause (godkendt af Henrik; Mikkel orienterer begge direktører)</em></td>
+<td data-label="Opfølgning"><em>Fredag</em></td>
+</tr>
+</tbody>
+</table></div><p class="pull-quote">Den, der sætter målene, ejer også ansvaret for belastningen.</p><h3 id="trin-5-følg-op">Trin 5 · Følg op</h3><ul>
+<li>Aftal en dato for næste samtale, inden I går fra hinanden.</li>
+<li>Send aftalerne til medarbejderen, som I aftalte i trin 2.</li>
+<li>Hold, hvad du har lovet. Uindfriede aftaler gør den næste samtale sværere.</li>
+</ul>
+  </div>
+</section>
+
+<section class="section" id="s05">
+  <div class="container">
+    <div class="fdk-sechead"><div class="section-label">05</div>
+    <h2>Når samtalen går anderledes</h2></div>
+<p><strong>Medarbejderen vil ikke tale:</strong> Respektér det. Ingen skal fortælle om noget privat. Tilbyd en anden at tale med (HR, arbejdsmiljørepræsentanten eller tillidsrepræsentanten), og arbejd videre med de arbejdsforhold, du selv har set.</p><p><strong>Medarbejderen fortæller om mobning, krænkelser, vold eller trusler:</strong> Det er ikke en almindelig samtale om travlhed. Det skal håndteres efter virksomhedens procedure, og bekendtgørelsen om psykisk arbejdsmiljø har egne regler om krænkende handlinger. Inddrag HR og arbejdsmiljøorganisationen.</p><p><strong>Direktionen svarer ikke:</strong> En ny mødedato er ikke nok, hvis belastningen fortsætter. Aftal en midlertidig prioritering, der beskytter medarbejderen, til der er en beslutning, og eskalér igen med en klar frist.</p><p><strong>Det haster:</strong> Er belastningen alvorlig eller bliver hurtigt værre, så venter du ikke på en planlagt samtale. Tag den samme dag.</p>
+  </div>
+</section>
+
+<section class="section" id="s06">
+  <div class="container">
+    <div class="fdk-sechead"><div class="section-label">06</div>
+    <h2>Hvad lederen må spørge om — og hvad HR må vide</h2></div>
+<p>Samtalen handler om arbejdet: opgaver, krav, rytme og støtte. Den handler ikke om diagnoser, medicin eller behandling.</p><ul>
+<li><strong>Diagnose:</strong> Efter helbredsoplysningsloven må arbejdsgiveren kun spørge til en sygdom eller symptomer, hvis det har væsentlig betydning for, om medarbejderen kan udføre det konkrete arbejde. Arbejdsgiveren kan som udgangspunkt ikke bede om en diagnose, og det er i strid med loven at spørge fast, hvad medarbejderen fejler, når hun melder sig syg. Det er derimod lovligt at spørge, hvilke opgaver medarbejderen kan løse, hvor længe fraværet forventes at vare, og hvilke tilpasninger der kan hjælpe (Beskæftigelsesministeriet 2009).</li>
+<li><strong>Lægelig dokumentation:</strong> Den går gennem de faste procedurer. Arbejdsgiveren kan for eksempel bede om en mulighedserklæring. Første del udfyldes af arbejdsgiver og medarbejder sammen, anden del af medarbejderens læge, og arbejdsgiveren betaler (sygedagpengeloven § 36 a).</li>
+<li><strong>Før og under sygdom:</strong> Den tidlige arbejdssamtale kan holdes før en sygemelding. Reglerne nedenfor om sygefraværssamtale og fastholdelsesplan vedrører et sygeforløb.</li>
+<li><strong>Sygefraværssamtale:</strong> Arbejdsgiveren skal holde samtalen senest fire uger efter første sygedag. Forhindrer sygdommen et møde, holdes den så vidt muligt i telefonen. Der er undtagelser, og overenskomster kan fastsætte andet (sygedagpengeloven § 7 a).</li>
+<li><strong>Fastholdelsesplan:</strong> Forventes medarbejderen ikke tilbage inden for otte uger fra første sygedag, kan hun bede om en fastholdelsesplan. Anmodningen kan fremsættes når som helst i sygeforløbet, også før der er gået otte uger. Arbejdsgiveren kan afslå, hvis han eller hun vurderer, at der ikke er behov for en plan (sygedagpengeloven § 7 b).</li>
+<li><strong>Hvad der må registreres:</strong> Sygefravær og sygeperioder er almindelige personoplysninger. Helbredsoplysninger er følsomme oplysninger, som kræver et særligt retsgrundlag, og kun det nødvendige må behandles. En note, der kaldes en aftale om arbejdet, kan stadig indeholde helbredsoplysninger gennem sit indhold eller sin sammenhæng. Relevante kolleger må gerne få at vide, at en medarbejder er fraværende, men som udgangspunkt ikke hvorfor (Datatilsynet 2023).</li>
+<li><strong>Opbevaring:</strong> Gem kun oplysninger til et konkret formål, så længe formålet består. Oplysninger må ikke gemmes på en løs antagelse om, at de måske kan bruges senere (Datatilsynet 2023).</li>
+<li><strong>HR’s rolle:</strong> HR rådgiver lederen og medarbejderen om procedurer, tilpasninger og rettigheder. HR er ikke en fortrolig behandler. Medarbejderen skal vide, hvad der registreres, og hvem der får det at vide.</li>
+</ul><p class="fdk-note"><em>Afsnittet er en praktisk gennemgang af reglerne, ikke juridisk rådgivning. Konkrete spørgsmål kan rettes til Arbejdstilsynet, din faglige organisation eller din arbejdsgiverorganisation.</em></p>
+  </div>
+</section>
+
+<section class="section" id="s07">
+  <div class="container">
+    <div class="fdk-sechead"><div class="section-label">07</div>
+    <h2>Når lederen er en del af problemet</h2></div>
+<p>Nogle gange er det lederens krav, prioriteringer eller adfærd, der presser. Så kan den første samtale med lederen være den sværeste vej.</p><p>Medarbejderen kan altid gå til arbejdsmiljørepræsentanten, tillidsrepræsentanten eller HR. Og lederen kan selv række ud efter sin egen leder, når presset kræver beslutninger uden for hans eller hendes mandat.</p><p>“Sig det tidligt” er en invitation, aldrig en anklage. Hvis det ikke blev sagt tidligt, er spørgsmålet ikke “hvorfor sagde du ikke noget?”, men “hvad gør vi nu?”.</p>
+  </div>
+</section>
+
+<section class="section" id="s08">
+  <div class="container">
+    <div class="fdk-sechead"><div class="section-label">08</div>
+    <h2>Når samtalen ikke er nok</h2></div>
+<p>Lederen skal ikke vurdere helbred, men kan opfordre til at kontakte egen læge, hvis medarbejderen fortæller om vedvarende søvnproblemer, at hun ikke kan koble af, eller at hun har det dårligt. Er der akut fare, ringes 112.</p><p>Hvis en sygemelding bliver nødvendig, er det ikke et nederlag for nogen. Så handler den næste samtale om, hvordan kontakten holdes, og hvordan vejen tilbage kan se ud (Paper 09).</p>
+  </div>
+</section>
+
+<section class="section" id="s09">
+  <div class="container">
+    <div class="fdk-sechead"><div class="section-label">09 — Casen</div>
+    <h2>Mikkel og Sara, igen</h2></div>
+<p>Mikkel tog samtalen en tirsdag formiddag i et lille mødelokale. Han startede med at sige, at han kun ville skrive aftalerne om arbejdet ned, og at Sara ville få dem. Så tog han fat i de skredne leverancer og spurgte, hvordan hun havde det med arbejdet. Hun sagde først, at det gik. Da han spurgte, hvad hun ville sige nej til, hvis hun kunne, kom resten.</p><p>De aftalte to ting, Mikkel selv kunne beslutte: En frist blev flyttet to uger, og et mindre projekt blev givet videre til en kollega, der samtidig fik en anden opgave taget af sit bord. Den modstridende prioritering mellem de to direktører kunne Mikkel ikke løse. Han lovede at tage den op med direktionen og vende tilbage fredag. Samme eftermiddag ringede han til Henrik, den administrerende direktør, som godkendte, at systemprojektet holdt pause, indtil direktionen havde besluttet prioriteringen. Mikkel orienterede begge direktører samme dag. Sara ville gerne have Lone fra HR med i næste samtale.</p><p>Mikkel sendte aftalerne til Sara samme dag. Intet om hendes helbred.</p><p>I næste samtale var Lone med. Hun forklarede, hvor aftalerne lå, og at Mikkel og hun selv havde adgang til dem. Skulle direktionen eller de berørte kolleger vide noget for at gennemføre aftalerne, ville de kun få det nødvendige at vide, for eksempel at projektet var fordelt på en ny måde. Sara ville få at vide, hvad der blev delt, og noterne ville blive slettet, når de ikke længere var nødvendige. Hun nævnte også, at Sara altid kunne gå til Ali, arbejdsmiljørepræsentanten, hvis hun ville tale med en, der ikke var hendes leder eller fra HR.</p><p>Fredag havde direktionen ikke truffet en beslutning. Mikkel fortalte Sara det, som det var. Pausen fortsatte, og han skrev til Henrik, den administrerende direktør, med en ny frist. Hvad der sker, når en beslutning ligger hos direktionen, handler Paper 11 om.</p>
+  </div>
+</section>
+
+<section class="section" id="roller">
+  <div class="container">
+    <div class="fdk-sechead"><div class="section-label">Til hver rolle</div>
+    <h2>Hvad du kan gøre</h2></div>
+    <div class="fdk-roles"><div class="fdk-role"><div class="fdk-role-h">Til dig som medarbejder</div><ul>
+<li>Du må gerne selv bede om samtalen. Du behøver ikke vente på, at din leder lægger mærke til noget.</li>
+<li>Du bestemmer selv, hvad du fortæller om dit helbred. Samtalen handler om arbejdet.</li>
+<li>Er din leder en del af problemet, kan du gå til arbejdsmiljørepræsentanten, tillidsrepræsentanten eller HR.</li>
+</ul></div><div class="fdk-role"><div class="fdk-role-h">Til dig som leder</div><ul>
+<li>Tag samtalen, før du er sikker.</li>
+<li>Kend dit mandat, før du går ind, og eskalér det, du ikke selv kan beslutte.</li>
+<li>Aftal én konkret ændring, en midlertidig løsning for det, der venter på en beslutning, og en dato for opfølgning.</li>
+</ul></div><div class="fdk-role"><div class="fdk-role-h">Til dig i HR</div><ul>
+<li>Giv lederne en enkel guide og træning i at støtte medarbejdernes mentale helbred. Ledertræning er en stærk anbefaling fra WHO.</li>
+<li>Beskriv, hvad der registreres, hvem der ser det, og hvornår det slettes.</li>
+<li>Sørg for, at medarbejderne kender vejen uden om nærmeste leder.</li>
+</ul></div><div class="fdk-role"><div class="fdk-role-h">Til direktionen</div><ul>
+<li>Når en leder eskalerer et prioriteringsproblem, er det en beslutning, der venter på jer. Giv svar inden for en aftalt frist.</li>
+</ul></div></div>
+  </div>
+</section>
+
+<section class="section" id="oevelse">
+  <div class="container">
+    <div class="exercise-box fdk-ex">
+      <div class="fdk-sechead"><div class="ex-tag">Øvelse</div>
+      <h3>Forbered din første samtale</h3></div>
+<p>Brug ti minutter, før du tager samtalen:</p><ol type="1">
+<li>Hvad har jeg konkret set i arbejdet?</li>
+<li>Hvad vil jeg skrive ned, hvem ser det, og hvad vil jeg ikke skrive ned?</li>
+<li>Hvad kan jeg selv beslutte, hvis det viser sig at være for meget?</li>
+<li>Hvem skal jeg gå til med det, jeg ikke kan beslutte, og hvad gør vi i mellemtiden?</li>
+<li>Hvilken dato foreslår jeg til opfølgning?</li>
+</ol>
+    </div>
+  </div>
+</section>
+
+<section class="section" id="konkret">
+  <div class="container">
+    <div class="fdk-sechead"><div class="section-label">Gør det konkret</div>
+    <h2>Dit næste skridt</h2></div>
+<p>Er der en i dit team, du har undret dig over de seneste uger? Book samtalen i dag, til en dag inden for de næste fem arbejdsdage. Haster det, så tag den i dag.</p>
+    <div class="commit-box" id="commit">
+      <div class="commit-head"><span class="ch-paper">Min aftale</span><span class="ch-status" id="commitStatus">Ikke gennemført endnu</span></div>
+      <label for="commitText">Jeg tager den første samtale med … senest …</label>
+      <textarea id="commitText" placeholder="Skriv dit næste skridt og en dato"></textarea>
+      <div class="commit-actions">
+        <button class="commit-btn primary" type="button" onclick="saveCommit()">Gem dit næste skridt</button>
+        <button class="commit-btn ghost" type="button" onclick="markDone()">Markér paper som læst</button>
+        <span class="commit-saved" id="commitSaved" aria-live="polite">✓ Gemt i din browser</span>
+      </div>
+      <p class="fdk-privacy">Det, du skriver, gemmes kun i din egen browser på denne enhed. Intet sendes eller gemmes andre steder.</p>
+      <div class="commit-progress">
+        <div class="cp-label"><span>Din læsning af serien</span><span id="cpCount">0 af 12 læst</span></div>
+        <div class="cp-track" id="cpTrack" role="progressbar" aria-valuemin="0" aria-valuemax="12" aria-valuenow="0"><div class="cp-fill" id="cpFill"></div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="section" id="naeste">
+  <div class="container">
+    <div class="section-label">Næste i serien</div>
+    <div class="next-grid"><a class="next-card" href="09-overblik-foer-overskud.html"><div class="nc-tag">Næste · Paper 09</div><div class="nc-text"><strong>Overblik før overskud</strong> — fire trin til at få struktur på arbejdet igen, både forebyggende og på vej tilbage efter en sygemelding.</div></a><a class="next-card" href="index.html"><div class="nc-tag">Serien</div><div class="nc-text"><strong>Før det knækker</strong> — alle tolv papers samlet ét sted.</div></a></div>
+    <p class="fdk-note"><em>Læs også serierne »Den svære samtale« og »Samtalegæld« om de samtaler, der bliver udskudt.</em></p>
+  </div>
+</section>
+
+</article>
+</main>
+
+<section class="sources-block" id="kilder" aria-label="Kilder">
+  <div class="container">
+    <div class="sb-label">Evidens og kilder</div>
+    <div class="fdk-sources"><p>Paperet bygger på forskning om social støtte og ledertræning samt på dansk lovgivning. Trinene i værktøjet er forfatterens praksissyntese, støttet af forskningen i byggestenene, men ikke testet som samlet metode. Samtalen er ikke behandling.</p><ul>
+<li>Gayed, A. m.fl. (2018). Effectiveness of training workplace managers to understand and support the mental health needs of employees: a systematic review and meta-analysis. <em>Occupational and Environmental Medicine</em>, 75(6), 462–470. <a href="https://doi.org/10.1136/oemed-2017-104789" rel="noopener" target="_blank">doi.org/10.1136/oemed-2017-104789</a></li>
+<li>Johnson, J. V. og Hall, E. M. (1988). Job strain, work place social support, and cardiovascular disease: a cross-sectional study of a random sample of the Swedish working population. <em>American Journal of Public Health</em>, 78(10), 1336–1342. <a href="https://doi.org/10.2105/AJPH.78.10.1336" rel="noopener" target="_blank">doi.org/10.2105/AJPH.78.10.1336</a></li>
+<li>Milligan-Saville, J. S. m.fl. (2017). Workplace mental health training for managers and its effect on sick leave in employees: a cluster randomised controlled trial. <em>The Lancet Psychiatry</em>, 4(11), 850–858. <a href="https://doi.org/10.1016/S2215-0366(17)30372-3" rel="noopener" target="_blank">doi.org/10.1016/S2215-0366(17)30372-3</a></li>
+<li>World Health Organization (2022). <em>WHO guidelines on mental health at work</em>, anbefaling 4. ISBN 978-92-4-005305-2.</li>
+<li>Datatilsynet (2023). <em>Vejledning om databeskyttelse i forbindelse med ansættelsesforhold</em>. Marts 2023, afsnit 1.2, 1.3 og 3.1–3.3.</li>
+<li>Beskæftigelsesministeriet (2009). <em>Vejledning om arbejdsgivers indhentelse af oplysninger i forbindelse med lønmodtagerens sygdom</em>, VEJ nr. 9327 af 29. juni 2009.</li>
+<li>Lov om sygedagpenge, LBK nr. 1221 af 9. oktober 2025, §§ 7 a, 7 b og 36 a.</li>
+<li>Bekendtgørelse om psykisk arbejdsmiljø, BEK nr. 605 af 29. juni 2026.</li>
+</ul></div>
+    <p class="fdk-author"><strong>Om forfatteren:</strong> <em>Thomas Friisnæs er executive coach og forfatter til flere bøger og paper-serier om ledelse, struktur og de samtaler, der bliver udskudt. friisnaes.com</em></p>
+  </div>
+</section>
+
+<section class="wp-collection">
+  <div class="container">
+    <div class="collection-label">Før det knækker — serien</div>
+    <h2 class="collection-title">Forebyg og håndtér stress på arbejdet — en praktisk guide til medarbejdere, ledere og HR</h2>
+    <p class="collection-intro">Tolv papers om at forebygge og håndtere stress på arbejdet, før det bliver en sygemelding. Bygget op om tre opmærksomhedspunkter: For meget. For længe. For alene.</p>
+    <div class="collection-part"><div class="cpart-head"><span class="cpart-num">Del 1</span><span class="cpart-name">Sandheden om presset</span></div><p class="cpart-desc">Hvad tallene måler, og hvad stress er og ikke er.</p><ol class="cpart-papers"><li data-n="01"><a href="01-en-million-eller-seks-procent.html">En million eller seks procent?</a></li><li data-n="02"><a href="02-travlhed-er-ikke-stress.html">Travlhed er ikke stress</a></li></ol></div><div class="collection-part"><div class="cpart-head"><span class="cpart-num">Del 2</span><span class="cpart-name">For meget</span></div><p class="cpart-desc">Krav i forhold til tid, ressourcer og indflydelse.</p><ol class="cpart-papers"><li data-n="03"><a href="03-krav-uden-kontrol.html">Krav uden kontrol</a></li><li data-n="04"><a href="04-uklare-krav-er-ogsaa-krav.html">Uklare krav er også krav</a></li></ol></div><div class="collection-part"><div class="cpart-head"><span class="cpart-num">Del 3</span><span class="cpart-name">For længe</span></div><p class="cpart-desc">Restitution, frakobling og det, ledelsen belønner.</p><ol class="cpart-papers"><li data-n="05"><a href="05-arbejdsdagen-der-aldrig-slutter.html">Arbejdsdagen, der aldrig slutter</a></li><li data-n="06"><a href="06-frakoblingsparadokset.html">Frakoblingsparadokset</a></li></ol></div><div class="collection-part"><div class="cpart-head"><span class="cpart-num">Del 4</span><span class="cpart-name">For alene</span></div><p class="cpart-desc">Anerkendelse, den første samtale og vejen tilbage.</p><ol class="cpart-papers"><li data-n="07"><a href="07-naar-indsatsen-ikke-bliver-set.html">Når indsatsen ikke bliver set</a></li><li data-n="08"><span class="current">Den første samtale — du læser dette</span></li><li data-n="09"><a href="09-overblik-foer-overskud.html">Overblik før overskud</a></li></ol></div><div class="collection-part"><div class="cpart-head"><span class="cpart-num">Del 5</span><span class="cpart-name">Systemet</span></div><p class="cpart-desc">Økonomien, ansvaret og rammerne.</p><ol class="cpart-papers"><li data-n="10"><a href="10-regnestykket.html">Regnestykket</a></li><li data-n="11"><a href="11-ansvar-mandat-og-rammer.html">Ansvar, mandat og rammer</a></li></ol></div><div class="collection-part"><div class="cpart-head"><span class="cpart-num">Finale</span><span class="cpart-name">Planen</span></div><p class="cpart-desc">Én plan for de næste 90 dage, én for hver rolle.</p><ol class="cpart-papers"><li data-n="12"><a href="12-doser-afbryd-forbind.html">Dosér. Afbryd. Forbind.</a></li></ol></div>
+  </div>
+</section>
+
+<section class="pdf-cta">
+  <div class="container">
+    <div class="pdf-cta-label">Tag paperet med dig</div>
+    <div class="pdf-cta-title">Gem som PDF</div>
+    <div class="pdf-cta-sub">Hele paperet i A4, klar til at læse, gemme eller tage med til næste samtale.</div>
+    <div class="pdf-btn-row">
+      <button class="pdf-btn primary" type="button" onclick="friisnaesPdf(false)">Gem som PDF</button>
+      <button class="pdf-btn ghost" type="button" onclick="friisnaesPdf(true)">Printvenlig PDF</button>
+    </div>
+    <div class="pdf-hint">Åbner din browsers udskriv-dialog — vælg “Gem som PDF” som destination.</div>
+  </div>
+</section>
+
+<section class="read-also">
+  <div class="container">
+    <h2>Læs videre</h2>
+    <a href="07-naar-indsatsen-ikke-bliver-set.html"><span class="ra-tag">Forrige · Paper 07</span><span class="ra-title">Når indsatsen ikke bliver set</span></a><a href="09-overblik-foer-overskud.html"><span class="ra-tag">Næste · Paper 09</span><span class="ra-title">Overblik før overskud</span></a><a href="index.html"><span class="ra-tag">Serien</span><span class="ra-title">Før det knækker — alle tolv papers</span></a><a href="/library.html"><span class="ra-tag">Executive Library</span><span class="ra-title">Alle serier og papers</span></a>
+  </div>
+</section>
+
+<footer class="site-footer">
+  <div class="container">
+    <div class="footer-inner">
+      <div>
+        <div class="footer-brand">Friisn&aelig;s</div>
+        <div class="footer-tagline">Karakter · Disciplin · Klarhed</div>
+      </div>
+      <div class="footer-series-info">
+        <div class="series-label">Før det knækker · Del 4: For alene · Paper 08 af 12</div>
+        <div class="series-next">Næste: <a href="09-overblik-foer-overskud.html">Overblik før overskud</a></div>
+        <a href="/library.html">Se Executive Library →</a>
+      </div>
+    </div>
+  </div>
+</footer>
+
+<script>
+
+  var pb = document.getElementById('progressBar');
+  window.addEventListener('scroll', function () {
+    var h = document.documentElement.scrollHeight - window.innerHeight;
+    pb.style.width = (h > 0 ? (window.scrollY / h) * 100 : 0) + '%';
+  }, { passive: true });
+  // Gemmes kun lokalt i læserens egen browser (namespace fdk_). Intet sendes.
+  var LS_C = 'fdk_p' + ('0' + 8).slice(-2) + '_commit', LS_D = 'fdk_done', PAPER_N = 8, TOTAL = 12;
+  (function () { try { var c = localStorage.getItem(LS_C); if (c) document.getElementById('commitText').value = c; renderProgress(); } catch (e) {} })();
+  function saveCommit() { try { localStorage.setItem(LS_C, document.getElementById('commitText').value); var s = document.getElementById('commitSaved'); s.classList.add('show'); setTimeout(function () { s.classList.remove('show'); }, 2000); } catch (e) {} }
+  function markDone() { try { var d = JSON.parse(localStorage.getItem(LS_D) || '[]'); if (d.indexOf(PAPER_N) === -1) d.push(PAPER_N); localStorage.setItem(LS_D, JSON.stringify(d)); renderProgress(); } catch (e) {} }
+  function renderProgress() { try { var d = JSON.parse(localStorage.getItem(LS_D) || '[]'); var k = d.length; document.getElementById('cpCount').textContent = k + ' af ' + TOTAL + ' læst'; document.getElementById('cpFill').style.width = Math.min(100, k / TOTAL * 100) + '%'; document.getElementById('cpTrack').setAttribute('aria-valuenow', k); if (d.indexOf(PAPER_N) !== -1) document.getElementById('commitStatus').textContent = 'Læst ✓'; } catch (e) {} }
+  function friisnaesPdf(econo) {
+    try {
+      if (econo) document.body.classList.add('print-econo');
+      var cleanup = function () { if (econo) document.body.classList.remove('print-econo'); window.removeEventListener('afterprint', cleanup); };
+      window.addEventListener('afterprint', cleanup); window.print(); setTimeout(cleanup, 1500);
+    } catch (e) { window.print(); }
+  }
+
+</script>
+<footer class="fn-legal fn-legal--slim" role="contentinfo">
+  <div class="fn-legal-in">
+    <a href="/" class="fn-legal-brand" aria-label="Friisnæs – forside">Fr<em>ii</em>snæs</a>
+    <nav class="fn-legal-links" aria-label="Sidefod">
+      <a href="/" data-da="Forside" data-en="Home">Forside</a>
+      <a href="/blog.html" data-da="Blogindlæg" data-en="Blog posts">Blogindlæg</a>
+      <a href="/library.html" data-da="Executive Library" data-en="Executive Library">Executive Library</a>
+      <a href="/boeger.html" data-da="Bøger" data-en="Books">Bøger</a>
+      <a href="/#kontakt" data-da="Kontakt" data-en="Contact">Kontakt</a>
+      <a href="/vilkaar.html" data-da="Vilkår, privatliv og ansvar" data-en="Terms, privacy and liability">Vilkår, privatliv og ansvar</a>
+      <a href="/fortryd.html" data-da="Fortryd aftale" data-en="Cancel a purchase">Fortryd aftale</a>
+    </nav>
+    <div class="fn-legal-copy">&copy; 2026 Friisnæs · CVR-nr. 26569346. <span data-da="Alle rettigheder forbeholdes." data-en="All rights reserved.">Alle rettigheder forbeholdes.</span></div>
+  </div>
+</footer>
+</body>
+</html>
