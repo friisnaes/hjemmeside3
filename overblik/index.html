@@ -1,0 +1,236 @@
+<!doctype html>
+<html lang="da">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Overblikket: fra døren til samtalen | Friisnæs</title>
+<meta name="description" content="Hele rejsen i Thomas Friisnæs' værktøjskasse: det gratis niveau, abonnementet og retaineren, og hvordan de hænger sammen.">
+<meta name="robots" content="noindex, nofollow">
+<meta name="version" content="0.1.0">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600&family=Playfair+Display:ital,wght@0,500;0,700;1,500&display=swap" rel="stylesheet">
+<style>
+:root{--ink:#111111;--red:#c0392b;--red2:#e74c3c;--paper:#f6f1e8;--card:#fffdf9;--line:#e2d9cb;--mute:#6b655d;--soft:#efe7da;--serif:'Playfair Display',Georgia,serif;--sans:'Outfit',system-ui,-apple-system,sans-serif}
+*{box-sizing:border-box}
+html{scroll-padding-top:24px;scroll-behavior:smooth}
+body{margin:0;background:var(--paper);color:var(--ink);font-family:var(--sans);font-size:17px;line-height:1.6;-webkit-font-smoothing:antialiased}
+a{color:var(--red)}
+.wrap{max-width:1240px;margin:0 auto;padding:0 24px}
+.hero{background:var(--ink);color:#f6f1e8;padding:56px 0 44px;border-bottom:4px solid var(--red)}
+.kicker{font-size:12px;letter-spacing:.22em;text-transform:uppercase;color:var(--red2);font-weight:600}
+.hero h1{font-family:var(--serif);font-weight:700;font-size:clamp(34px,5.4vw,60px);line-height:1.05;margin:12px 0 14px}
+.hero h1 em{font-style:italic;color:var(--red2)}
+.hero p.lead{max-width:760px;color:#d8d0c3;font-size:clamp(17px,1.6vw,19px);margin:0}
+.motto{margin-top:22px;font-family:var(--serif);font-style:italic;color:#bfb6a8}
+.stats{display:flex;gap:28px;flex-wrap:wrap;margin-top:28px}
+.stat b{display:block;font-family:var(--serif);font-size:34px;line-height:1;color:#fff}
+.stat span{font-size:13px;color:#a9a091;letter-spacing:.04em}
+.topnav{display:flex;justify-content:space-between;align-items:center;font-size:14px;margin-bottom:30px;flex-wrap:wrap;gap:8px}
+.topnav a{color:#d8d0c3;text-decoration:none}.topnav a:hover{color:#fff}
+.brand{font-family:var(--serif);font-weight:700;color:#fff!important;font-size:18px}
+h2.sec{font-family:var(--serif);font-size:clamp(26px,3vw,36px);margin:56px 0 6px;line-height:1.1}
+p.secsub{color:var(--mute);margin:0 0 22px;max-width:720px}
+.panel{background:var(--card);border:1px solid var(--line);border-radius:6px}
+/* niveauer */
+.niv{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px}
+.niv .panel{padding:22px 24px;position:relative;overflow:hidden}
+.niv .strokes{display:flex;gap:4px;margin-bottom:12px}.niv .strokes i{display:block;width:22px;height:2px;background:var(--red)}
+.niv h3{font-family:var(--serif);font-size:24px;margin:0 0 4px}.niv .pct{font-family:var(--serif);font-size:15px;color:var(--mute)}
+.niv p{font-size:15px;margin:10px 0 0}.niv .who{font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:var(--red);font-weight:600;margin-top:14px}
+.niv ul{margin:6px 0 0;padding-left:18px;font-size:14.5px}.niv li{margin:2px 0}
+.niv .dark{background:var(--ink);color:#f6f1e8;border-color:var(--ink)}.niv .dark .pct,.niv .dark p{color:#d8d0c3}.niv .dark h3{color:#fff}
+.niv .mid{background:#2a2622;color:#f6f1e8;border-color:#2a2622}.niv .mid .pct,.niv .mid p{color:#d8d0c3}.niv .mid h3{color:#fff}
+/* map */
+.explore{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);gap:28px;padding:10px 0 20px;align-items:start}
+.mapbox{padding:16px 16px 8px;position:sticky;top:16px}
+.maphead{display:flex;justify-content:space-between;align-items:baseline;gap:12px;padding:4px 6px 8px}
+.maphead h3{font-family:var(--serif);font-size:22px;margin:0}
+.hint{font-size:13px;color:var(--mute)}
+svg.map{width:100%;height:auto;display:block}
+.edge{fill:none;stroke:#cfc4b3;stroke-width:1.4;transition:stroke .2s,opacity .2s}
+.edge.on{stroke:var(--red);stroke-width:2.4}
+.map.focus .edge:not(.on){opacity:.18}
+.node{cursor:pointer;outline:none}
+.node circle.dot{stroke:#fffdf9;stroke-width:3}
+.node circle.halo{fill:none;stroke:var(--red);stroke-width:2.5;opacity:0;transition:opacity .2s}
+.node.sel circle.halo,.node:focus-visible circle.halo{opacity:1}
+.node text.n{fill:#fff;font:600 15px var(--sans);pointer-events:none}
+.node text.lbl{fill:var(--ink);font:500 15px var(--sans);pointer-events:none}
+.node text.lbl2{fill:var(--mute);font:400 12px var(--sans);pointer-events:none}
+.map.focus .node:not(.near){opacity:.35}
+.legend{display:flex;flex-wrap:wrap;gap:6px 16px;padding:8px 8px 10px;font-size:12.5px;color:var(--mute)}
+.legend i{display:inline-block;width:11px;height:11px;border-radius:50%;margin-right:6px;vertical-align:-1px}
+.detail{overflow:hidden}
+.band{padding:26px 28px 22px;color:#fff;position:relative}
+.band .num{font-family:var(--serif);font-size:15px;opacity:.75}
+.band h3{font-family:var(--serif);font-size:clamp(26px,2.6vw,34px);line-height:1.12;margin:6px 0 8px}
+.band .sub{color:rgba(255,255,255,.82);font-size:16px;margin:0}
+.band .serie{margin-top:14px;font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:rgba(255,255,255,.7)}
+.band::after{content:"";position:absolute;left:0;right:0;bottom:0;height:4px;background:var(--red)}
+.dbody{padding:22px 28px 28px}
+.badges{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:16px}
+.badge{font-size:12px;font-weight:600;letter-spacing:.06em;text-transform:uppercase;background:var(--soft);color:var(--ink);padding:5px 10px;border-radius:999px}
+.badge.red{background:var(--red);color:#fff}
+.dbody h4{font-size:12px;letter-spacing:.16em;text-transform:uppercase;color:var(--red);margin:16px 0 4px;font-weight:600}
+.dbody p{margin:0 0 8px;font-size:15.5px}
+.gf{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:6px}
+.gf div{background:var(--soft);border-radius:6px;padding:12px 14px;font-size:14.5px}.gf b{display:block;font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:var(--mute);margin-bottom:4px}
+.more a{font-size:14px}
+/* grids */
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:14px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:6px;padding:16px 18px}
+.card .blk{font-size:11px;letter-spacing:.16em;text-transform:uppercase;color:var(--red);font-weight:600}
+.card h4{font-family:var(--serif);font-size:19px;margin:4px 0 6px;line-height:1.2}
+.card p{font-size:14.5px;color:var(--mute);margin:0}
+.card.fixed{background:var(--soft)}
+.sti{display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:14px}
+.sti .card ol{margin:8px 0 0;padding-left:20px;font-size:14.5px}.sti .card li{margin:2px 0}
+.sti .card .hvem{font-size:13.5px;color:var(--mute);margin:0}
+/* ladder */
+.ladder{display:grid;grid-template-columns:1fr;gap:10px}
+.step{display:grid;grid-template-columns:36px minmax(0,1fr) minmax(0,1.2fr);gap:16px;align-items:center;background:var(--card);border:1px solid var(--line);border-radius:6px;padding:14px 18px}
+.step .n{font-family:var(--serif);font-size:24px;color:var(--red)}
+.step b{display:block;font-weight:500}.step small{color:var(--mute);font-size:13px}
+.step .get{background:var(--soft);border-radius:6px;padding:10px 14px;font-size:15px}
+.step.big .get{background:var(--ink);color:#fff}
+/* motor */
+.motor{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:14px}
+.motor .card ul{margin:6px 0 0;padding-left:18px;font-size:14.5px}.motor .card li{margin:3px 0}
+/* status */
+table.mx{width:100%;border-collapse:collapse;font-size:14.5px;background:var(--card);border:1px solid var(--line);border-radius:6px;overflow:hidden}
+.mx th,.mx td{text-align:left;padding:10px 12px;border-bottom:1px solid var(--line);vertical-align:top}
+.mx th{font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:var(--mute);font-weight:600}
+.st{display:inline-block;font-size:11px;font-weight:600;letter-spacing:.06em;text-transform:uppercase;padding:3px 8px;border-radius:999px}
+.st.live{background:var(--ink);color:#fff}.st.pend{background:var(--soft);color:var(--mute)}.st.du{background:var(--red);color:#fff}
+footer{margin:64px 0 40px;font-size:13px;color:var(--mute);border-top:1px solid var(--line);padding-top:18px}
+@media(max-width:900px){.explore{grid-template-columns:1fr}.mapbox{position:static}.niv{grid-template-columns:1fr}.step{grid-template-columns:30px 1fr}.step .get{grid-column:2}.gf{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<header class="hero">
+  <div class="wrap">
+    <nav class="topnav" aria-label="Topnavigation"><a class="brand" href="https://www.friisnaes.com/">Friisnæs</a><span><a href="#rejsen">Rejsen</a> &nbsp;·&nbsp; <a href="#landkortet">Landkortet</a> &nbsp;·&nbsp; <a href="#stierne">Stierne</a> &nbsp;·&nbsp; <a href="#status">Status</a></span></nav>
+    <div class="kicker">Værktøjskassen · hele produktet</div>
+    <h1>Fra døren <em>til samtalen.</em></h1>
+    <p class="lead">Tre niveauer, én rytme. Gratis for alle, der vil vide, hvor de står. Et abonnement for dem, der vil ændre én adfærd på tolv uger. En retainer for dem, der vil have Thomas. Alt bygger på de samme tre spørgsmål: Hvad siger det om min karakter? Hvilken disciplin kræver det? Hvad er klart nu?</p>
+    <div class="stats" id="stats"></div>
+    <div class="motto">Karakter · Disciplin · Klarhed</div>
+  </div>
+</header>
+
+<main class="wrap">
+  <h2 class="sec">Tre niveauer</h2>
+  <p class="secsub">Fyrre procent af værdien ligger i det gratis. Fyrre i abonnementet. De sidste tyve kan kun ske i en samtale. Hvert niveau peger på det næste, og ingen tvinges videre.</p>
+  <div class="niv" id="niv"></div>
+
+  <h2 class="sec" id="rejsen">Rejsen</h2>
+  <p class="secsub">Vælg et punkt på kortet. Hvert punkt har et hvorfor, et hvordan og et hvad, og det siger, hvad brugeren giver, og hvad brugeren får.</p>
+  <section class="explore" aria-label="Kort over rejsen og detaljer">
+    <div class="panel mapbox">
+      <div class="maphead"><h3>Sådan hænger det sammen</h3><span class="hint">Vælg et punkt</span></div>
+      <svg class="map" id="map" viewBox="0 0 980 540" role="group" aria-label="Kort over rejsen fra døren til samtalen"></svg>
+      <div class="legend"><span><i style="background:#9a9286"></i>Gratis, uden login</span><span><i style="background:#111"></i>Abonnement, krypteret</span><span><i style="background:#c0392b"></i>Retainer, med Thomas</span></div>
+    </div>
+    <article class="panel detail" id="detail" aria-live="polite"></article>
+  </section>
+
+  <h2 class="sec">Indgangen: lidt ind, meget ud</h2>
+  <p class="secsub">Abonnenten skal have lyst til mere efter ti minutter, ikke efter tolv uger. Hvert trin koster lidt og giver meget, og den store belønning kommer på tredje trin.</p>
+  <div class="ladder" id="ladder"></div>
+
+  <h2 class="sec" id="landkortet">Landkortet</h2>
+  <p class="secsub">Tolv temaer i tre blokke, og fire faste kort under dem. Alt kan åbnes når som helst. Det, man ikke har åbnet, er også et mønster.</p>
+  <div class="grid" id="kort"></div>
+
+  <h2 class="sec" id="stierne">De otte stier</h2>
+  <p class="secsub">Fire uger, fire kort. Rammen stiller diagnosen, Pejlingen foreslår to eller tre, brugeren vælger én. Eller sætter selv en sammen.</p>
+  <div class="sti" id="stier"></div>
+
+  <h2 class="sec">Motoren</h2>
+  <p class="secsub">Lille med vilje. Alt, der kan ligge i browseren, bliver i browseren. Motoren ser aldrig klartekst, og AI'en har en stopregel.</p>
+  <div class="motor" id="motor"></div>
+
+  <h2 class="sec" id="status">Status og det næste</h2>
+  <p class="secsub">Hvad der er bygget og live, og hvad der mangler, før den første betalende bruger.</p>
+  <table class="mx" id="mx"></table>
+</main>
+
+<footer class="wrap">Thomas Friisnæs · friisnaes.com · Overblikket opdateres, når produktet flytter sig. Version <span id="ver"></span>.</footer>
+
+<script>
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const $=id=>document.getElementById(id);
+$('ver').textContent=document.querySelector('meta[name=version]').content;
+
+const STATS=[['22','gratis værktøjer'],['100+','papers i tolv serier'],['16','kildekort i motoren'],['8','stier'],['53','udfordringer'],['12','uger pr. kvartal']];
+$('stats').innerHTML=STATS.map(([b,s])=>`<div class="stat"><b>${b}</b><span>${s}</span></div>`).join('');
+
+const NIV=[
+ {cls:'',strokes:1,navn:'Gratis',pct:'0 til 40 procent',who:'Alle',
+  p:'Døren, 22 værktøjer og alle papers. Hurtig, regelbaseret feedback uden AI, uden konto, uden at skrive navn. Data bliver i browseren.',
+  ul:['Hvor står du nu: otte udsagn, fire dimensioner, én sætning','Tre skridt: de værktøjer og papers, der passer til placeringen','Vejen til næste niveau er synlig, aldrig påtrængende']},
+ {cls:'mid',strokes:2,navn:'Abonnement',pct:'41 til 80 procent',who:'Efter invitation',
+  p:'Processen: profil, spørgeramme, diagnose og stier på fire uger med modspil i Thomas\' tankegang og de bedstes praksis. Krypteret med brugerens egen PIN.',
+  ul:['Mandag tema, træning i ugens løb, review fredag','Mønsterspejl efter hver sti, papiret efter tolv uger','AI til øvelse, refleksion, aftaler og forberedelse. Ikke til åben lederudvikling']},
+ {cls:'dark',strokes:3,navn:'Retainer',pct:'81 til 100 procent',who:'Personlig aftale',
+  p:'Det, der kun kan ske i en samtale: tillid, mod, personlige kriser, de beslutninger, der ikke kan vendes med et værktøj. Værktøjet er her kun en påmindelse om, at Thomas kommer i morgen.',
+  ul:['Papiret fra abonnementet er indgangen','Thomas læser, hvad brugeren selv har skrevet','Ingen automatisering af det, der ikke kan automatiseres']}];
+$('niv').innerHTML=NIV.map(n=>`<div class="panel ${n.cls}"><div class="strokes">${'<i></i>'.repeat(n.strokes)}</div><h3>${n.navn}</h3><div class="pct">${n.pct}</div><p>${n.p}</p><div class="who">${n.who}</div><ul>${n.ul.map(x=>`<li>${x}</li>`).join('')}</ul></div>`).join('');
+
+// Rejsen: punkter på kortet. niv: g (gratis), a (abonnement), r (retainer).
+const NODES=[
+ {id:'doeren',n:1,navn:'Døren',sub:'Hvor står du nu?',niv:'g',x:90,y:100,tid:'To minutter',giver:'Otte udsagn, tre valg, én sætning om de næste 90 dage',faar:'Din placering på fire dimensioner, tre skridt, tre papers',hvorfor:'Alle skal kunne begynde uden at skrive navn. Det gratis niveau er ikke en teaser. Det er fyrre procent af værdien.',hvordan:'Regelbaseret, uden AI. Fire dimensioner fra Egon Zehnders model for potentiale: nysgerrighed, indsigt, engagement, beslutsomhed. Resultatet gemmes kun i browseren og tages med ind i abonnementet, hvis brugeren vil.',hvad:'Et paper på skærmen med placering, tre værktøjer og tre papers, og en synlig vej til næste niveau.',link:['/vaerktoejer/hvor-staar-du-nu/','Åbn døren']},
+ {id:'vaerktoejer',n:2,navn:'Værktøjerne',sub:'22 gratis, 100+ papers',niv:'g',x:90,y:270,tid:'Når det passer',giver:'Et kvarter ad gangen',faar:'Konkrete svar: not-to-do, kalenderen, den svære samtale, blinde vinkler',hvorfor:'Lavthængende frugter skal plukkes gratis. Det, der kan løses med en struktur, skal ikke koste et abonnement.',hvordan:'Alle 22 værktøjer har samme ramme: lys, én rød streg, "begynd uden at skrive navn". Papers i tolv serier bag dem.',hvad:'/vaerktoejer/ og Executive Library.',link:['/vaerktoejer.html','Se værktøjerne']},
+ {id:'profilen',n:3,navn:'Profilen',sub:'Fem valg',niv:'a',x:310,y:100,tid:'Et minut',giver:'Rolle, tid i jobbet, virksomhedens fase, livsfase, det, der presser',faar:'Her står du, i én sætning',hvorfor:'Udfordringen skal ramme dér, hvor brugeren står i liv og position. Ikke dér, hvor kalenderen står.',hvordan:'Fem tryk. Ingen skrivning. Profilen styrer, hvilke udfordringer og stier der foreslås, og rettes, når noget flytter sig.',hvad:'En skærm i appen, første trin efter login.'},
+ {id:'rammen',n:4,navn:'Spørgerammen',sub:'Seksten spørgsmål',niv:'a',x:530,y:100,tid:'Fem minutter',giver:'Ja, nej eller delvist, og én sætning, hvis man vil',faar:'Diagnosen: hvor det gør ondt',hvorfor:'En dygtig coach spørger, hvor det gør ondt, før der arbejdes. Rammen spørger det samme hver gang, så svarene kan sammenlignes over tid.',hvordan:'Fire spørgsmål pr. blok: Karakter, Disciplin, Klarhed, Position. Hvert spørgsmål har et svar, der gør ondt. Blokkenes tal regnes i browseren, før motoren svarer.',hvad:'Rammen køres ved start og igen efter hver sti.'},
+ {id:'diagnosen',n:5,navn:'Diagnosen',sub:'Den store belønning',niv:'a',x:750,y:100,tid:'Ti sekunder',giver:'Intet mere',faar:'Fire blokke, tre signaler i egne ord, fem linjer i Thomas\' stemme, forskellen fra sidst, to eller tre stier',hvorfor:'Ti minutter inde skal brugeren have noget i hånden, der er værd at vise en anden. Det er diagnosen.',hvordan:'Motoren får profil, seksten svar og historik og svarer i fast format: signaler, diagnose, stier. Svigter motoren, vælges stierne efter blokkene alligevel.',hvad:'En side, der ligner papiret. Kan printes og sendes til Thomas.'},
+ {id:'stien',n:6,navn:'Stien',sub:'Fire uger, fire kort',niv:'a',x:750,y:270,tid:'Ét tryk',giver:'Et valg mellem to eller tre',faar:'Fire mandage lagt frem, første udfordring med det samme',hvorfor:'Én uge ændrer ikke adfærd. Fire gør, hvis de hænger sammen.',hvordan:'Otte faste stier, eller en egen sat sammen i landkortet. Stien er enheden: mønsterspejlet i sidste uge, så rammen igen.',hvad:'Bestyrelsen, Kalenderen, Direktionen, Det, jeg udskyder, Mig under pres, Det nye job, Overdragelsen, Klarheden.'},
+ {id:'landkortet',n:7,navn:'Landkortet',sub:'Eller vælg selv',niv:'a',x:530,y:270,tid:'Når som helst',giver:'Et blik',faar:'Alle tolv temaer med én linje og status: brugt, eller ikke åbnet',hvorfor:'Det, brugeren kan blive udfordret på, skal være synligt. Og det, brugeren ikke har åbnet, er også et mønster.',hvordan:'Tolv kort under Karakter, Disciplin og Klarhed. Fire kort vælges i rækkefølge, og de bliver en sti.',hvad:'En skærm i appen, altid tilgængelig.'},
+ {id:'ugen',n:8,navn:'Ugen',sub:'Mandag, træning, fredag',niv:'a',x:530,y:440,tid:'Tyve og ti minutter',giver:'Et svar mandag, træning i ugens løb, tre spørgsmål fredag',faar:'Modspil i Thomas\' stemme, en aftale for næste uge, logbogen',hvorfor:'Rytmen er det, der gør det til en proces og ikke en chatbot. Uden den er produktet Thomas, bare billigere.',hvordan:'Mandag: ugens udfordring valgt efter kort og profil, ét paper, ét værktøj, ét spørgsmål. Tirsdag til torsdag: kildekortet og rollespilsbanken. Fredag: holdt, flyttet eller opgivet. Intet "stadig i gang".',hvad:'Fredagens review er betingelsen for, at næste uge åbner.'},
+ {id:'banken',n:9,navn:'Udfordringsbanken',sub:'53 tekster efter profil',niv:'a',x:310,y:440,tid:'Fem linjer mandag',giver:'Et spørgsmål, der kan besvares med en dag, et tal eller et navn',faar:'Et perspektiv, der rammer det, brugeren står i',hvorfor:'Abonnenten bliver hængende, hvis der kommer en ny udfordring hver mandag, og den rammer. Ikke hvis den passer til kalenderen.',hvordan:'Teksterne bygger på Thomas\' papers og det, konsulenthuse, headhuntere og forskere sagde sidste år. Hver er mærket med rolle, fase og livsfase og vælges efter ugens kort.',hvad:'Nye tekster lægges til, når Thomas skriver. Tallene skiftes hvert efterår.'},
+ {id:'moenster',n:10,navn:'Mønsterspejlet',sub:'Efter hver sti',niv:'a',x:750,y:440,tid:'Et kvarter',giver:'Intet. Det er allerede skrevet',faar:'Det, der gentager sig i fire ugers aftaler, reviews og logbog',hvorfor:'Selvindsigt er en disciplin, ikke en følelse. Det, der gentager sig under pres, er mere sandt end det, man siger om sig selv i ro.',hvordan:'Motoren læser stiens fire uger og peger på gentagelsen: karakter, struktur eller forklaring. Ingen råd. Derefter rammen igen, så forskellen kan ses.',hvad:'Én side. Kan sendes til Thomas.'},
+ {id:'papiret',n:11,navn:'Papiret',sub:'Efter tolv uger',niv:'a',x:310,y:270,tid:'Et kvarter',giver:'Intet. Det er allerede skrevet',faar:'Tolv uger på én side i egne ord, og det, der kun kan ske i en samtale',hvorfor:'En proces, der ender i indsigt, har ikke flyttet noget. Den skal ende i én adfærd, andre kan se, og en ny 90-dages sætning.',hvordan:'Fem afsnit i jeg-form: det, der ændrede sig; det, der ikke gjorde; det, jeg ved nu; det, der kun kan ske i en samtale; de næste 90 dage.',hvad:'Vejen til retaineren, skrevet af brugeren selv. Hvert kvartal, ikke kun én gang.'},
+ {id:'samtalen',n:12,navn:'Samtalen',sub:'Retaineren',niv:'r',x:90,y:440,tid:'Når det ikke kan vente',giver:'Tillid',faar:'Thomas',hvorfor:'Tillid, mod og personlige kriser hører ikke til i et værktøj. Stopreglen siger det højt: "Det her skal ikke vendes med et værktøj. Tag den med Thomas."',hvordan:'Papiret og diagnosen er indgangen. Thomas læser det, brugeren selv har skrevet, og samtalen begynder dér.',hvad:'En personlig aftale. Værktøjet er her kun en påmindelse.',link:['/executive-coaching.html','Om executive coaching']}];
+const EDGES=[['doeren','vaerktoejer'],['doeren','profilen'],['profilen','rammen'],['rammen','diagnosen'],['diagnosen','stien'],['landkortet','stien'],['stien','ugen'],['banken','ugen'],['ugen','moenster'],['moenster','rammen'],['moenster','papiret'],['papiret','samtalen'],['papiret','rammen']];
+const COL={g:'#9a9286',a:'#111111',r:'#c0392b'};
+const byId=Object.fromEntries(NODES.map(n=>[n.id,n]));
+function drawMap(){
+  const svg=$('map');let h='<defs><marker id="arr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="#cfc4b3"/></marker></defs>';
+  for(const [a,b] of EDGES){const A=byId[a],B=byId[b];const dx=B.x-A.x,dy=B.y-A.y;const L=Math.hypot(dx,dy);const ux=dx/L,uy=dy/L;const x1=A.x+ux*34,y1=A.y+uy*34,x2=B.x-ux*36,y2=B.y-uy*36;const curve=(a==='moenster'&&b==='rammen')||(a==='papiret'&&b==='rammen')||(a==='papiret'&&b==='samtalen');const mx=(x1+x2)/2+(curve?(a==='papiret'&&b==='samtalen'?-60:90):0),my=(y1+y2)/2+(curve?(a==='papiret'&&b==='rammen'?-70:0):0);h+=`<path class="edge" data-a="${a}" data-b="${b}" d="M${x1} ${y1} Q${mx} ${my} ${x2} ${y2}" marker-end="url(#arr)"/>`}
+  for(const n of NODES){h+=`<g class="node" data-id="${n.id}" tabindex="0" role="button" aria-label="${esc(n.navn)}"><circle class="halo" cx="${n.x}" cy="${n.y}" r="36"/><circle class="dot" cx="${n.x}" cy="${n.y}" r="28" fill="${COL[n.niv]}"/><text class="n" x="${n.x}" y="${n.y+5}" text-anchor="middle">${n.n}</text><text class="lbl" x="${n.x}" y="${n.y+50}" text-anchor="middle">${esc(n.navn)}</text><text class="lbl2" x="${n.x}" y="${n.y+66}" text-anchor="middle">${esc(n.sub)}</text></g>`}
+  svg.innerHTML=h;
+  svg.querySelectorAll('.node').forEach(g=>{g.addEventListener('click',()=>select(g.dataset.id));g.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();select(g.dataset.id)}})});
+}
+function select(id){
+  const n=byId[id];if(!n)return;const svg=$('map');svg.classList.add('focus');
+  const near=new Set([id]);EDGES.forEach(([a,b])=>{if(a===id)near.add(b);if(b===id)near.add(a)});
+  svg.querySelectorAll('.node').forEach(g=>{g.classList.toggle('sel',g.dataset.id===id);g.classList.toggle('near',near.has(g.dataset.id))});
+  svg.querySelectorAll('.edge').forEach(e=>e.classList.toggle('on',e.dataset.a===id||e.dataset.b===id));
+  const nivNavn={g:'Gratis',a:'Abonnement',r:'Retainer'};
+  $('detail').innerHTML=`<div class="band" style="background:${n.niv==='g'?'#6b655d':COL[n.niv]}"><div class="num">Punkt ${n.n} af 12</div><h3>${esc(n.navn)}</h3><p class="sub">${esc(n.sub)}</p><div class="serie">${nivNavn[n.niv]} · ${esc(n.tid)}</div></div><div class="dbody"><div class="gf"><div><b>Du giver</b>${esc(n.giver)}</div><div><b>Du får</b>${esc(n.faar)}</div></div><h4>Hvorfor</h4><p>${esc(n.hvorfor)}</p><h4>Hvordan</h4><p>${esc(n.hvordan)}</p><h4>Hvad</h4><p>${esc(n.hvad)}</p>${n.link?`<p class="more"><a href="${n.link[0]}">${esc(n.link[1])}</a></p>`:''}</div>`;
+  if(location.hash!=='#'+id)history.replaceState(null,'','#'+id);
+}
+drawMap();select((location.hash||'#doeren').slice(1)in byId?(location.hash||'#doeren').slice(1):'doeren');
+
+const LADDER=[['Døren: otte udsagn','to minutter, gratis, uden login','Din placering og tre skridt'],['Profilen: fem valg','et minut','Her står du, i én sætning'],['Spørgerammen: seksten svar','fem minutter','Diagnosen: hvor det gør ondt, og to eller tre stier',true],['Vælg en sti','ét tryk','Fire uger lagt frem, første udfordring med det samme'],['Mandag og fredag','tyve og ti minutter','Modspil i Thomas\' stemme, logbogen begynder'],['Efter fire uger','et kvarter','Mønsterspejlet, og rammen igen: forskellen kan ses']];
+$('ladder').innerHTML=LADDER.map((s,i)=>`<div class="step${s[3]?' big':''}"><span class="n">${i+1}</span><div><b>${esc(s[0])}</b><small>${esc(s[1])}</small></div><div class="get">${esc(s[2])}</div></div>`).join('');
+
+const KORT=[
+ ['Karakter','Det, jeg undgår','Den samtale eller beslutning, du går udenom, og hvad det koster'],['Karakter','Styrken, der vælter mig under pres','Den overbrugte styrke, der bliver din afsporing'],['Karakter','Interessenterne, min adfærd rammer','Hvem der mærker dig, og hvad de ville sige, hvis de blev spurgt'],['Karakter','Den samtale, jeg skylder','Den udskudte samtale, trænet til den holdes'],
+ ['Disciplin','Aftaler med mig selv','Hvorfor aftalen faldt, og hvilken beslutning der skulle have været taget på forhånd'],['Disciplin','Kalenderen som bevis','Hvad din kalender siger om dine prioriteter, uanset hvad du siger'],['Disciplin','Det, jeg holder op med','Fravalget, og hvem der mærker det'],['Disciplin','Beslutningen, jeg har udskudt','Den tunge beslutning uden ejer'],
+ ['Klarhed','Mit vigtigste problem i én sætning','Problemet, sagt så en kollega kan handle på det'],['Klarhed','Generalprøven for bestyrelsen','Formandens spørgsmål, før de bliver stillet'],['Klarhed','Det, der gentager sig','Dit mønster: karakter, struktur eller forklaring'],['Klarhed','De næste 90 dage','Hvad der er ændret, og hvad andre kan se'],
+ ['Under alle temaer','Rollespilsbanken','Modparten, så ubekvem som i virkeligheden',1],['Under alle temaer','Ugens review','Holdt, flyttet eller opgivet. Intet "stadig i gang"',1],['Under alle temaer','Mønsterspejlet','Det, der går igen i fire ugers aftaler og logbog',1],['Under alle temaer','Papiret','Det, der ændrede sig, det, der ikke gjorde, og det, der kun kan ske i en samtale',1]];
+$('kort').innerHTML=KORT.map(k=>`<div class="card${k[3]?' fixed':''}"><div class="blk">${esc(k[0])}</div><h4>${esc(k[1])}</h4><p>${esc(k[2])}</p></div>`).join('');
+
+const STIER=[['Bestyrelsen','Nej til bestyrelsesspørgsmålene; formand eller ejer presser',['Mit vigtigste problem i én sætning','Generalprøven for bestyrelsen','Den samtale, jeg skylder','Interessenterne']],['Kalenderen','Få selvvalgte timer; aftaler, der falder',['Kalenderen som bevis','Det, jeg holder op med','Aftaler med mig selv','Beslutningen, jeg har udskudt']],['Direktionen','Ingen modsiger; samtaler, der skyldes',['Det, jeg undgår','Den samtale, jeg skylder','Interessenterne','Det, der gentager sig']],['Det, jeg udskyder','Beslutning og samtale, der har ventet et kvartal',['Beslutningen, jeg har udskudt','Den samtale, jeg skylder','Aftaler med mig selv','Det, jeg undgår']],['Mig under pres','En styrke har kostet; samme mønster igen',['Styrken, der vælter mig under pres','Det, der gentager sig','Aftaler med mig selv','Interessenterne']],['Det nye job','Under et år i stolen, første topjob',['Mit vigtigste problem i én sætning','Interessenterne','Kalenderen som bevis','De næste 90 dage']],['Overdragelsen','Salg, generationsskifte eller tredje akt',['De næste 90 dage','Beslutningen, jeg har udskudt','Det, jeg holder op med','Den samtale, jeg skylder']],['Klarheden','Problemet kan ikke siges i én sætning',['Mit vigtigste problem i én sætning','Det, jeg holder op med','Generalprøven for bestyrelsen','De næste 90 dage']]];
+$('stier').innerHTML=STIER.map(s=>`<div class="card"><div class="blk">Sti</div><h4>${esc(s[0])}</h4><p class="hvem">${esc(s[1])}</p><ol>${s[2].map(k=>`<li>${esc(k)}</li>`).join('')}</ol></div>`).join('');
+
+const MOTOR=[['Browseren',['Kører værktøjerne og processen','Krypterer og dekrypterer med en nøgle fra brugerens PIN','Sender aldrig klartekst eller nøgle']],['Workeren',['Magisk link på mail, ingen adgangskoder','Krypteret lager, så processen følger brugeren på tværs af enheder','AI-proxy: grundinstruks, ét kildekort, brugerens tekst uden navne, dagsgrænse','Påmindelser mandag og fredag']],['AI\'en må',['Give modspil på et svar','Spille modpart i et rollespil og formand i generalprøven','Læse fire uger og pege på gentagelser','Stille diagnosen og foreslå stier']],['AI\'en må ikke',['Rose','Rådgive om opsigelse, helbred eller personlige kriser','Vurdere mennesker ved navn','Optræde som Thomas. Den siger "tag den med Thomas"']]];
+$('motor').innerHTML=MOTOR.map(m=>`<div class="card"><h4>${esc(m[0])}</h4><ul>${m[1].map(x=>`<li>${esc(x)}</li>`).join('')}</ul></div>`).join('');
+
+const MX=[['Døren og de 22 gratis værktøjer','live','Live på friisnaes.com'],['Motoren: login, lager, AI-proxy, påmindelser','live','Live, 18 kildekort'],['Processen: uge, review, mønsterspejl, papiret','live','Live, version 0.5'],['Profilen, spørgerammen, diagnosen, stierne, oversigten','live','Live, version 0.5'],['Udfordringsbanken: 53 tekster efter profil','live','Live. Tallene tjekkes mod kilderne, før de rammer en abonnent'],['Thomas\' egen gennemkørsel mod den rigtige motor','du','Udestår. Ingen inviteres før'],['Testbatteriet: 40 svar med Thomas\' vurdering','du','Udestår'],['Stripe: pris, nøgle, webhook','pend','Ikke sat op. Inviterede har 90 dages prøveadgang'],['Privatlivspolitik, betingelser, databehandleraftaler, GDPR-gennemgang','pend','Udestår før den første betalende bruger'],['Introduktionsbrev, onepager og brugermanual','live','Skrevet, venter på gennemkørslen'],['Retaineren: automatisering og påmindelse','pend','Ikke begyndt. Kommer efter abonnementet']];
+$('mx').innerHTML='<tr><th>Del</th><th>Status</th><th>Hvor det står</th></tr>'+MX.map(r=>`<tr><td>${esc(r[0])}</td><td><span class="st ${r[1]}">${r[1]==='live'?'Live':r[1]==='du'?'Thomas':'Mangler'}</span></td><td>${esc(r[2])}</td></tr>`).join('');
+</script>
+</body>
+</html>
