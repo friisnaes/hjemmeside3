@@ -45,13 +45,16 @@ export async function verifyLink(request, env) {
   await env.DB.prepare('UPDATE login_tokens SET used_at = ? WHERE hash = ?').bind(now(), hash).run();
 
   let user = await env.DB.prepare('SELECT id, email FROM users WHERE email = ?').bind(row.email).first();
+  // Invitationen kan give Abonnement+ (plan 'plus').
+  const invRow = row.invite ? await env.DB.prepare('SELECT plan FROM invites WHERE code = ?').bind(row.invite).first() : null;
+  const invitePlan = invRow?.plan === 'plus' ? 'plus' : 'basis';
   if (!user) {
     user = { id: newId(), email: row.email };
     await env.DB.batch([
       env.DB.prepare('INSERT INTO users (id, email, created_at, last_seen_at) VALUES (?, ?, ?, ?)').bind(user.id, user.email, now(), now()),
       // Inviterede får prøveadgang (TRIAL_DAYS, standard 90 dage), så afprøvningen kan køre uden Stripe.
-      env.DB.prepare('INSERT INTO subscriptions (user_id, status, current_period_end, updated_at) VALUES (?, ?, ?, ?)')
-        .bind(user.id, row.invite ? 'trialing' : 'none', row.invite ? now() + Number(env.TRIAL_DAYS || 90) * 86400 : null, now()),
+      env.DB.prepare('INSERT INTO subscriptions (user_id, status, current_period_end, plan, updated_at) VALUES (?, ?, ?, ?, ?)')
+        .bind(user.id, row.invite ? 'trialing' : 'none', row.invite ? now() + Number(env.TRIAL_DAYS || 90) * 86400 : null, invitePlan, now()),
       ...(row.invite ? [env.DB.prepare('UPDATE invites SET used_by = ?, used_at = ? WHERE code = ? AND used_by IS NULL').bind(user.email, now(), row.invite)] : []),
     ]);
   }
@@ -87,13 +90,15 @@ export async function requireUser(request, env) {
 
 export async function me(request, env) {
   const user = await requireUser(request, env);
-  const sub = await env.DB.prepare('SELECT status, current_period_end FROM subscriptions WHERE user_id = ?').bind(user.id).first();
+  const sub = await env.DB.prepare('SELECT status, current_period_end, plan FROM subscriptions WHERE user_id = ?').bind(user.id).first();
+  const samtale = await env.DB.prepare('SELECT id, kvartal, status, requested_at, booked_at, held_at FROM samtaler WHERE user_id = ? ORDER BY requested_at DESC LIMIT 1').bind(user.id).first().catch(() => null);
   const store = await env.DB.prepare('SELECT version, updated_at FROM stores WHERE user_id = ?').bind(user.id).first();
   await env.DB.prepare('UPDATE users SET last_seen_at = ? WHERE id = ?').bind(now(), user.id).run();
   return json({
     email: user.email,
     admin: user.admin,
-    subscription: { status: sub?.status || 'none', currentPeriodEnd: sub?.current_period_end || null, active: isActive(sub, user) },
+    subscription: { status: sub?.status || 'none', currentPeriodEnd: sub?.current_period_end || null, active: isActive(sub, user), plan: sub?.plan || 'basis' },
+    samtale: samtale || null,
     store: store ? { version: store.version, updatedAt: store.updated_at } : null,
   });
 }

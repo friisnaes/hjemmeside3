@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<meta name="version" content="0.5.0">
+<meta name="version" content="0.6.0">
 <title>Processen | Friisnæs</title>
 <meta name="description" content="Abonnementet på friisnaes.com: en automatiseret coachingproces på 12 uger med modspil i Thomas Friisnæs' tankegang. Adgang efter invitation.">
 <meta name="author" content="Thomas Friisnæs">
@@ -338,7 +338,7 @@
       <div class="foot"><span id="pa-foot"></span> · Thomas Friisnæs · friisnaes.com</div>
     </div>
     <div class="row" id="pa-actions" hidden><button type="button" class="btn btn-ghost" id="b-papir-copy">Kopiér teksten</button><button type="button" class="btn btn-ghost" id="b-papir-print">Udskriv</button><button type="button" class="btn btn-red" id="b-papir-share">Del med Thomas</button></div>
-    <div class="card" style="margin-top:28px"><div class="day">Det, der kommer efter</div><p>Det, der står under "kun i en samtale", er det, processen ikke kan. Det kan Thomas. <a href="/executive-coaching.html" style="color:var(--red-l)">Læs om executive coaching</a>, eller skriv til ham med siden vedhæftet.</p></div>
+    <div class="card" id="pa-plus" style="margin-top:28px"></div>
   </section>
 
   <!-- Profilen -->
@@ -400,12 +400,15 @@
       <div class="status">
         <div><b>Logget ind som</b><span id="st-email"></span></div>
         <div><b>Abonnement</b><span id="st-sub"></span></div>
+        <div><b>Timen med Thomas</b><span id="st-time"></span></div>
         <div><b>Lager</b><span id="st-store"></span></div>
         <div><b>Motor</b><span id="st-motor"></span></div>
       </div>
       <div class="row">
         <button type="button" class="btn btn-ghost" id="b-checkout">Start abonnement</button>
         <button type="button" class="btn btn-ghost" id="b-portal">Administrér abonnement</button>
+        <button type="button" class="btn btn-red" id="b-plus" hidden>Opgrader til Abonnement+</button>
+        <button type="button" class="btn btn-red" id="b-time" hidden>Bestil kvartalets time</button>
         <button type="button" class="link" id="b-logout">Log ud</button>
       </div>
       <p class="msg" id="st-msg"></p>
@@ -783,7 +786,8 @@ function renderOversigt(){
     {t:'Spørgerammen: seksten svar',g:'fem minutter',f:'Diagnosen: hvor det gør ondt, og to eller tre stier',done:!!last,st:last?`Kørt ${runs.length} gang${runs.length>1?'e':''}, sidst ${daDate(last.at)}: ${tal(tot(last))} af 16 gør ondt`:'Ikke kørt',act:{t:last?'Se diagnosen':'Kør rammen',fn:()=>last?renderDiagnose(runs.length-1):(D.profil?renderRamme():renderProfil('week'))}},
     {t:'Stien: fire uger',g:'ét tryk',f:'Fire uger lagt frem, første udfordring med det samme',done:!!sti,st:sti?`${sti.navn}, uge ${w.stiI} af 4<span class="sti-dots">${[1,2,3,4].map(i=>`<i class="${i<=w.stiI?'on':''}"></i>`).join('')}</span>`:((D.stier||[]).length?'Ingen sti i gang. Kør rammen igen, eller sæt en sammen.':'Ingen sti endnu'),act:sti?{t:'Til ugen',fn:()=>renderWeek(now)}:{t:'Vælg en sti',fn:()=>last?renderDiagnose(runs.length-1):renderKort()}},
     {t:'Mandag og fredag',g:'tyve og ti minutter',f:"Modspil i Thomas' stemme, logbogen begynder",done:!!(w&&wk(now).review.doneAt),st:now?`Uge ${now}${wk(now).review.doneAt?', reviewet er lukket':', reviewet venter'}`:'Processen er ikke begyndt',act:now?{t:'Til ugen',fn:()=>renderWeek(now)}:null},
-    {t:'Efter fire uger',g:'et kvarter',f:'Mønsterspejlet, og rammen igen: forskellen kan ses',done:moen>0,st:moen?`${moen} mønsterspejl${moen>1?'e':''}, ${pap} papir${pap===1?'':'er'}`:'Kommer efter første sti',act:null}];
+    {t:'Efter fire uger',g:'et kvarter',f:'Mønsterspejlet, og rammen igen: forskellen kan ses',done:moen>0,st:moen?`${moen} mønsterspejl${moen>1?'e':''}, ${pap} papir${pap===1?'':'er'}`:'Kommer efter første sti',act:null},
+    erPlus()?{t:'Timen med Thomas',g:'en time pr. kvartal',f:'Det, der kun kan ske i en samtale, på dit papir',done:!!(samtaleNu()&&samtaleNu().status==='afholdt'),st:samtaleStatus(samtaleNu()),act:samtaleNu()?null:{t:'Bestil timen',fn:()=>bestilTime('','st-msg').then(renderOversigt)}}:{t:'Abonnement+',g:'en time pr. kvartal',f:'Én time med Thomas pr. kvartal, på dit papir',done:false,st:'Du har Abonnement. Abonnement+ giver timen.',act:{t:'Spørg om Abonnement+',fn:spoergPlus}}];
   $('ov-list').innerHTML=rows.map((r,i)=>`<li class="${r.done?'done':''}"><span class="n">${i+1}</span><div><b>${esc(r.t)}<em style="display:inline;margin-left:8px">${esc(r.g)}</em></b><span>${esc(r.f)}</span><em>${r.st}</em></div>${r.act?(r.act.href?`<a class="btn btn-ghost" href="${r.act.href}" target="_blank" rel="noopener">${esc(r.act.t)}</a>`:`<button type="button" class="btn ${r.done?'btn-ghost':'btn-red'}" data-i="${i}">${esc(r.act.t)}</button>`):''}</li>`).join('');
   $('ov-list').querySelectorAll('button').forEach(b=>b.addEventListener('click',()=>rows[+b.dataset.i].act.fn()));
   show('oversigt');
@@ -1059,7 +1063,7 @@ function openPapir(n){
   cur.week=n;const d=wk(n);
   if(d.papir){$('pa-body').textContent=d.papir.text;$('pa-foot').textContent='Skrevet '+daDate(d.papir.at)+(D.placering&&D.placering.rolle?' · '+D.placering.rolle:'');$('pa-paper').hidden=false;$('pa-actions').hidden=false;$('b-papir-run').textContent='Skriv igen'}
   else{$('pa-paper').hidden=true;$('pa-actions').hidden=true;$('b-papir-run').textContent='Skriv min side'}
-  $('pa-kicker').textContent=`Uge ${n} · efter tolv uger`;msg('pa-msg','');show('papir');
+  $('pa-kicker').textContent=`Uge ${n} · efter tolv uger`;renderPlus();msg('pa-msg','');show('papir');
 }
 function allWeeksText(n){
   let t='';const p=D.placering;
@@ -1094,13 +1098,41 @@ $('b-papir-print').addEventListener('click',()=>window.print());
 $('b-papir-share').addEventListener('click',()=>{const t=papirText();const href=`mailto:${COACH_EMAIL}?subject=${encodeURIComponent('Tolv uger. Én side.')}&body=${encodeURIComponent(t)}`;if(href.length>7000){copyText(t);alert('Teksten er for lang til et mail-link. Den er kopieret; sæt den ind i en mail til '+COACH_EMAIL+'.');return}location.href=href});
 
 // ══════════════════════════════════════════════════════════════════
+// ABONNEMENT+: TIMEN MED THOMAS
+// ══════════════════════════════════════════════════════════════════
+function erPlus(){return !!(ME&&ME.subscription&&(ME.subscription.plan==='plus'||ME.admin))}
+function planNavn(){return ME&&ME.subscription&&ME.subscription.plan==='plus'?'Abonnement+':'Abonnement'}
+function kvartalNu(){const d=new Date();return `${d.getUTCFullYear()}-Q${Math.floor(d.getUTCMonth()/3)+1}`}
+function samtaleNu(){const s=ME&&ME.samtale;return s&&s.kvartal===kvartalNu()?s:null}
+function samtaleStatus(s){if(!s)return 'Ikke bestilt i dette kvartal.';const t={bestilt:'Bestilt '+daDate(s.requested_at*1000)+'. Thomas vender tilbage med tider.',booket:'Booket. Tiden er aftalt med Thomas.',afholdt:'Afholdt'+(s.held_at?' '+daDate(s.held_at*1000):'')+'.',aflyst:'Aflyst.'};return t[s.status]||s.status}
+function spoergPlus(){location.href=`mailto:${COACH_EMAIL}?subject=${encodeURIComponent('Abonnement+: én time pr. kvartal')}&body=${encodeURIComponent('Hej Thomas.\n\nJeg vil gerne høre om Abonnement+ med én time pr. kvartal.\n\n')}`}
+async function opgrader(){msg('st-msg','');try{const r=await api('/billing/checkout',{method:'POST',body:JSON.stringify({plan:'plus'})});location.href=r.url}catch(err){if(err.code==='no_price')spoergPlus();else msg('st-msg',err.message,true)}}
+async function bestilTime(note,msgId){
+  try{const r=await api('/plus/samtale',{method:'POST',body:JSON.stringify({note})});ME.samtale=r.samtale;
+    msg(msgId,r.ny?'Timen er bestilt. Thomas vender tilbage med tider inden for to hverdage.'+(r.mail==='fejlede'?' Mailen fejlede, så skriv også til ham direkte.':''):'Timen er allerede bestilt i dette kvartal.');
+    if($('sc-papir').classList.contains('active'))renderPlus();else enterKonto(kontoBack);
+  }catch(err){msg(msgId,err.message,true)}
+}
+function renderPlus(){
+  const s=samtaleNu();
+  $('pa-plus').innerHTML=erPlus()
+    ?`<div class="day">Abonnement+ · din time med Thomas</div><p>Én time pr. kvartal, på papiret. Send papiret med "Del med Thomas", og bestil timen her. Thomas vender tilbage med tider inden for to hverdage.</p><p class="own">${esc(samtaleStatus(s))}</p>${s?'':'<div class="fg"><label for="pl-note">Besked til Thomas, hvis du vil</label><textarea id="pl-note" rows="2" maxlength="1000" placeholder="Fx: Jeg vil helst tale om det, der står under kun i en samtale."></textarea></div><div class="row" style="margin-top:8px"><button type="button" class="btn btn-red" id="b-pl-bestil">Bestil timen</button></div>'}<p class="msg" id="pl-msg"></p>`
+    :`<div class="day">Det, der kommer efter</div><p>Det, der står under "kun i en samtale", er det, processen ikke kan. Det kan Thomas. Abonnement+ giver én time med ham pr. kvartal, på papiret. <a href="/executive-coaching.html" style="color:var(--red-l)">Læs om executive coaching</a>.</p><div class="row" style="margin-top:8px"><button type="button" class="btn btn-ghost" id="b-pl-spoerg">Spørg om Abonnement+</button></div>`;
+  const b=$('b-pl-bestil');if(b)b.addEventListener('click',()=>bestilTime(fixQuotes(($('pl-note').value||'').trim()),'pl-msg'));
+  const q=$('b-pl-spoerg');if(q)q.addEventListener('click',spoergPlus);
+}
+$('b-plus').addEventListener('click',opgrader);
+$('b-time').addEventListener('click',()=>bestilTime('','st-msg'));
+
+// ══════════════════════════════════════════════════════════════════
 // KONTO
 // ══════════════════════════════════════════════════════════════════
 let kontoBack='week';
 async function enterKonto(back){
   kontoBack=back;
   $('st-email').textContent=ME.email+(ME.admin?' (admin)':'');
-  const sub=ME.subscription;$('st-sub').textContent=sub.active?(sub.status==='none'?'adgang som admin':sub.status):'intet aktivt';
+  const sub=ME.subscription;$('st-sub').textContent=planNavn()+' · '+(sub.active?(sub.status==='none'?'adgang som admin':sub.status):'intet aktivt');
+  $('st-time').textContent=erPlus()?samtaleStatus(samtaleNu()):'Hører til Abonnement+';$('b-plus').hidden=erPlus();$('b-time').hidden=!erPlus()||!!samtaleNu();
   $('st-store').textContent='version '+VERSION;
   try{const m=await api('/');$('st-motor').textContent='v'+m.version+' · instruks '+m.instruks}catch(e){$('st-motor').textContent='svarer ikke'}
   msg('st-msg','');show('konto');

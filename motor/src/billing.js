@@ -30,14 +30,17 @@ async function ensureCustomer(env, user) {
 
 export async function checkout(request, env) {
   const user = await requireUser(request, env);
-  if (!env.STRIPE_PRICE_ID) return fail(503, 'no_price', 'Prisen er ikke sat op i Stripe endnu.');
+  const body = await request.json().catch(() => ({}));
+  const plan = body.plan === 'plus' ? 'plus' : 'basis';
+  const price = plan === 'plus' ? env.STRIPE_PRICE_PLUS_ID : env.STRIPE_PRICE_ID;
+  if (!price) return fail(503, 'no_price', plan === 'plus' ? 'Abonnement+ er ikke sat op i Stripe endnu. Skriv til Thomas.' : 'Prisen er ikke sat op i Stripe endnu.');
   const customer = await ensureCustomer(env, user);
   const appUrl = env.APP_URL || '/';
   const s = await stripe(env, '/checkout/sessions', {
     mode: 'subscription',
     customer,
     client_reference_id: user.id,
-    'line_items[0][price]': env.STRIPE_PRICE_ID,
+    'line_items[0][price]': price,
     'line_items[0][quantity]': 1,
     success_url: `${appUrl}?betaling=ok`,
     cancel_url: `${appUrl}?betaling=afbrudt`,
@@ -76,14 +79,16 @@ export async function webhook(request, env) {
     await upsert(env, { userId: obj.client_reference_id, customer: obj.customer, subscription: obj.subscription, status: 'active' });
   } else if (event.type.startsWith('customer.subscription.')) {
     const status = event.type === 'customer.subscription.deleted' ? 'canceled' : obj.status;
-    await upsert(env, { customer: obj.customer, subscription: obj.id, status, periodEnd: obj.current_period_end });
+    const priceId = obj.items?.data?.[0]?.price?.id;
+    const plan = priceId ? (priceId === env.STRIPE_PRICE_PLUS_ID ? 'plus' : 'basis') : undefined;
+    await upsert(env, { customer: obj.customer, subscription: obj.id, status, periodEnd: obj.current_period_end, plan });
   } else if (event.type === 'invoice.payment_failed') {
     await upsert(env, { customer: obj.customer, status: 'past_due' });
   }
   return json({ ok: true });
 }
 
-async function upsert(env, { userId, customer, subscription, status, periodEnd }) {
+async function upsert(env, { userId, customer, subscription, status, periodEnd, plan }) {
   if (!customer && !userId) return;
   const row = userId
     ? await env.DB.prepare('SELECT user_id FROM subscriptions WHERE user_id = ?').bind(userId).first()
@@ -91,11 +96,11 @@ async function upsert(env, { userId, customer, subscription, status, periodEnd }
   const uid = row?.user_id || userId;
   if (!uid) return; // ukendt kunde: ingen ændring, hændelsen er logget
   await env.DB.prepare(
-    'INSERT INTO subscriptions (user_id, stripe_customer_id, stripe_subscription_id, status, current_period_end, updated_at) VALUES (?, ?, ?, ?, ?, ?) ' +
+    'INSERT INTO subscriptions (user_id, stripe_customer_id, stripe_subscription_id, status, current_period_end, plan, updated_at) VALUES (?, ?, ?, ?, ?, ?, ?) ' +
     'ON CONFLICT(user_id) DO UPDATE SET stripe_customer_id = COALESCE(excluded.stripe_customer_id, stripe_customer_id), ' +
     'stripe_subscription_id = COALESCE(excluded.stripe_subscription_id, stripe_subscription_id), status = excluded.status, ' +
-    'current_period_end = COALESCE(excluded.current_period_end, current_period_end), updated_at = excluded.updated_at'
-  ).bind(uid, customer || null, subscription || null, status || 'none', periodEnd || null, now()).run();
+    'current_period_end = COALESCE(excluded.current_period_end, current_period_end), plan = CASE WHEN ? THEN excluded.plan ELSE plan END, updated_at = excluded.updated_at'
+  ).bind(uid, customer || null, subscription || null, status || 'none', periodEnd || null, plan || 'basis', plan ? 1 : 0, now()).run();
 }
 
 export async function verifyStripeSignature(payload, header, secret, toleranceSec = 300, nowSec = now()) {
