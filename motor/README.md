@@ -50,6 +50,7 @@ Enhedstest: `npm test`.
    - `npx wrangler secret put RESEND_API_KEY` (Resend-konto med domænet friisnaes.com verificeret, så `MAIL_FROM` kan sende)
    - `npx wrangler secret put STRIPE_SECRET_KEY` (testnøglen først, `sk_test_...`)
    - `npx wrangler secret put STRIPE_PRICE_ID` (prisen på abonnementet i Stripe, `price_...`)
+   - `npx wrangler secret put STRIPE_PRICE_PLUS_ID` (prisen på Abonnement+ med én time pr. kvartal, `price_...`)
    - `npx wrangler secret put STRIPE_WEBHOOK_SECRET` (fra webhook-endpointet nedenfor, `whsec_...`)
 5. Udrul: `npm run deploy`. Workeren får en adresse som `https://friisnaes-motor.<konto>.workers.dev`.
 6. Skriv den adresse ind som `MOTOR_URL` i `abonnement/index.html`.

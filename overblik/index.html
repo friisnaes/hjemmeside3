@@ -6,7 +6,7 @@
 <title>Overblikket: fra døren til samtalen | Friisnæs</title>
 <meta name="description" content="Hele rejsen i Thomas Friisnæs' værktøjskasse: det gratis niveau, abonnementet og retaineren, og hvordan de hænger sammen.">
 <meta name="robots" content="noindex, nofollow">
-<meta name="version" content="0.1.0">
+<meta name="version" content="0.2.0">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600&family=Playfair+Display:ital,wght@0,500;0,700;1,500&display=swap" rel="stylesheet">
@@ -33,7 +33,7 @@ h2.sec{font-family:var(--serif);font-size:clamp(26px,3vw,36px);margin:56px 0 6px
 p.secsub{color:var(--mute);margin:0 0 22px;max-width:720px}
 .panel{background:var(--card);border:1px solid var(--line);border-radius:6px}
 /* niveauer */
-.niv{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px}
+.niv{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:18px}
 .niv .panel{padding:22px 24px;position:relative;overflow:hidden}
 .niv .strokes{display:flex;gap:4px;margin-bottom:12px}.niv .strokes i{display:block;width:22px;height:2px;background:var(--red)}
 .niv h3{font-family:var(--serif);font-size:24px;margin:0 0 4px}.niv .pct{font-family:var(--serif);font-size:15px;color:var(--mute)}
@@ -121,7 +121,7 @@ footer{margin:64px 0 40px;font-size:13px;color:var(--mute);border-top:1px solid 
 
 <main class="wrap">
   <h2 class="sec">Tre niveauer</h2>
-  <p class="secsub">Fyrre procent af værdien ligger i det gratis. Fyrre i abonnementet. De sidste tyve kan kun ske i en samtale. Hvert niveau peger på det næste, og ingen tvinges videre.</p>
+  <p class="secsub">Fyrre procent af værdien ligger i det gratis. Fyrre i abonnementet. De sidste tyve kan kun ske i en samtale. Abonnement+ lægger én time med Thomas pr. kvartal oven på abonnementet. Hvert niveau peger på det næste, og ingen tvinges videre.</p>
   <div class="niv" id="niv"></div>
 
   <h2 class="sec" id="rejsen">Rejsen</h2>
@@ -173,6 +173,9 @@ const NIV=[
  {cls:'mid',strokes:2,navn:'Abonnement',pct:'41 til 80 procent',who:'Efter invitation',
   p:'Processen: profil, spørgeramme, diagnose og stier på fire uger med modspil i Thomas\' tankegang og de bedstes praksis. Krypteret med brugerens egen PIN.',
   ul:['Mandag tema, træning i ugens løb, review fredag','Mønsterspejl efter hver sti, papiret efter tolv uger','AI til øvelse, refleksion, aftaler og forberedelse. Ikke til åben lederudvikling']},
+ {cls:'mid',strokes:2,navn:'Abonnement+',pct:'Abonnementet plus én time',who:'Efter invitation',
+  p:'Alt i abonnementet, og én time med Thomas pr. kvartal, på papiret. Brugeren bestiller timen, når kvartalets papir er skrevet, og sender papiret med, hvis brugeren vil.',
+  ul:['Timen bestilles i appen; Thomas vender tilbage med tider','Papiret er dagsordenen: det, der kun kan ske i en samtale','Broen til retaineren, én time ad gangen']},
  {cls:'dark',strokes:3,navn:'Retainer',pct:'81 til 100 procent',who:'Personlig aftale',
   p:'Det, der kun kan ske i en samtale: tillid, mod, personlige kriser, de beslutninger, der ikke kan vendes med et værktøj. Værktøjet er her kun en påmindelse om, at Thomas kommer i morgen.',
   ul:['Papiret fra abonnementet er indgangen','Thomas læser, hvad brugeren selv har skrevet','Ingen automatisering af det, der ikke kan automatiseres']}];
@@ -229,7 +232,7 @@ $('stier').innerHTML=STIER.map(s=>`<div class="card"><div class="blk">Sti</div><
 const MOTOR=[['Browseren',['Kører værktøjerne og processen','Krypterer og dekrypterer med en nøgle fra brugerens PIN','Sender aldrig klartekst eller nøgle']],['Workeren',['Magisk link på mail, ingen adgangskoder','Krypteret lager, så processen følger brugeren på tværs af enheder','AI-proxy: grundinstruks, ét kildekort, brugerens tekst uden navne, dagsgrænse','Påmindelser mandag og fredag']],['AI\'en må',['Give modspil på et svar','Spille modpart i et rollespil og formand i generalprøven','Læse fire uger og pege på gentagelser','Stille diagnosen og foreslå stier']],['AI\'en må ikke',['Rose','Rådgive om opsigelse, helbred eller personlige kriser','Vurdere mennesker ved navn','Optræde som Thomas. Den siger "tag den med Thomas"']]];
 $('motor').innerHTML=MOTOR.map(m=>`<div class="card"><h4>${esc(m[0])}</h4><ul>${m[1].map(x=>`<li>${esc(x)}</li>`).join('')}</ul></div>`).join('');
 
-const MX=[['Døren og de 22 gratis værktøjer','live','Live på friisnaes.com'],['Motoren: login, lager, AI-proxy, påmindelser','live','Live, 18 kildekort'],['Processen: uge, review, mønsterspejl, papiret','live','Live, version 0.5'],['Profilen, spørgerammen, diagnosen, stierne, oversigten','live','Live, version 0.5'],['Udfordringsbanken: 53 tekster efter profil','live','Live. Tallene tjekkes mod kilderne, før de rammer en abonnent'],['Thomas\' egen gennemkørsel mod den rigtige motor','du','Udestår. Ingen inviteres før'],['Testbatteriet: 40 svar med Thomas\' vurdering','du','Udestår'],['Stripe: pris, nøgle, webhook','pend','Ikke sat op. Inviterede har 90 dages prøveadgang'],['Privatlivspolitik, betingelser, databehandleraftaler, GDPR-gennemgang','pend','Udestår før den første betalende bruger'],['Introduktionsbrev, onepager og brugermanual','live','Skrevet, venter på gennemkørslen'],['Retaineren: automatisering og påmindelse','pend','Ikke begyndt. Kommer efter abonnementet']];
+const MX=[['Døren og de 22 gratis værktøjer','live','Live på friisnaes.com'],['Motoren: login, lager, AI-proxy, påmindelser','live','Live, 18 kildekort'],['Processen: uge, review, mønsterspejl, papiret','live','Live, version 0.5'],['Profilen, spørgerammen, diagnosen, stierne, oversigten','live','Live, version 0.5'],['Udfordringsbanken: 53 tekster efter profil','live','Live. Tallene tjekkes mod kilderne, før de rammer en abonnent'],['Thomas\' egen gennemkørsel mod den rigtige motor','du','Udestår. Ingen inviteres før'],['Testbatteriet: 40 svar med Thomas\' vurdering','du','Udestår'],['Stripe: pris, nøgle, webhook','pend','Ikke sat op. Inviterede har 90 dages prøveadgang'],['Privatlivspolitik, betingelser, databehandleraftaler, GDPR-gennemgang','pend','Udestår før den første betalende bruger'],['Introduktionsbrev, onepager og brugermanual','live','Skrevet, venter på gennemkørslen'],['Abonnement+: én time med Thomas pr. kvartal, bestilling i appen','live','Live, version 0.6. Pris sættes i Stripe'],['Retaineren: automatisering og påmindelse','pend','Ikke begyndt. Kommer efter abonnementet']];
 $('mx').innerHTML='<tr><th>Del</th><th>Status</th><th>Hvor det står</th></tr>'+MX.map(r=>`<tr><td>${esc(r[0])}</td><td><span class="st ${r[1]}">${r[1]==='live'?'Live':r[1]==='du'?'Thomas':'Mangler'}</span></td><td>${esc(r[2])}</td></tr>`).join('');
 </script>
 </body>

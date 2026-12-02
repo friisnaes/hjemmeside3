@@ -111,3 +111,11 @@ test('stierne: otte, fire kendte kort hver, ingen gentagelser', () => {
   assert.equal(STIER.length, 8);
   for (const s of STIER) { assert.equal(s.kort.length, 4); assert.equal(new Set(s.kort).size, 4); for (const k of s.kort) assert.ok(ALLE_KORT[k], k); }
 });
+
+import { kvartalKey, planNavn } from '../src/plus.js';
+test('kvartalKey og planNavn', () => {
+  assert.equal(kvartalKey(Date.UTC(2026, 11, 2) / 1000), '2026-Q4');
+  assert.equal(kvartalKey(Date.UTC(2027, 0, 4) / 1000), '2027-Q1');
+  assert.equal(planNavn('plus'), 'Abonnement+');
+  assert.equal(planNavn('basis'), 'Abonnement');
+});

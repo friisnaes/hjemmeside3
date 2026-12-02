@@ -10,8 +10,9 @@ import { INSTRUKS_VERSION } from './instruks.js';
 import { perspektivFor, isoWeek } from './perspektiver.js';
 import { vaelgUdfordring, udfordringById } from './udfordringer.js';
 import { STIER } from './stier.js';
+import { listSamtaler, bestilSamtale, adminSamtale, adminPlan, adminSamtaler } from './plus.js';
 
-const VERSION = '0.3.0';
+const VERSION = '0.4.0';
 
 export default {
   async fetch(request, env, ctx) {
@@ -87,6 +88,13 @@ async function route(request, env, ctx, path, method) {
   if (path === '/billing/portal' && method === 'POST') return portal(request, env);
   if (path === '/stripe/webhook' && method === 'POST') return webhook(request, env);
 
+  // Abonnement+: timen med Thomas
+  if (path === '/plus/samtaler' && method === 'GET') return listSamtaler(request, env);
+  if (path === '/plus/samtale' && method === 'POST') return bestilSamtale(request, env);
+  if (path === '/admin/samtale' && method === 'POST') return adminSamtale(request, env);
+  if (path === '/admin/samtaler' && method === 'GET') return adminSamtaler(request, env);
+  if (path === '/admin/plan' && method === 'POST') return adminPlan(request, env);
+
   // Invitationer (kun admin)
   if (path === '/admin/invites' && method === 'POST') return createInvites(request, env);
   if (path === '/admin/invites' && method === 'GET') return listInvites(request, env);
@@ -106,6 +114,7 @@ async function createInvites(request, env) {
   const body = await request.json().catch(() => ({}));
   const n = Math.min(Math.max(Number(body.antal || 1), 1), 25);
   const note = String(body.note || '').slice(0, 120);
+  const plan = body.plan === 'plus' ? 'plus' : 'basis';
   const codes = [];
   const stmts = [];
   for (let i = 0; i < n; i++) {
@@ -115,16 +124,16 @@ async function createInvites(request, env) {
     const raw = [...bytes].map(b => alphabet[b % alphabet.length]).join('');
     const code = `${raw.slice(0, 4)}-${raw.slice(4)}`;
     codes.push(code);
-    stmts.push(env.DB.prepare('INSERT INTO invites (code, note, created_at) VALUES (?, ?, ?)').bind(code, note || null, now()));
+    stmts.push(env.DB.prepare('INSERT INTO invites (code, note, plan, created_at) VALUES (?, ?, ?, ?)').bind(code, note || null, plan, now()));
   }
   await env.DB.batch(stmts);
-  return json({ codes });
+  return json({ codes, plan });
 }
 
 async function listInvites(request, env) {
   const user = await requireUser(request, env);
   if (!user.admin) return fail(403, 'forbidden', 'Kun admin.');
-  const rows = await env.DB.prepare('SELECT code, note, created_at, used_by, used_at FROM invites ORDER BY created_at DESC LIMIT 200').all();
+  const rows = await env.DB.prepare('SELECT code, note, plan, created_at, used_by, used_at FROM invites ORDER BY created_at DESC LIMIT 200').all();
   return json({ invites: rows.results || [] });
 }
 
