@@ -6,7 +6,7 @@
 <title>Overblikket: fra døren til samtalen | Friisnæs</title>
 <meta name="description" content="Hele rejsen i Thomas Friisnæs' værktøjskasse: det gratis niveau, abonnementet og retaineren, og hvordan de hænger sammen.">
 <meta name="robots" content="noindex, nofollow">
-<meta name="version" content="0.2.0">
+<meta name="version" content="0.3.0">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600&family=Playfair+Display:ital,wght@0,500;0,700;1,500&display=swap" rel="stylesheet">
@@ -104,7 +104,13 @@ table.mx{width:100%;border-collapse:collapse;font-size:14.5px;background:var(--c
 .st{display:inline-block;font-size:11px;font-weight:600;letter-spacing:.06em;text-transform:uppercase;padding:3px 8px;border-radius:999px}
 .st.live{background:var(--ink);color:#fff}.st.pend{background:var(--soft);color:var(--mute)}.st.du{background:var(--red);color:#fff}
 footer{margin:64px 0 40px;font-size:13px;color:var(--mute);border-top:1px solid var(--line);padding-top:18px}
+.alle{display:none}
+.alle .pt{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.4fr);gap:18px;background:var(--card);border:1px solid var(--line);border-radius:6px;overflow:hidden;margin-bottom:14px;break-inside:avoid}
+.alle .pt .band{padding:20px 22px 18px}.alle .pt .band h3{font-size:24px}.alle .pt .dbody{padding:16px 22px 18px}.alle .pt .dbody p{font-size:14px}.alle .pt .gf div{font-size:13px}
+body.print .alle{display:block}body.print .explore{display:block}body.print .detail{display:none}body.print .mapbox{position:static;margin-bottom:14px;break-inside:avoid}body.print .map.focus .node,body.print .map.focus .edge{opacity:1}body.print .node circle.halo{display:none}body.print .edge.on{stroke:#cfc4b3;stroke-width:1.4}body.print .topnav span,body.print .hint{display:none}
+@media print{body{background:#fff}.alle{display:block}.explore{display:block}.detail{display:none}.mapbox{position:static;margin-bottom:14px;break-inside:avoid}.map.focus .node,.map.focus .edge{opacity:1}.node circle.halo{display:none}.edge.on{stroke:#cfc4b3;stroke-width:1.4}.topnav span,.hint{display:none}.hero{-webkit-print-color-adjust:exact;print-color-adjust:exact}.band,.niv .dark,.niv .mid,.badge.red,.st,.step.big .get{-webkit-print-color-adjust:exact;print-color-adjust:exact}h2.sec{break-after:avoid}.panel,.card,.step,.pt{break-inside:avoid}}
 @media(max-width:900px){.explore{grid-template-columns:1fr}.mapbox{position:static}.niv{grid-template-columns:1fr}.step{grid-template-columns:30px 1fr}.step .get{grid-column:2}.gf{grid-template-columns:1fr}}
+@media print{@page{size:A4;margin:11mm}body{font-size:13px;line-height:1.5}.wrap{padding:0;max-width:none}.hero{padding:26px 28px 22px;border-radius:6px}.hero h1{font-size:34px}.hero p.lead{font-size:14px}.stat b{font-size:24px}.stats{gap:18px;margin-top:16px}h2.sec{font-size:24px;margin:26px 0 4px}p.secsub{font-size:13px;margin-bottom:12px}.niv{grid-template-columns:1fr 1fr;gap:10px}.niv .panel{padding:14px 16px;break-inside:avoid}.niv h3{font-size:19px}.niv p,.niv ul{font-size:12.5px}.alle .pt{grid-template-columns:minmax(0,1fr) minmax(0,1.5fr);gap:0;margin-bottom:8px}.alle .pt .band{padding:14px 16px 12px}.alle .pt .band h3{font-size:19px;margin:4px 0 4px}.alle .pt .band .sub{font-size:13px}.alle .pt .dbody{padding:10px 16px 12px}.alle .pt .dbody p{font-size:12px;margin-bottom:4px}.alle .pt .dbody h4{margin:8px 0 2px;font-size:10.5px}.gf{gap:8px}.gf div{padding:8px 10px;font-size:12px}.ladder{gap:6px}.step{padding:8px 14px;grid-template-columns:30px minmax(0,1fr) minmax(0,1.2fr)}.step .get{grid-column:auto;padding:7px 12px;font-size:13px}.step .n{font-size:18px}.grid{grid-template-columns:repeat(3,1fr);gap:8px}.card{padding:10px 12px}.card h4{font-size:15px}.card p{font-size:12px}.sti{grid-template-columns:repeat(2,1fr);gap:8px}.sti .card ol{font-size:12.5px}.motor{grid-template-columns:repeat(2,1fr);gap:8px}.motor .card ul{font-size:12.5px}table.mx{font-size:12.5px}.mx th,.mx td{padding:6px 10px}footer{margin:20px 0 0}}
 </style>
 </head>
 <body>
@@ -134,6 +140,7 @@ footer{margin:64px 0 40px;font-size:13px;color:var(--mute);border-top:1px solid 
     </div>
     <article class="panel detail" id="detail" aria-live="polite"></article>
   </section>
+  <section class="alle" id="alle" aria-label="Alle punkter på rejsen"></section>
 
   <h2 class="sec">Indgangen: lidt ind, meget ud</h2>
   <p class="secsub">Abonnenten skal have lyst til mere efter ti minutter, ikke efter tolv uger. Hvert trin koster lidt og giver meget, og den store belønning kommer på tredje trin.</p>
@@ -214,6 +221,8 @@ function select(id){
   $('detail').innerHTML=`<div class="band" style="background:${n.niv==='g'?'#6b655d':COL[n.niv]}"><div class="num">Punkt ${n.n} af 12</div><h3>${esc(n.navn)}</h3><p class="sub">${esc(n.sub)}</p><div class="serie">${nivNavn[n.niv]} · ${esc(n.tid)}</div></div><div class="dbody"><div class="gf"><div><b>Du giver</b>${esc(n.giver)}</div><div><b>Du får</b>${esc(n.faar)}</div></div><h4>Hvorfor</h4><p>${esc(n.hvorfor)}</p><h4>Hvordan</h4><p>${esc(n.hvordan)}</p><h4>Hvad</h4><p>${esc(n.hvad)}</p>${n.link?`<p class="more"><a href="${n.link[0]}">${esc(n.link[1])}</a></p>`:''}</div>`;
   if(location.hash!=='#'+id)history.replaceState(null,'','#'+id);
 }
+function renderAlle(){const nivNavn={g:'Gratis',a:'Abonnement',r:'Retainer'};$('alle').innerHTML=NODES.map(n=>`<div class="pt"><div class="band" style="background:${n.niv==='g'?'#6b655d':COL[n.niv]}"><div class="num">Punkt ${n.n} af 12</div><h3>${esc(n.navn)}</h3><p class="sub">${esc(n.sub)}</p><div class="serie">${nivNavn[n.niv]} · ${esc(n.tid)}</div></div><div class="dbody"><div class="gf"><div><b>Du giver</b>${esc(n.giver)}</div><div><b>Du får</b>${esc(n.faar)}</div></div><h4>Hvorfor</h4><p>${esc(n.hvorfor)}</p><h4>Hvordan</h4><p>${esc(n.hvordan)}</p><h4>Hvad</h4><p>${esc(n.hvad)}</p></div></div>`).join('')}
+renderAlle();if(new URLSearchParams(location.search).get('print')==='1')document.body.classList.add('print');
 drawMap();select((location.hash||'#doeren').slice(1)in byId?(location.hash||'#doeren').slice(1):'doeren');
 
 const LADDER=[['Døren: otte udsagn','to minutter, gratis, uden login','Din placering og tre skridt'],['Profilen: fem valg','et minut','Her står du, i én sætning'],['Spørgerammen: seksten svar','fem minutter','Diagnosen: hvor det gør ondt, og to eller tre stier',true],['Vælg en sti','ét tryk','Fire uger lagt frem, første udfordring med det samme'],['Mandag og fredag','tyve og ti minutter','Modspil i Thomas\' stemme, logbogen begynder'],['Efter fire uger','et kvarter','Mønsterspejlet, og rammen igen: forskellen kan ses']];
