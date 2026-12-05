@@ -1351,7 +1351,7 @@ body { font-size: 17.5px; }
     try { return JSON.parse(localStorage.getItem(LS_S) || '{}'); } catch (e) { return {}; }
   }
   function renderScan() {
-    var a = readScan(), vedikke = 0, nej15 = 0, nej = 0, svaret = 0;
+    var a = readScan(), ja = 0, vedikke = 0, nej15 = 0, nej = 0, svaret = 0;
     document.querySelectorAll('.scan-list li').forEach(function (li) {
       var q = li.getAttribute('data-q'), v = a[q];
       li.querySelectorAll('button').forEach(function (b) {
@@ -1360,14 +1360,17 @@ body { font-size: 17.5px; }
         b.setAttribute('aria-pressed', on ? 'true' : 'false');
       });
       if (v) svaret++;
+      if (v === 'ja') ja++;
       if (v === 'vedikke') vedikke++;
       if (v === 'nej') { nej++; if (parseInt(q, 10) <= 5) nej15++; }
     });
     var out = document.getElementById('scanOut');
     if (!svaret) { out.textContent = 'Ingen svar endnu.'; return; }
-    var t = svaret + ' af 10 besvaret · ' + vedikke + ' gange "Ved ikke"';
-    if (nej15) t += ' · ' + nej15 + ' gange "Nej" i arbejdets design (1–5)';
-    t += '. ' + (vedikke ? 'Dit vigtigste "Ved ikke" er dit første spørgsmål til næste direktionsmøde.' : (nej ? 'Ingen "Ved ikke". Vælg det "Nej", der vedrører den største belastning, direktionen selv kan ændre, og gør det til én beslutning.' : 'Ingen "Ved ikke" og ingen "Nej". Tag scanningen med direktionen, og se, om I svarer det samme.'));
+    var g = function (n) { return n + (n === 1 ? ' gang' : ' gange'); };
+    var t = svaret + ' af 10 besvaret · ' + g(ja) + ' "Ja" · ' + g(nej) + ' "Nej" · ' + g(vedikke) + ' "Ved ikke". ';
+    if (nej === 1) t += nej15 ? 'Dit "Nej" ligger i arbejdets design (spørgsmål 1–5): din kandidat til første lag. ' : 'Dit "Nej" ligger uden for arbejdets design (spørgsmål 1–5). ';
+    else if (nej > 1) t += nej15 ? nej15 + ' af dine ' + nej + ' "Nej" ligger i arbejdets design (spørgsmål 1–5): ' + (nej15 === 1 ? 'din kandidat' : 'dine kandidater') + ' til første lag. ' : 'Ingen af dine "Nej" ligger i arbejdets design (spørgsmål 1–5). ';
+    t += (vedikke ? 'Dit vigtigste "Ved ikke" er dit første spørgsmål til næste direktionsmøde.' : (nej ? 'Vælg det "Nej", der vedrører den største belastning, direktionen selv kan ændre, og gør det til én beslutning.' : 'Tag scanningen med direktionen, og se, om I svarer det samme.'));
     out.textContent = t;
   }
   document.querySelectorAll('.scan-list button').forEach(function (b) {
