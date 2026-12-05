@@ -1,0 +1,1437 @@
+<!DOCTYPE html>
+<html lang="da">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Trivsel er ikke et personalegode | Trivsel</title>
+<meta name="description" content="Trivsel er en kapacitet, direktionen ejer, ikke et personalegode. Paper 01: to kontinua, hvorfor individuelle tilbud flytter lidt, og 80/20-scanningen.">
+<meta name="keywords" content="trivsel, direktion, CEO, psykisk arbejdsmiljø, arbejdets design, lederlaget, individuelle trivselstilbud, to kontinua, driftsdata, 80/20-scanning, topledelse">
+<meta name="author" content="Thomas Friisnæs">
+<meta name="robots" content="noindex, nofollow">
+<link rel="canonical" href="https://www.friisnaes.com/trivsel-ikke-et-personalegode.html">
+
+<meta property="og:title" content="Trivsel er ikke et personalegode | Trivsel">
+<meta property="og:description" content="Det er en kapacitet, du ejer. Paper 01 i serien Trivsel: hvorfor individuelle tilbud ikke er nok, og hvad direktionen beslutter i stedet.">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://www.friisnaes.com/trivsel-ikke-et-personalegode.html">
+<meta property="og:image" content="https://www.friisnaes.com/og-image.jpg">
+<meta property="og:image:alt" content="Thomas Friisnæs – Friisnæs">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:locale" content="da_DK">
+<meta property="og:site_name" content="Friisnæs">
+<meta property="article:published_time" content="2026-12-05">
+<meta property="article:author" content="Thomas Friisnæs">
+<meta property="article:section" content="Trivsel">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Trivsel er ikke et personalegode">
+<meta name="twitter:description" content="Det er en kapacitet, du ejer. Paper 01 i serien Trivsel: to kontinua, individuelle tilbud og direktionens 80/20-scanning.">
+<meta name="twitter:image" content="https://www.friisnaes.com/og-image.jpg">
+<link rel="icon" href="/favicon.ico" sizes="any">
+<link rel="icon" href="/favicon-32.png" type="image/png" sizes="32x32">
+<link rel="apple-touch-icon" href="/favicon-apple.png">
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,500;0,600;0,700;0,800;1,400;1,500;1,600&family=Outfit:wght@200;300;400;500;600;700&display=swap" rel="stylesheet">
+
+<style>
+  :root {
+    --navy: #111111; --navy-mid: #1a1a1a; --navy-light: #222222;
+    --gold: #c0392b; --gold-light: #e74c3c; --gold-pale: #f5f4f0;
+    --cream: #faf7f2; --warm-white: #fafaf8;
+    --text: #111111; --text-mid: #444444; --text-light: #777777;
+    --border: #e8e0d0;
+  }
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  body { font-family: 'Outfit', -apple-system, sans-serif; background: var(--warm-white); color: var(--text); font-size: 17px; line-height: 1.75; font-weight: 300; -webkit-font-smoothing: antialiased; }
+  .container { max-width: 760px; margin: 0 auto; padding: 0 32px; }
+
+  /* PROGRESS BAR */
+  .progress-bar { position: fixed; top: 0; left: 0; height: 3px; background: var(--gold); width: 0; z-index: 100; transition: width 0.1s ease; }
+
+  /* NAV */
+  .site-nav { background: var(--navy); border-bottom: 1px solid rgba(192,57,43,0.14); position: sticky; top: 0; z-index: 50; }
+  .nav-inner { max-width: 1100px; margin: 0 auto; padding: 0 32px; display: flex; align-items: center; justify-content: space-between; height: 62px; }
+  .nav-brand { font-family: 'Playfair Display', Georgia, serif; font-size: 24px; font-weight: 500; color: white; text-decoration: none; }
+  .nav-brand em { font-style: italic; color: var(--gold-light); }
+  .nav-links { display: flex; gap: 26px; align-items: center; }
+  .nav-links a { font-size: 13px; color: rgba(255,255,255,0.72); text-decoration: none; letter-spacing: 0.02em; transition: color 0.2s; }
+  .nav-links a:hover, .nav-links a.active { color: var(--gold-light); }
+  .nav-cta { color: var(--navy) !important; background: var(--gold); padding: 8px 16px; border-radius: 2px; font-weight: 500; }
+  .nav-cta:hover { background: var(--gold-light); color: var(--navy) !important; }
+  .nav-toggle { display: none; }
+  .nav-nd { position: relative; display: inline-flex; align-items: center; }
+  .nav-nd-t { display: inline-flex; align-items: center; gap: 4px; cursor: default; }
+  .nav-nd-c { font-size: 9px; opacity: .7; transition: transform .2s; }
+  .nav-nd:hover .nav-nd-c { transform: rotate(180deg); }
+  .nav-nd-m { position: absolute; top: 100%; left: 50%; transform: translateX(-50%) translateY(6px); background: var(--navy-mid); border: 1px solid rgba(192,57,43,0.18); padding: 6px 0; min-width: 180px; opacity: 0; visibility: hidden; transition: all .2s; z-index: 60; display: flex; flex-direction: column; }
+  .nav-nd:hover .nav-nd-m { opacity: 1; visibility: visible; transform: translateX(-50%) translateY(2px); }
+  .nav-nd-m a { padding: 9px 18px !important; font-size: 12.5px; white-space: nowrap; }
+  @media (max-width: 780px) {
+    .nav-links { display: none; }
+    .nav-links.open { display: flex; position: absolute; top: 62px; left: 0; right: 0; background: var(--navy); flex-direction: column; gap: 0; padding: 8px 0; border-bottom: 1px solid rgba(192,57,43,0.14); }
+    .nav-links.open a { padding: 12px 32px; }
+    .nav-toggle { display: block; background: none; border: none; color: white; font-size: 22px; cursor: pointer; padding: 4px 8px; }
+    .nav-nd { flex-direction: column; align-items: flex-start; width: 100%; }
+    .nav-nd-m { position: static; transform: none; opacity: 1; visibility: visible; background: none; border: none; padding: 0 0 0 16px; min-width: 0; }
+    .nav-nd-c { display: none; }
+  }
+
+  /* ARTICLE HEADER */
+  .wp-header { background: var(--navy); color: white; padding: 60px 0 46px; position: relative; overflow: hidden; }
+  .wp-header::before { content: ''; position: absolute; top: -140px; right: -120px; width: 460px; height: 460px; border-radius: 50%; border: 1px solid rgba(192,57,43,0.10); pointer-events: none; }
+  .wp-header-inner { position: relative; z-index: 1; }
+  .wp-meta { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; font-size: 11px; letter-spacing: 0.14em; text-transform: uppercase; margin-bottom: 26px; }
+  .wp-badge { color: var(--navy); background: var(--gold); padding: 4px 11px; border-radius: 2px; font-weight: 600; }
+  .wp-series { color: rgba(255,255,255,0.6); font-weight: 500; }
+  .wp-readtime { color: rgba(255,255,255,0.45); font-weight: 400; }
+  .wp-header h1 { font-family: 'Playfair Display', Georgia, serif; font-size: clamp(36px, 5.6vw, 58px); font-weight: 400; line-height: 1.04; letter-spacing: -0.01em; color: white; margin-bottom: 22px; }
+  .wp-header h1 em { font-style: italic; color: var(--gold-light); }
+  .wp-subtitle { font-size: 18px; line-height: 1.7; color: rgba(255,255,255,0.78); max-width: 600px; font-weight: 300; margin-bottom: 30px; }
+  .wp-divider { width: 46px; height: 2px; background: var(--gold); margin-bottom: 22px; }
+  .wp-author { font-size: 14px; color: rgba(255,255,255,0.62); line-height: 1.7; font-weight: 300; }
+  .wp-author strong { color: white; font-weight: 500; }
+
+  /* TOC */
+  .wp-toc { background: var(--cream); border-bottom: 1px solid var(--border); padding: 34px 0; }
+  .wp-toc-label { font-size: 10px; letter-spacing: 0.2em; text-transform: uppercase; color: var(--gold); font-weight: 600; margin-bottom: 18px; }
+  .wp-toc ol { list-style: none; counter-reset: toc; columns: 2; column-gap: 40px; }
+  .wp-toc li { counter-increment: toc; break-inside: avoid; margin-bottom: 9px; }
+  .wp-toc a { display: flex; gap: 11px; text-decoration: none; color: var(--text-mid); font-size: 14.5px; line-height: 1.45; transition: color 0.2s; }
+  .wp-toc a::before { content: counter(toc, decimal-leading-zero); color: var(--gold); font-size: 11px; font-weight: 600; padding-top: 2px; min-width: 20px; }
+  .wp-toc a:hover { color: var(--gold); }
+  @media (max-width: 600px) { .wp-toc ol { columns: 1; } }
+
+  /* BODY */
+  main.wp-body { padding: 8px 0 0; }
+  .section { padding: 46px 0 4px; }
+  .section-label { font-size: 11px; letter-spacing: 0.16em; text-transform: uppercase; color: var(--gold); font-weight: 600; margin-bottom: 14px; }
+  .section h2 { font-family: 'Playfair Display', Georgia, serif; font-size: clamp(26px, 4vw, 36px); font-weight: 400; line-height: 1.12; color: var(--navy); margin-bottom: 24px; letter-spacing: -0.005em; }
+  .section h3 { font-family: 'Playfair Display', Georgia, serif; font-size: 25px; font-weight: 500; color: var(--navy); margin: 8px 0 16px; }
+  .section p { font-size: 17.5px; line-height: 1.85; color: var(--text-mid); margin-bottom: 20px; }
+  .section p strong { color: var(--navy); font-weight: 500; }
+  .first p:first-of-type::first-letter { font-family: 'Playfair Display', Georgia, serif; font-size: 62px; line-height: 0.8; float: left; color: var(--gold); margin: 8px 12px 0 0; font-weight: 500; }
+
+  /* PULL QUOTE */
+  .pull-quote { font-family: 'Playfair Display', Georgia, serif; font-size: clamp(21px, 3vw, 27px); font-style: italic; font-weight: 400; color: var(--navy); line-height: 1.4; margin: 34px 0; padding-left: 24px; border-left: 2px solid var(--gold); }
+  .pull-quote cite { display: block; font-family: 'Outfit', sans-serif; font-size: 14px; font-style: normal; color: var(--text-light); margin-top: 12px; letter-spacing: 0.02em; }
+
+  /* RESEARCH NOTE */
+  .research-note { background: var(--cream); border-left: 2px solid var(--border); padding: 16px 22px; margin: 22px 0; font-size: 13.5px; line-height: 1.6; color: var(--text-light); }
+  .research-note strong { color: var(--text-mid); font-weight: 500; }
+
+  /* COST BOX */
+  .cost-box { background: var(--navy); color: white; border-radius: 5px; padding: 40px 38px; margin: 40px 0; }
+  .cost-box .cb-label { font-size: 11px; letter-spacing: 0.16em; text-transform: uppercase; color: var(--gold-light); font-weight: 600; margin-bottom: 24px; }
+  .cost-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 26px 34px; }
+  .cost-item .ci-h { font-family: 'Playfair Display', Georgia, serif; font-size: 18px; color: var(--gold-light); font-weight: 500; margin-bottom: 7px; }
+  .cost-item p { font-size: 14.5px; line-height: 1.6; color: rgba(255,255,255,0.72); margin: 0; font-weight: 300; }
+  @media (max-width: 600px) { .cost-grid { grid-template-columns: 1fr; } }
+
+  /* FRAMEWORK BOX */
+  .framework-box { background: var(--cream); border: 1px solid var(--border); border-radius: 5px; padding: 40px 38px; margin: 34px 0; position: relative; }
+  .framework-box::before { content: ''; position: absolute; top: 0; left: 38px; right: 38px; height: 3px; background: var(--gold); }
+  .fw-label { font-size: 11px; letter-spacing: 0.16em; text-transform: uppercase; color: var(--gold); font-weight: 600; margin-bottom: 6px; }
+  .fw-title { font-family: 'Playfair Display', Georgia, serif; font-size: 27px; font-weight: 500; color: var(--navy); margin-bottom: 8px; }
+  .fw-sub { font-size: 14.5px; color: var(--text-mid); margin-bottom: 28px; font-weight: 300; }
+  .fw-step { display: flex; gap: 20px; padding: 20px 0; border-top: 1px solid var(--border); }
+  .fw-step:first-of-type { border-top: none; }
+  .fw-letter { font-family: 'Playfair Display', Georgia, serif; font-size: 30px; font-weight: 600; color: var(--gold); line-height: 1; min-width: 34px; }
+  .fw-step-body h4 { font-family: 'Playfair Display', Georgia, serif; font-size: 20px; font-weight: 500; color: var(--navy); margin-bottom: 5px; }
+  .fw-step-body p { font-size: 15px; line-height: 1.65; color: var(--text-mid); margin: 0; font-weight: 300; }
+
+  /* SCENARIO */
+  .scenario { background: var(--gold-pale); border-radius: 5px; padding: 26px 30px; margin: 26px 0; }
+  .scenario .sc-label { font-size: 10px; letter-spacing: 0.16em; text-transform: uppercase; color: var(--gold); font-weight: 600; margin-bottom: 14px; }
+  .scenario p { font-size: 16px; line-height: 1.75; color: var(--text-mid); margin: 0; font-style: italic; }
+
+  /* SIGNS LIST */
+  .signs { margin: 22px 0; }
+  .signs .signs-h { font-size: 15px; font-weight: 600; color: var(--navy); margin-bottom: 12px; }
+  .signs ul { list-style: none; }
+  .signs li { position: relative; padding-left: 24px; margin-bottom: 10px; font-size: 15.5px; line-height: 1.6; color: var(--text-mid); }
+  .signs li::before { content: '—'; position: absolute; left: 0; color: var(--gold); }
+
+  /* REFLECTION */
+  .reflection { border-top: 1px solid var(--border); border-bottom: 1px solid var(--border); padding: 20px 0; margin: 26px 0; font-family: 'Playfair Display', Georgia, serif; font-style: italic; font-size: 19px; line-height: 1.5; color: var(--navy); }
+
+  /* EXERCISE */
+  .exercise-box { background: white; border: 1px solid var(--border); border-radius: 5px; padding: 38px 36px; margin: 30px 0; }
+  .ex-tag { display: inline-flex; align-items: center; gap: 8px; font-size: 11px; letter-spacing: 0.1em; text-transform: uppercase; color: var(--gold); font-weight: 600; margin-bottom: 6px; }
+  .ex-meta { font-size: 13.5px; color: var(--text-light); margin-bottom: 22px; }
+  .exercise-box ol { counter-reset: ex; list-style: none; }
+  .exercise-box ol li { counter-increment: ex; position: relative; padding-left: 40px; margin-bottom: 16px; font-size: 15.5px; line-height: 1.65; color: var(--text-mid); }
+  .exercise-box ol li::before { content: counter(ex); position: absolute; left: 0; top: 0; width: 26px; height: 26px; background: var(--navy); color: white; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 13px; font-weight: 500; }
+  .exercise-box ol li strong { color: var(--navy); font-weight: 600; }
+
+  /* MICRO ACTION */
+  .micro-action { background: var(--navy); color: white; border-radius: 5px; padding: 36px 34px; margin: 30px 0; }
+  .micro-action .ma-tag { display: inline-block; font-size: 11px; letter-spacing: 0.12em; text-transform: uppercase; color: var(--navy); background: var(--gold); padding: 4px 11px; border-radius: 2px; font-weight: 600; margin-bottom: 18px; }
+  .micro-action h3 { font-family: 'Playfair Display', Georgia, serif; font-size: 23px; color: white; font-weight: 500; margin-bottom: 14px; }
+  .micro-action p { font-size: 15.5px; line-height: 1.7; color: rgba(255,255,255,0.8); margin-bottom: 14px; font-weight: 300; }
+  .micro-action p:last-child { margin-bottom: 0; }
+  .micro-action strong { color: var(--gold-light); font-weight: 500; }
+
+  /* COMMITMENT */
+  .commit-box { background: var(--cream); border: 1px solid var(--border); border-radius: 5px; padding: 36px 34px; margin: 30px 0; }
+  .commit-head { display: flex; justify-content: space-between; align-items: baseline; flex-wrap: wrap; gap: 8px; margin-bottom: 8px; }
+  .commit-head .ch-paper { font-family: 'Playfair Display', Georgia, serif; font-size: 19px; color: var(--navy); font-weight: 500; }
+  .commit-head .ch-status { font-size: 12px; color: var(--text-light); }
+  .commit-box > p { font-size: 15px; color: var(--text-mid); margin-bottom: 18px; }
+  .commit-box label { display: block; font-size: 13px; font-weight: 600; color: var(--navy); margin-bottom: 8px; }
+  .commit-box textarea { width: 100%; min-height: 74px; border: 1px solid var(--border); border-radius: 3px; padding: 12px 14px; font-family: 'Outfit', sans-serif; font-size: 15px; color: var(--text); resize: vertical; background: white; }
+  .commit-box textarea:focus { outline: 2px solid var(--gold-light); outline-offset: 1px; border-color: var(--gold); }
+  .commit-actions { display: flex; gap: 12px; flex-wrap: wrap; margin-top: 16px; align-items: center; }
+  .commit-btn { font-family: 'Outfit', sans-serif; font-size: 14px; font-weight: 500; padding: 11px 22px; border-radius: 2px; border: none; cursor: pointer; transition: all 0.2s; }
+  .commit-btn.primary { background: var(--navy); color: white; }
+  .commit-btn.primary:hover { background: var(--navy-light); }
+  .commit-btn.ghost { background: transparent; color: var(--navy); border: 1px solid var(--border); }
+  .commit-btn.ghost:hover { border-color: var(--gold); }
+  .commit-saved { font-size: 13px; color: var(--gold); font-weight: 500; opacity: 0; transition: opacity 0.3s; }
+  .commit-saved.show { opacity: 1; }
+  .commit-progress { margin-top: 24px; padding-top: 20px; border-top: 1px solid var(--border); }
+  .cp-label { display: flex; justify-content: space-between; font-size: 13px; color: var(--text-mid); margin-bottom: 8px; }
+  .cp-track { height: 6px; background: var(--border); border-radius: 3px; overflow: hidden; }
+  .cp-fill { height: 100%; width: 0%; background: var(--gold); border-radius: 3px; transition: width 0.4s ease; }
+  .cp-link { display: inline-block; margin-top: 14px; font-size: 13px; color: var(--gold); text-decoration: none; }
+  .cp-link:hover { color: var(--navy); }
+
+  /* FAQ */
+  .faq-item { border-bottom: 1px solid var(--border); }
+  .faq-q { display: flex; justify-content: space-between; align-items: center; gap: 16px; padding: 20px 0; cursor: pointer; font-size: 17px; font-weight: 500; color: var(--navy); list-style: none; }
+  .faq-q::-webkit-details-marker { display: none; }
+  .faq-icon { color: var(--gold); font-size: 20px; transition: transform 0.2s; flex-shrink: 0; }
+  .faq-item[open] .faq-icon { transform: rotate(45deg); }
+  .faq-a { padding: 0 0 22px; font-size: 15.5px; line-height: 1.75; color: var(--text-mid); }
+
+  /* NEXT STEPS */
+  .next-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; margin: 26px 0; }
+  .next-card { background: var(--cream); border: 1px solid var(--border); border-radius: 4px; padding: 22px 24px; text-decoration: none; transition: all 0.2s; }
+  .next-card:hover { border-color: var(--gold); }
+  .next-card .nc-tag { font-size: 10px; letter-spacing: 0.14em; text-transform: uppercase; color: var(--gold); font-weight: 600; margin-bottom: 8px; }
+  .next-card .nc-text { font-size: 14.5px; color: var(--text-mid); line-height: 1.55; }
+  .next-card .nc-text strong { color: var(--navy); font-weight: 600; }
+  @media (max-width: 600px) { .next-grid { grid-template-columns: 1fr; } }
+  .start-btn { display: inline-block; background: var(--navy); color: white; padding: 14px 30px; border-radius: 2px; text-decoration: none; font-size: 15px; font-weight: 500; margin-top: 8px; transition: background 0.2s; }
+  .start-btn:hover { background: var(--navy-light); }
+
+  /* SOURCES */
+  .sources-block { background: var(--cream); border-top: 1px solid var(--border); padding: 44px 0; margin-top: 40px; }
+  .sources-block .sb-label { font-size: 11px; letter-spacing: 0.18em; text-transform: uppercase; color: var(--gold); font-weight: 600; margin-bottom: 20px; }
+  .sources-block ul { list-style: none; }
+  .sources-block li { font-size: 14px; line-height: 1.6; color: var(--text-mid); margin-bottom: 12px; padding-left: 16px; position: relative; }
+  .sources-block li::before { content: '·'; position: absolute; left: 0; color: var(--gold); font-weight: 700; }
+  .sources-block li em { font-style: italic; color: var(--navy); }
+  .sources-block li a { color: var(--gold); text-decoration: none; border-bottom: 1px solid rgba(192,57,43,0.3); }
+  .sources-block li a:hover { border-bottom-color: var(--gold); }
+
+  /* COLLECTION (series overview at bottom) */
+  .wp-collection { background: var(--navy); color: white; padding: 60px 0; position: relative; overflow: hidden; }
+  .collection-label { font-size: 10px; letter-spacing: 0.2em; text-transform: uppercase; color: var(--gold); font-weight: 500; margin-bottom: 14px; }
+  .collection-title { font-family: 'Playfair Display', Georgia, serif; font-size: clamp(26px, 4vw, 34px); font-weight: 400; color: white; margin-bottom: 18px; }
+  .collection-intro { font-size: 15px; color: rgba(255,255,255,0.6); max-width: 580px; line-height: 1.7; margin-bottom: 40px; font-weight: 300; }
+  .collection-part { margin-bottom: 32px; padding-bottom: 32px; border-bottom: 1px solid rgba(255,255,255,0.08); }
+  .collection-part:last-child { border-bottom: none; margin-bottom: 0; padding-bottom: 0; }
+  .cpart-head { display: flex; align-items: baseline; gap: 12px; margin-bottom: 8px; }
+  .cpart-num { font-size: 11px; letter-spacing: 0.16em; text-transform: uppercase; color: var(--gold); font-weight: 500; }
+  .cpart-name { font-family: 'Playfair Display', Georgia, serif; font-size: 22px; color: white; font-weight: 500; }
+  .cpart-desc { font-size: 13.5px; color: rgba(255,255,255,0.5); line-height: 1.6; margin-bottom: 18px; font-weight: 300; }
+  .cpart-papers { list-style: none; counter-reset: cpaper; }
+  .cpart-papers.cont { counter-reset: none; }
+  .cpart-papers li { counter-increment: cpaper; display: flex; gap: 14px; padding: 9px 0; align-items: baseline; }
+  .cpart-papers li::before { content: attr(data-n); font-size: 10px; color: rgba(192,57,43,0.7); font-weight: 500; min-width: 20px; }
+  .cpart-papers a { color: rgba(255,255,255,0.82); text-decoration: none; font-size: 15px; transition: color 0.2s; }
+  .cpart-papers a:hover { color: var(--gold-light); }
+  .cpart-papers .current { color: rgba(255,255,255,0.4); font-size: 15px; }
+
+  /* PDF CTA */
+  .pdf-cta { background: var(--cream); border-top: 1px solid var(--border); padding: 44px 0 56px; }
+  .pdf-cta .container { text-align: center; }
+  .pdf-cta-label { font-size: 11px; letter-spacing: 0.18em; text-transform: uppercase; color: var(--gold); font-weight: 500; margin-bottom: 8px; }
+  .pdf-cta-title { font-family: 'Playfair Display', Georgia, serif; font-size: 26px; color: var(--navy); font-weight: 400; margin-bottom: 6px; }
+  .pdf-cta-sub { font-size: 14px; color: var(--text-mid); margin-bottom: 24px; font-weight: 300; }
+  .pdf-btn-row { display: flex; gap: 14px; justify-content: center; flex-wrap: wrap; }
+  .pdf-btn { display: inline-flex; align-items: center; gap: 9px; padding: 13px 24px; border-radius: 3px; font-family: 'Outfit', sans-serif; font-size: 14px; font-weight: 500; letter-spacing: 0.02em; cursor: pointer; border: 1px solid var(--navy); transition: transform 0.15s ease, box-shadow 0.15s ease, background 0.15s ease; text-decoration: none; }
+  .pdf-btn svg { width: 17px; height: 17px; flex-shrink: 0; }
+  .pdf-btn.primary { background: var(--navy); color: #fff; }
+  .pdf-btn.primary:hover { transform: translateY(-1px); box-shadow: 0 6px 18px rgba(17,17,17,0.22); }
+  .pdf-btn.ghost { background: transparent; color: var(--navy); }
+  .pdf-btn.ghost:hover { background: rgba(17,17,17,0.05); transform: translateY(-1px); }
+  .pdf-hint { font-size: 12px; color: var(--text-light); margin-top: 16px; font-weight: 300; }
+
+  /* READ ALSO + FOOTER */
+  .read-also { padding: 46px 0; }
+  .read-also h2 { font-family: 'Playfair Display', Georgia, serif; font-size: 24px; color: var(--navy); font-weight: 500; margin-bottom: 20px; }
+  .read-also a { display: block; padding: 16px 0; border-top: 1px solid var(--border); text-decoration: none; color: var(--text-mid); }
+  .read-also a .ra-tag { font-size: 10px; letter-spacing: 0.14em; text-transform: uppercase; color: var(--gold); font-weight: 600; display: block; margin-bottom: 5px; }
+  .read-also a .ra-title { font-size: 16px; color: var(--navy); }
+  .read-also a:hover .ra-title { color: var(--gold); }
+
+  .site-footer { background: var(--navy); color: white; padding: 44px 0; }
+  .footer-inner { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 24px; }
+  .footer-brand { font-family: 'Playfair Display', Georgia, serif; font-size: 26px; font-weight: 500; color: white; }
+  .footer-tagline { font-size: 12px; letter-spacing: 0.14em; text-transform: uppercase; color: var(--gold); margin-top: 4px; }
+  .footer-series-info { text-align: right; }
+  .footer-series-info .series-label { font-size: 10px; letter-spacing: 0.16em; text-transform: uppercase; color: rgba(255,255,255,0.45); margin-bottom: 4px; }
+  .footer-series-info .series-next { font-family: 'Playfair Display', Georgia, serif; font-size: 18px; color: white; font-weight: 400; }
+  .footer-series-info a { display: inline-block; margin-top: 10px; font-size: 13px; color: var(--gold-light); text-decoration: none; }
+  @media (max-width: 600px) {
+    .container { padding: 0 22px; }
+    .footer-inner { flex-direction: column; align-items: flex-start; }
+    .footer-series-info { text-align: left; }
+    .first p:first-of-type::first-letter { font-size: 50px; }
+  }
+
+  :focus-visible { outline: 2px solid var(--gold-light); outline-offset: 3px; }
+
+  /* PRINT */
+  .print-only { display: none; }
+  @page { size: A4; margin: 20mm 18mm; }
+  @media print {
+    .progress-bar, .site-nav, .wp-toc, .pdf-cta, .commit-actions, .cp-link, .next-grid, .start-btn, .read-also, .faq-icon { display: none !important; }
+    html, body { background: #fff !important; }
+    body { font-size: 10.5pt; line-height: 1.5; color: #1a1a1a; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+    .container { max-width: 100% !important; padding: 0 !important; }
+    .print-only { display: block; }
+    .print-cover { text-align: left; padding: 0 0 20pt; border-bottom: 2pt solid var(--gold); margin-bottom: 20pt; }
+    .print-cover .pc-badge { font-size: 8pt; letter-spacing: 0.2em; text-transform: uppercase; color: var(--gold); font-weight: 600; }
+    .print-cover .pc-title { font-family: 'Playfair Display', Georgia, serif; font-size: 24pt; line-height: 1.1; color: var(--navy); margin: 8pt 0; font-weight: 500; }
+    .print-cover .pc-sub { font-size: 11pt; color: #555; font-style: italic; }
+    .print-cover .pc-author { font-size: 9pt; color: #555; margin-top: 10pt; }
+    .wp-header { background: #fff !important; color: #1a1a1a !important; padding: 0 0 12pt !important; }
+    .wp-header::before { display: none !important; }
+    .wp-header h1, .wp-subtitle, .wp-author { display: none !important; }
+    .wp-meta { display: none !important; }
+    .wp-divider { display: none !important; }
+    .cost-box, .micro-action { background: #fff !important; border: 0.75pt solid #ccc !important; }
+    .cost-box *, .micro-action * { color: #1a1a1a !important; }
+    .framework-box, .exercise-box, .commit-box, .scenario { background: #fff !important; border: 0.75pt solid #ddd !important; }
+    .section-label, .fw-label, .cb-label, .sb-label, .collection-label { color: var(--gold) !important; }
+    .pull-quote, .cost-box, .framework-box, .exercise-box, .scenario, .faq-item, .research-note { page-break-inside: avoid; }
+    h2, h3, h4 { page-break-after: avoid; }
+    .wp-collection { background: #fff !important; color: #1a1a1a !important; }
+    .wp-collection * { color: #1a1a1a !important; }
+    .cpart-name, .collection-title { color: var(--navy) !important; }
+    .cpart-num, .cpart-papers li::before { color: var(--gold) !important; }
+    .faq-item[open] .faq-a { display: block !important; }
+    body.print-econo * { color: #000 !important; background: #fff !important; box-shadow: none !important; }
+    body.print-econo .framework-box::before { display: none !important; }
+    body.print-econo .section-label, body.print-econo .fw-label, body.print-econo .cb-label,
+    body.print-econo .sb-label, body.print-econo .print-cover .pc-badge { color: #333 !important; }
+    body.print-econo .print-cover { border-bottom-color: #333 !important; }
+    body.print-econo .cost-box, body.print-econo .framework-box, body.print-econo .exercise-box,
+    body.print-econo .commit-box, body.print-econo .scenario, body.print-econo .micro-action { border-color: #999 !important; }
+  }
+
+  /* Serie-specifikke tilføjelser (som Paper 01–09) */
+  .lens-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; margin: 26px 0; }
+  .lens { background: var(--cream); border: 1px solid var(--border); border-radius: 4px; padding: 22px 24px; }
+  .lens .l-tag { font-size: 10px; letter-spacing: 0.16em; text-transform: uppercase; color: var(--gold); font-weight: 600; margin-bottom: 8px; }
+  .lens h4 { font-family: 'Playfair Display', Georgia, serif; font-size: 20px; font-weight: 500; color: var(--navy); margin-bottom: 8px; }
+  .lens p { font-size: 14.5px !important; line-height: 1.6 !important; color: var(--text-mid); margin: 0 !important; }
+  @media (max-width: 700px) { .lens-grid { grid-template-columns: 1fr; } }
+  .dispo { margin: 24px 0 10px; }
+  .dispo-h { font-size: 11px; letter-spacing: 0.16em; text-transform: uppercase; color: var(--gold); font-weight: 600; margin-bottom: 12px; }
+  .dispo-list { list-style: none; display: grid; grid-template-columns: 1fr; gap: 0; }
+  .dispo-list li { font-size: 15px; line-height: 1.6; color: var(--text-mid); padding: 9px 0; border-bottom: 1px solid var(--border); }
+  .dispo-list li strong { color: var(--navy); font-weight: 600; letter-spacing: 0.02em; }
+  .dispo-list li em { color: var(--gold); font-style: normal; }
+  .cpart-papers .soon { color: rgba(255,255,255,0.55); font-size: 15px; }
+  .cpart-papers .soon small { font-size: 10px; letter-spacing: 0.14em; text-transform: uppercase; color: rgba(255,255,255,0.35); margin-left: 8px; }
+  .nav-links a.nav-cta { color: #fff !important; }
+  .nav-nd-t { color: rgba(255,255,255,0.72); font-size: 13px; letter-spacing: 0.02em; }
+  .nav-nd:hover .nav-nd-t { color: var(--gold-light); }
+  /* Serieoverblik — kun Paper 10 (finalen) */
+  .serieloop { border: 1px solid var(--border); border-radius: 4px; background: var(--cream); padding: 30px 32px; margin: 30px 0 10px; }
+  .serieloop .sl-label { font-size: 10px; letter-spacing: 0.18em; text-transform: uppercase; color: var(--gold); font-weight: 600; margin-bottom: 18px; }
+  .serieloop ol { list-style: none; margin: 0; padding: 0; }
+  .serieloop li { display: flex; gap: 16px; align-items: baseline; padding: 8px 0; border-bottom: 1px solid var(--border); font-size: 15.5px; line-height: 1.55; color: var(--text-mid); }
+  .serieloop li:last-of-type { border-bottom: 0; }
+  .serieloop li span.sl-n { font-family: 'Playfair Display', Georgia, serif; font-size: 14px; color: var(--gold); min-width: 26px; font-weight: 500; }
+  .serieloop .sl-close { margin-top: 20px; font-size: 16px; line-height: 1.6; color: var(--navy); font-style: italic; font-family: 'Playfair Display', Georgia, serif; }
+  @media (max-width: 700px) { .serieloop { padding: 24px 20px; } .serieloop li { font-size: 15px; } }
+  @media print { .lens-grid, .dispo, .serieloop { page-break-inside: avoid; } .lens, .serieloop { background: #fff !important; border: 0.75pt solid #ddd !important; } }
+
+  /* Strategien sker mellem kvartalerne — seriens komponenter */
+  /* To vinduer */
+  .windows { display: grid; grid-template-columns: 1fr 1fr; margin: 34px 0; border: 1px solid var(--border); border-radius: 5px; overflow: hidden; background: #fff; }
+  .windows-head { grid-column: 1 / -1; padding: 22px 30px 18px; border-bottom: 1px solid var(--border); background: var(--cream); }
+  .windows-head .wh-label { font-size: 11px; letter-spacing: 0.16em; text-transform: uppercase; color: var(--gold); font-weight: 600; margin-bottom: 4px; }
+  .windows-head .wh-title { font-family: 'Playfair Display', Georgia, serif; font-size: 25px; font-weight: 500; color: var(--navy); line-height: 1.2; }
+  .win { padding: 26px 30px 28px; }
+  .win + .win { border-left: 1px solid var(--border); }
+  .win .w-tag { font-size: 10px; letter-spacing: 0.16em; text-transform: uppercase; color: var(--text-light); font-weight: 600; margin-bottom: 8px; }
+  .win h4 { font-family: 'Playfair Display', Georgia, serif; font-size: 21px; font-weight: 500; color: var(--navy); margin-bottom: 6px; }
+  .section .win .w-q { font-family: 'Playfair Display', Georgia, serif; font-style: italic; font-size: 16.5px; line-height: 1.45; color: var(--text-mid); margin: 0 0 14px; }
+  .win dl { margin: 0; }
+  .win dt { font-size: 10.5px; letter-spacing: 0.12em; text-transform: uppercase; color: var(--gold); font-weight: 600; margin-top: 12px; }
+  .win dd { font-size: 14.5px; line-height: 1.6; color: var(--text-mid); margin: 3px 0 0; }
+  .windows-foot { grid-column: 1 / -1; padding: 16px 30px; border-top: 1px solid var(--border); background: var(--cream); font-family: 'Playfair Display', Georgia, serif; font-style: italic; font-size: 16.5px; line-height: 1.5; color: var(--navy); }
+  @media (max-width: 700px) {
+    .windows { grid-template-columns: 1fr; }
+    .win + .win { border-left: 0; border-top: 1px solid var(--border); }
+    .win, .windows-head, .windows-foot { padding-left: 22px; padding-right: 22px; }
+  }
+  /* Observabilitetskæden */
+  .chain { background: var(--navy); color: #fff; border-radius: 5px; padding: 32px 34px; margin: 30px 0; }
+  .chain .ch-label { font-size: 11px; letter-spacing: 0.16em; text-transform: uppercase; color: var(--gold-light); font-weight: 600; margin-bottom: 18px; }
+  .chain ol { list-style: none; display: flex; flex-wrap: wrap; align-items: center; row-gap: 8px; margin: 0 0 20px; padding: 0; }
+  .chain li { font-family: 'Playfair Display', Georgia, serif; font-size: 19px; line-height: 1.3; color: #fff; display: inline-flex; align-items: center; }
+  .chain li:not(:last-child)::after { content: '→'; font-family: 'Outfit', sans-serif; font-size: 16px; color: var(--gold-light); margin: 0 11px; }
+  .chain .ch-rule { font-family: 'Playfair Display', Georgia, serif; font-style: italic; font-size: 22px; color: var(--gold-light); margin-bottom: 12px; line-height: 1.3; }
+  .section .chain p { font-size: 15px; line-height: 1.7; color: rgba(255,255,255,0.78); margin: 0; font-weight: 300; }
+  @media (max-width: 600px) { .chain { padding: 26px 22px; } .chain li { font-size: 17px; } .chain li:not(:last-child)::after { margin: 0 8px; } }
+  /* Seriens signaturrubrikker */
+  .sig { background: #fff; border: 1px solid var(--border); border-left: 3px solid var(--navy); border-radius: 4px; padding: 30px 32px; margin: 30px 0; }
+  .sig-label { display: flex; align-items: center; gap: 12px; font-size: 10.5px; letter-spacing: 0.18em; text-transform: uppercase; color: var(--gold); font-weight: 600; margin-bottom: 8px; }
+  .sig-label::after { content: ''; flex: 1; height: 1px; background: var(--border); }
+  .sig-title { font-family: 'Playfair Display', Georgia, serif; font-size: 26px; font-weight: 500; color: var(--navy); line-height: 1.2; margin-bottom: 18px; }
+  .sig-table { width: 100%; border-collapse: collapse; }
+  .sig-table th { text-align: left; font-size: 10.5px; letter-spacing: 0.12em; text-transform: uppercase; color: var(--text-light); font-weight: 600; padding: 0 18px 10px 0; border-bottom: 1px solid var(--border); vertical-align: bottom; }
+  .sig-table td { font-size: 15px; line-height: 1.55; color: var(--text-mid); padding: 13px 18px 13px 0; border-bottom: 1px solid var(--border); vertical-align: top; }
+  .sig-table td:first-child { width: 38%; color: var(--navy); font-weight: 500; }
+  .sig-table tbody tr:last-child td { border-bottom: 0; }
+  .section .sig .sig-note { font-size: 13.5px; line-height: 1.6; color: var(--text-light); margin: 14px 0 0; padding-top: 14px; border-top: 1px solid var(--border); }
+  .section .sig .sig-note strong { color: var(--text-mid); font-weight: 600; }
+  .sig-cols { display: grid; grid-template-columns: 1fr 1fr; gap: 24px 34px; }
+  .sig-cols h4 { font-family: 'Outfit', sans-serif; font-size: 14.5px; font-weight: 600; line-height: 1.45; color: var(--navy); margin-bottom: 10px; }
+  .sig-cols ul { list-style: none; margin: 0; padding: 0; }
+  .sig-cols li { position: relative; padding-left: 22px; margin-bottom: 8px; font-size: 15px; line-height: 1.55; color: var(--text-mid); }
+  .sig-cols li::before { content: '—'; position: absolute; left: 0; color: var(--gold); }
+  .sig-close { font-family: 'Playfair Display', Georgia, serif; font-style: italic; font-size: 19px; line-height: 1.45; color: var(--navy); margin-top: 18px; padding-top: 16px; border-top: 1px solid var(--border); }
+  @media (max-width: 600px) {
+    .sig { padding: 24px 20px; }
+    .sig-cols { grid-template-columns: 1fr; }
+    .sig-table thead { display: none; }
+    .sig-table, .sig-table tbody, .sig-table tr, .sig-table td { display: block; width: 100%; }
+    .sig-table tr { padding: 12px 0; border-bottom: 1px solid var(--border); }
+    .sig-table tbody tr:last-child { border-bottom: 0; }
+    .sig-table td, .sig-table td:first-child { border: 0; padding: 0; width: 100%; }
+    .sig-table td + td::before { content: attr(data-label); display: block; font-size: 10px; letter-spacing: 0.12em; text-transform: uppercase; color: var(--text-light); font-weight: 600; margin: 6px 0 2px; }
+  }
+  /* CTA, kommende paper, commitment-note, kildegrupper */
+  .cta-box { background: var(--cream); border: 1px solid var(--border); border-radius: 5px; padding: 32px 34px; margin: 34px 0 10px; }
+  .cta-label { font-size: 11px; letter-spacing: 0.16em; text-transform: uppercase; color: var(--gold); font-weight: 600; margin-bottom: 6px; }
+  .section .cta-box h3 { margin: 0 0 12px; }
+  .section .cta-box p { font-size: 16px; line-height: 1.7; margin-bottom: 16px; }
+  .next-card.soon { cursor: default; border-style: dashed; }
+  .next-card.soon:hover { border-color: var(--border); }
+  .next-card.soon .nc-text strong { color: var(--text-mid); }
+  .section .commit-box .commit-note { font-size: 13.5px; line-height: 1.6; color: var(--text-light); margin: -2px 0 12px; }
+  .print-write { height: 90pt; border: 0.75pt solid #bbb; border-radius: 2pt; margin-top: 6pt; }
+  .sources-block .sb-group { font-size: 10.5px; letter-spacing: 0.14em; text-transform: uppercase; color: var(--text-light); font-weight: 600; margin: 24px 0 12px; }
+  .sources-block .sb-label + .sb-group { margin-top: 0; }
+  @media print {
+    .windows, .chain, .sig, .cta-box, .sig-table tr { page-break-inside: avoid; }
+    .windows, .windows-head, .windows-foot, .sig, .cta-box { background: #fff !important; }
+    .chain { background: #fff !important; border: 0.75pt solid #ccc !important; }
+    .chain *, .chain li:not(:last-child)::after { color: #1a1a1a !important; }
+    .chain .ch-label, .chain .ch-rule { color: var(--gold) !important; }
+    .micro-action .ma-tag { background: none !important; padding: 0 !important; }
+    .micro-action .ma-tag { color: var(--gold) !important; }
+    .commit-box textarea, .commit-progress, .commit-head .ch-status { display: none !important; }
+    .cpart-papers .soon, .cpart-papers .soon small { color: #555 !important; }
+    body.print-econo .windows, body.print-econo .chain, body.print-econo .sig, body.print-econo .cta-box { border-color: #999 !important; }
+    body.print-econo .chain .ch-label, body.print-econo .chain .ch-rule, body.print-econo .micro-action .ma-tag { color: #333 !important; }
+  }
+
+  /* --- iPad: ankerafstand + trykmål --- */
+  html { scroll-padding-top: 96px; }
+  @media (pointer: coarse) {
+    .wp-toc a { padding-top: 11px; padding-bottom: 11px; }
+    .wp-toc li { margin-bottom: 0; }
+    .cpart-papers li { padding-top: 14px; padding-bottom: 14px; }
+    .nav-links a { padding-top: 9px; padding-bottom: 9px; }
+  }
+
+
+  .flow { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 6px; margin: 28px 0 8px; }
+  .flow span { font-size: 13.5px; font-weight: 500; color: var(--navy); background: #fff; border: 1px solid var(--border); padding: 7px 12px; border-radius: 2px; }
+  .flow .flow-end { background: var(--navy); color: #fff; border-color: var(--navy); }
+  .flow i { font-style: normal; color: var(--gold); font-size: 14px; }
+  @media print { .flow .flow-end { background: #fff !important; color: #111 !important; border: 1px solid #111; } }
+  .contrast-2 .contrast-cols { grid-template-columns: 1fr 1fr; }
+  @media (max-width: 720px) { .contrast-2 .contrast-cols { grid-template-columns: 1fr; } }
+  .contrast-4 .contrast-cols { grid-template-columns: repeat(4, 1fr); }
+  .contrast-4 .contrast-cols > div { padding-right: 16px; }
+  .contrast-4 .contrast-cols > div + div { padding-left: 16px; }
+  .contrast-4 .cc-lbl { font-size: 10.5px; letter-spacing: .12em; text-transform: uppercase; color: var(--gold); font-weight: 600; margin: 10px 0 2px; }
+  .contrast-4 .contrast-cols li { font-size: 13.5px; padding: 4px 0; }
+  @media (max-width: 900px) { .contrast-4 .contrast-cols { grid-template-columns: 1fr 1fr; } .contrast-4 .contrast-cols > div:nth-child(3) { border-left: 0; padding-left: 0; } .contrast-4 .contrast-cols > div:nth-child(n+3) { border-top: 1px solid var(--border); } }
+  @media (max-width: 560px) { .contrast-4 .contrast-cols { grid-template-columns: 1fr; } .contrast-4 .contrast-cols > div + div { border-left: 0; padding-left: 0; border-top: 1px solid var(--border); } }
+  .contrast .cc-note { font-size: 12.5px; font-style: italic; color: var(--text-light); margin: 10px 0 0; }
+  .contrast-2 .cc-lbl { font-size: 10.5px; letter-spacing: .12em; text-transform: uppercase; color: var(--gold); font-weight: 600; margin: 10px 0 2px; }
+  .contrast-3 .cc-lbl { font-size: 10.5px; letter-spacing: .12em; text-transform: uppercase; color: var(--gold); font-weight: 600; margin: 10px 0 2px; }
+  .contrast-3 .contrast-cols li { font-size: 13.5px; }
+  /* Executive Sustainability Map */
+  .esmap { border: 1px solid var(--border); border-radius: 5px; background: #fff; margin: 34px 0 24px; overflow: hidden; }
+  .esm-head { padding: 26px 30px 20px; border-bottom: 1px solid var(--border); background: var(--cream); }
+  .esm-label { font-size: 10.5px; letter-spacing: .16em; text-transform: uppercase; color: var(--gold); font-weight: 600; margin-bottom: 6px; }
+  .esm-title { font-family: 'Playfair Display', Georgia, serif; font-size: 27px; color: var(--navy); line-height: 1.2; }
+  .esm-sub { font-size: 14px; color: var(--text-mid); line-height: 1.55; margin-top: 8px; }
+  .esm-grid { display: grid; grid-template-columns: 1fr 1fr; }
+  .esm-card { padding: 22px 26px; border-bottom: 1px solid var(--border); }
+  .esm-card:nth-child(odd) { border-right: 1px solid var(--border); }
+  .esm-n { font-size: 12px; letter-spacing: .12em; text-transform: uppercase; color: var(--navy); font-weight: 600; margin-bottom: 6px; }
+  .section .esm-q { font-family: 'Playfair Display', Georgia, serif; font-size: 18px; line-height: 1.35; color: var(--navy); margin: 0 0 8px; }
+  .esm-src { font-size: 11.5px; color: var(--text-light); letter-spacing: .04em; }
+  .esm-write { display: none; }
+  .esm-synth { padding: 22px 30px 26px; background: var(--cream); }
+  .esm-out { display: grid; grid-template-columns: repeat(4, 1fr); gap: 10px; }
+  .esm-out span { background: #fff; border: 1px solid var(--border); padding: 12px 12px; font-size: 14px; font-weight: 500; color: var(--navy); text-align: center; border-radius: 3px; }
+  @media (max-width: 720px) { .esm-grid { grid-template-columns: 1fr; } .esm-card:nth-child(odd) { border-right: 0; } .esm-out { grid-template-columns: 1fr 1fr; } .esm-head, .esm-synth { padding-left: 20px; padding-right: 20px; } .esm-card { padding: 18px 20px; } }
+  @media print { .esmap { page-break-inside: avoid; } .esm-head, .esm-synth { background: #fff !important; } .esm-write { display: block; height: 34pt; border-bottom: 0.5pt solid #bbb; } }
+  @media print {
+    .refl-sheet .rs-map li strong { font-weight: 600; color: #111; }
+    .refl-sheet .rs-map li { font-size: 9pt; padding-bottom: 20pt; margin-bottom: 4pt; border-bottom: 0.5pt solid #ccc; }
+    .refl-sheet .rs-map { margin-bottom: 10pt; }
+    .refl-sheet .rs-clocks.rs-synth { grid-template-columns: repeat(4, 1fr); margin-bottom: 10pt; }
+    .refl-sheet .rs-synth > div { min-height: 72pt; }
+  }
+  /* ===== VISUALS (vz) ===== */
+  .vz { margin: 38px 0 32px; border: 1px solid var(--border); border-radius: 5px; background: #fff; overflow: hidden; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+  .vz-head { padding: 20px 28px 16px; border-bottom: 1px solid var(--border); background: var(--cream); }
+  .vz-kicker { font-size: 11px; letter-spacing: .14em; text-transform: uppercase; color: var(--gold); font-weight: 600; margin-bottom: 4px; }
+  .vz-title { font-family: 'Playfair Display', Georgia, serif; font-weight: 400; font-size: 25px; line-height: 1.2; color: var(--navy); }
+  .vz-art { padding: 26px 28px 8px; }
+  .vz-art svg { display: block; width: 100%; max-width: 580px; height: auto; margin: 0 auto; }
+  .vz-art .t-serif { font-family: 'Playfair Display', Georgia, serif; font-weight: 400; }
+  .vz-art .t-sans { font-family: 'Outfit', -apple-system, sans-serif; font-weight: 400; }
+  .vz-punch { padding: 6px 28px 22px; text-align: center; font-family: 'Playfair Display', Georgia, serif; font-weight: 400; font-style: italic; font-size: 19px; line-height: 1.4; color: var(--navy); }
+  .vz figcaption { padding: 12px 28px 16px; border-top: 1px solid var(--border); font-size: 12.5px; line-height: 1.5; color: var(--text-light); font-style: italic; }
+  @media (max-width: 640px) {
+    .vz-head, .vz-art, .vz-punch, .vz figcaption { padding-left: 16px; padding-right: 16px; }
+    .vz-title { font-size: 21px; }
+    .vz-punch { font-size: 17px; }
+  }
+  @media print {
+    .vz { page-break-inside: avoid; break-inside: avoid; border: 0.75pt solid #ccc; }
+    .vz-head { background: #fff !important; }
+  }
+  /* ===== REFLEKSIONSARK ===== */
+  .sheet-card { display: flex; gap: 28px; align-items: center; justify-content: space-between; border: 1px solid var(--border); border-left: 3px solid var(--gold); background: #fff; border-radius: 5px; padding: 26px 30px; margin: 30px 0; }
+  .section .sheet-card h3 { margin: 0 0 8px; font-size: 22px; }
+  .section .sheet-card p { font-size: 15px; line-height: 1.6; color: var(--text-mid); margin: 0; }
+  .sheet-card .pdf-btn { flex-shrink: 0; }
+  @media (max-width: 720px) { .sheet-card { flex-direction: column; align-items: flex-start; } }
+  .refl-sheet { display: none; }
+  @media print {
+    .sheet-card { display: none !important; }
+    .refl-sheet { display: block; break-before: page; page-break-before: always; break-inside: avoid; page-break-inside: avoid; font-family: 'Outfit', sans-serif; color: #1a1a1a; font-size: 9.5pt; line-height: 1.45; }
+    body.print-sheet > *:not(#refleksionsark) { display: none !important; }
+    body.print-sheet .refl-sheet { break-before: auto; page-break-before: auto; }
+    .refl-sheet .rs-kicker { border-top: 2px solid #c0392b; padding-top: 7pt; font-size: 7.5pt; letter-spacing: .12em; text-transform: uppercase; color: #c0392b; font-weight: 600; }
+    .refl-sheet .rs-title { font-family: 'Playfair Display', Georgia, serif; font-size: 23pt; line-height: 1.12; margin: 5pt 0 2pt; color: #111; }
+    .refl-sheet .rs-sub { font-size: 9.5pt; color: #555; margin-bottom: 12pt; }
+    .refl-sheet .rs-lbl { font-size: 7pt; letter-spacing: .12em; text-transform: uppercase; color: #c0392b; font-weight: 600; margin-bottom: 4pt; }
+    .refl-sheet .rs-prov { background: #f5f2ec !important; padding: 11pt 14pt 13pt; margin-bottom: 12pt; }
+    .refl-sheet .rs-prov-t { font-family: 'Playfair Display', Georgia, serif; font-style: italic; font-size: 17pt; line-height: 1.25; color: #111; }
+    .refl-sheet .rs-cq { font-family: 'Playfair Display', Georgia, serif; font-size: 13.5pt; line-height: 1.3; color: #111; padding-bottom: 11pt; margin-bottom: 11pt; border-bottom: 1px solid #ddd; }
+    .refl-sheet .rs-cols { display: grid; grid-template-columns: 1fr 1fr; gap: 18pt; margin-bottom: 11pt; }
+    .refl-sheet .rs-list { list-style: none; counter-reset: rs; margin: 0; padding: 0; }
+    .refl-sheet .rs-list li { counter-increment: rs; position: relative; padding-left: 18pt; margin-bottom: 6pt; font-size: 9pt; }
+    .refl-sheet .rs-list li::before { content: counter(rs, decimal-leading-zero); position: absolute; left: 0; color: #c0392b; font-weight: 600; font-size: 8pt; }
+    .refl-sheet .rs-strong li { font-weight: 500; }
+    .refl-sheet .rs-now { background: #111 !important; color: #fff !important; padding: 11pt 14pt; border-radius: 3pt; margin-bottom: 11pt; }
+    .refl-sheet .rs-now .rs-lbl { color: #e74c3c; }
+    .refl-sheet .rs-now-h { font-size: 10.5pt; font-weight: 500; color: #fff; margin-bottom: 3pt; }
+    .refl-sheet .rs-now-p { font-size: 9pt; color: rgba(255,255,255,.8); margin-bottom: 5pt; }
+    .refl-sheet .rs-now-a { font-size: 9pt; color: #f0c8a8; font-weight: 500; }
+    .refl-sheet .rs-clocks { display: grid; grid-template-columns: repeat(3, 1fr); gap: 7pt; margin-bottom: 26pt; }
+    .refl-sheet .rs-clocks > div { background: #f5f2ec !important; padding: 9pt 10pt; }
+    .refl-sheet .rs-clocks strong { display: block; font-size: 9.5pt; color: #111; margin-bottom: 3pt; }
+    .refl-sheet .rs-clocks span { display: block; font-size: 8.3pt; color: #555; line-height: 1.4; }
+    .refl-sheet .rs-foot { display: flex; justify-content: space-between; gap: 12pt; border-top: 1px solid #ccc; padding-top: 6pt; font-size: 7.5pt; color: #666; }
+    .refl-sheet .rs-foot-r { color: #c0392b; }
+  }
+  /* ===== EXECUTIVE COACHING 2027 · seriesignatur ===== */
+  .visually-hidden { position: absolute !important; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; border: 0; }
+  .contrast { margin: 38px 0; border-top: 2px solid var(--navy); border-bottom: 1px solid var(--border); }
+  .contrast-head { font-family: 'Playfair Display', Georgia, serif; font-size: clamp(22px, 3.2vw, 28px); color: var(--navy); line-height: 1.25; padding: 22px 0 18px; }
+  .contrast-cols { display: grid; grid-template-columns: repeat(3, 1fr); border-top: 1px solid var(--border); }
+  .contrast-cols > div { padding: 20px 22px 22px 0; }
+  .contrast-cols > div + div { padding-left: 22px; border-left: 1px solid var(--border); }
+  .contrast-cols h4 { font-family: 'Outfit', sans-serif; font-size: 14.5px; font-weight: 600; color: var(--navy); margin-bottom: 10px; }
+  .contrast-cols ul { list-style: none; }
+  .contrast-cols li { font-size: 14.5px; line-height: 1.55; color: var(--text-mid); padding: 6px 0; border-bottom: 1px dotted var(--border); }
+  .contrast-cols li:last-child { border-bottom: 0; }
+  .contrast-foot { font-family: 'Playfair Display', Georgia, serif; font-style: italic; font-size: 18px; line-height: 1.45; color: var(--navy); padding: 18px 0 20px; border-top: 1px solid var(--border); }
+  .coach-q { margin: 10px 0 6px; padding: 54px 0 46px; border-top: 1px solid var(--border); border-bottom: 1px solid var(--border); }
+  .section .coach-q .cq-text { font-family: 'Playfair Display', Georgia, serif; font-weight: 400; font-size: clamp(28px, 4.6vw, 42px); line-height: 1.22; color: var(--navy); letter-spacing: -0.01em; margin: 0 0 26px; }
+  .section .coach-q .cq-note { font-size: 15px; line-height: 1.65; color: var(--text-light); max-width: 540px; margin: 0; }
+  .clocks { display: grid; grid-template-columns: repeat(3, 1fr); margin: 32px 0 14px; background: var(--navy); color: #fff; border-radius: 5px; overflow: hidden; }
+  .clock { padding: 30px 26px 30px; }
+  .clock + .clock { border-left: 1px solid rgba(255,255,255,0.12); }
+  .clock-h { font-family: 'Playfair Display', Georgia, serif; font-size: 26px; color: #fff; line-height: 1.1; margin-bottom: 12px; }
+  .section .clock .clock-q { font-family: 'Playfair Display', Georgia, serif; font-style: italic; font-size: 17px; line-height: 1.4; color: var(--gold-light); margin-bottom: 14px; }
+  .section .clock p { font-size: 14.5px; line-height: 1.6; color: rgba(255,255,255,0.78); margin-bottom: 0; }
+  .section .clocks-note { font-size: 13.5px; line-height: 1.6; color: var(--text-light); margin: 10px 0 30px; }
+  .ro-box { display: grid; grid-template-columns: 1fr 1fr; border: 1px solid var(--border); border-radius: 5px; background: #fff; margin: 10px 0 20px; }
+  .ro { padding: 24px 26px; }
+  .ro + .ro { border-left: 1px solid var(--border); }
+  .ro-h { font-family: 'Outfit', sans-serif; font-size: 14.5px; font-weight: 600; color: var(--navy); margin-bottom: 8px; }
+  .section .ro p { font-size: 15px; line-height: 1.65; color: var(--text-mid); margin: 0; }
+  .section .ex-intro { font-size: 15.5px; color: var(--text-mid); margin-bottom: 20px; }
+  .section .ex-out { font-size: 15px; color: var(--navy); font-weight: 500; margin: 8px 0 0; }
+  @media (max-width: 720px) {
+    .contrast-cols, .clocks, .ro-box { grid-template-columns: 1fr; }
+    .contrast-cols > div + div { padding-left: 0; border-left: 0; border-top: 1px solid var(--border); }
+    .contrast-cols > div { padding-right: 0; }
+    .clock + .clock { border-left: 0; border-top: 1px solid rgba(255,255,255,0.12); }
+    .ro + .ro { border-left: 0; border-top: 1px solid var(--border); }
+  }
+  @media print {
+    .contrast, .coach-q, .clocks, .ro-box, .framework-box, .exercise-box, .micro-action, .commit-box, .cta-box { break-inside: avoid; page-break-inside: avoid; }
+    .clocks { background: #fff !important; color: #1a1a1a !important; border: 1px solid #ccc; }
+    .clock-h, .section .clock p { color: #1a1a1a !important; }
+    .section .clock .clock-q { color: #c0392b !important; }
+    .section .coach-q .cq-text { font-size: 22pt; }
+  }
+
+  /* Robuste initialer og tal i fuld højde (Safari-sikker) */
+  body, body * { font-variant-numeric: lining-nums; }
+  .first p:first-of-type::first-letter { font-family: inherit !important; font-size: inherit !important; line-height: inherit !important; float: none !important; color: inherit !important; margin: 0 !important; font-weight: inherit !important; }
+  .dc { float: left; font-family: 'Playfair Display', Georgia, serif; font-size: 62px; line-height: 50px; padding-top: 7px; margin: 0 12px 0 0; color: var(--gold); font-weight: 500; }
+  @media (max-width: 640px) { .dc { font-size: 50px; line-height: 40px; padding-top: 6px; margin-right: 10px; } }
+  @media print { .dc { color: var(--gold) !important; } }
+  .section p a:not([class]), .section li a:not([class]) { color: var(--gold); text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 3px; }
+  .section p a:not([class]):hover { color: var(--gold-light); }
+</style>
+
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@type": "Article",
+ "headline": "Trivsel er ikke et personalegode",
+ "alternativeHeadline": "Det er en kapacitet, du ejer. Og de vigtigste beslutninger om den træffes, længe før trivsel kommer på dagsordenen.",
+ "description": "Trivsel er en kapacitet, direktionen ejer, ikke et personalegode. Paper 01: to kontinua, hvorfor individuelle tilbud flytter lidt, og 80/20-scanningen.",
+ "author": {
+  "@type": "Person",
+  "@id": "https://www.friisnaes.com/#person",
+  "name": "Thomas Friisnæs",
+  "url": "https://www.friisnaes.com/"
+ },
+ "publisher": {
+  "@type": "Organization",
+  "name": "Friisnæs",
+  "url": "https://www.friisnaes.com/"
+ },
+ "url": "https://www.friisnaes.com/trivsel-ikke-et-personalegode.html",
+ "mainEntityOfPage": "https://www.friisnaes.com/trivsel-ikke-et-personalegode.html",
+ "image": "https://www.friisnaes.com/og-image.jpg",
+ "isPartOf": {
+  "@type": "CreativeWorkSeries",
+  "name": "Trivsel",
+  "url": "https://www.friisnaes.com/trivsel.html"
+ },
+ "position": 1,
+ "inLanguage": "da",
+ "keywords": "trivsel, direktion, CEO, psykisk arbejdsmiljø, arbejdets design, lederlaget, individuelle trivselstilbud, to kontinua, driftsdata, 80/20-scanning, topledelse",
+ "datePublished": "2026-12-05",
+ "dateModified": "2026-12-05"
+}
+</script>
+<style id="mobilstandard">@media (max-width:600px){div.collection-label,div.cta-label,div.esm-label,div.esm-src,div.ex-tag,div.nc-tag,div.pdf-cta-label,div.sb-group,div.sb-label,div.section-label,div.series-label,div.sl-label,div.vz-kicker,div.wp-toc-label,li > span.soon > small,p.cc-lbl,span.cpart-num,span.ma-tag,span.ra-tag,span.wp-badge,span.wp-readtime,span.wp-series{font-size:12px!important}}@media (min-width:601px) and (max-width:1000px){div.collection-label,div.cta-label,div.esm-label,div.esm-src,div.ex-tag,div.nc-tag,div.pdf-cta-label,div.sb-group,div.sb-label,div.section-label,div.series-label,div.sl-label,div.vz-kicker,div.wp-toc-label,li > span.soon > small,p.cc-lbl,span.cpart-num,span.ma-tag,span.nav-nd-c,span.ra-tag,span.wp-badge,span.wp-readtime,span.wp-series{font-size:12px!important}}@media (min-width:1001px) and (max-width:1300px){div.collection-label,div.cta-label,div.esm-label,div.esm-src,div.ex-tag,div.nc-tag,div.pdf-cta-label,div.sb-group,div.sb-label,div.section-label,div.series-label,div.sl-label,div.vz-kicker,div.wp-toc-label,li > span.soon > small,p.cc-lbl,span.cpart-num,span.ma-tag,span.nav-nd-c,span.ra-tag,span.wp-badge,span.wp-readtime,span.wp-series{font-size:12px!important}}@media (min-width:1301px){div.collection-label,div.cta-label,div.esm-label,div.esm-src,div.ex-tag,div.nc-tag,div.pdf-cta-label,div.sb-group,div.sb-label,div.section-label,div.series-label,div.sl-label,div.vz-kicker,div.wp-toc-label,li > span.soon > small,p.cc-lbl,span.cpart-num,span.ma-tag,span.nav-nd-c,span.ra-tag,span.wp-badge,span.wp-readtime,span.wp-series{font-size:12px!important}}.m-smal{display:none}@media (max-width:639px){.vz-art .m-bred{display:none}.vz-art .m-smal{display:block}.vz-art .m-smal svg{display:block;width:100%;max-width:420px;height:auto;margin:0 auto}figure.vz{margin-left:calc(50% - 50vw)!important;margin-right:calc(50% - 50vw)!important;max-width:none!important;border-left:0!important;border-right:0!important;border-radius:0!important}figure.vz .vz-art{padding-left:0!important;padding-right:0!important}}</style>
+<style id="fb-signup-css">
+.fb-signup{max-width:760px;margin:0 auto;padding:8px 32px 56px;font-family:'Outfit',-apple-system,sans-serif}
+.fb-signup-in{background:#111;color:#f5f4f0;padding:2.3rem 2.2rem;display:flex;flex-wrap:wrap;gap:1.4rem 2rem;align-items:center;justify-content:space-between;border-radius:4px}
+.fb-signup-k{font-size:10.5px;letter-spacing:.2em;text-transform:uppercase;color:#e74c3c;font-weight:500;margin-bottom:10px}
+.fb-signup h3{font-family:'Playfair Display',Georgia,serif;font-weight:600;font-size:1.4rem;line-height:1.25;margin:0 0 .45rem;color:#fff}
+.fb-signup h3 em{font-style:italic;color:#e74c3c}
+.fb-signup p{font-size:.95rem;color:rgba(245,244,240,.72);margin:0;max-width:440px;line-height:1.55;font-weight:300}
+.fb-signup a.fb-signup-btn{display:inline-block;background:#c0392b;color:#fff;font-family:'Outfit',sans-serif;font-weight:600;font-size:.78rem;letter-spacing:.14em;text-transform:uppercase;text-decoration:none;padding:.95rem 1.6rem;border-radius:2px;white-space:nowrap;transition:background .2s;border:0}
+.fb-signup a.fb-signup-btn:hover{background:#e74c3c}
+@media (max-width:640px){.fb-signup{padding:8px 20px 44px}.fb-signup-in{padding:1.8rem 1.4rem}.fb-signup a.fb-signup-btn{width:100%;text-align:center}}
+@media print{.fb-signup{display:none !important}}
+</style>
+<style id="a11y-contrast">
+/* --- a11y: kontrast (AA 4.5:1) --- */
+:root { --text-light:#666666 }
+.wp-toc-title, .wp-toc ol li::before, .sg-type, .footer-tagline, .opi-meter .opi-label, .opi-meter .opi-eq, .framework-box h3, .framework-box .fw-num, .wp-references .ref-label { color:#e74c3c }
+.wp-badge, .ma-tag { color:#fff !important }
+.wp-readtime, .series-next, .wp-footer .series-label, .site-footer .series-label { color:rgba(255,255,255,.66) }
+.fn-more .fn-kind { color:#666 !important }
+.closing-box p a { text-decoration:underline !important; text-underline-offset:3px; text-decoration-color:rgba(192,57,43,.5) }
+.wp-collection .collection-label, .wp-collection .cpart-num, .wp-collection .cpart-papers li::before { color:#e74c3c }
+.cpart-papers .current { color:rgba(255,255,255,.66) }
+</style>
+<link rel="stylesheet" href="/assets/site.css">
+<style id="trv-css">
+/* Trivsel: 80/20-scanning */
+.scan-list { counter-reset: ex; list-style: none; }
+.scan-list li { counter-increment: ex; position: relative; padding-left: 40px; margin-bottom: 18px; }
+.scan-list li::before { content: counter(ex); position: absolute; left: 0; top: 0; width: 26px; height: 26px; background: var(--navy); color: #fff; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 13px; font-weight: 500; }
+.scan-q { font-size: 15.5px; line-height: 1.6; color: var(--text-mid); margin-bottom: 8px; }
+.scan-q strong { color: var(--navy); font-weight: 600; }
+.scan-btns { display: flex; gap: 8px; flex-wrap: wrap; }
+.scan-btns button { font-family: 'Outfit', sans-serif; font-size: 13.5px; font-weight: 500; padding: 8px 16px; border-radius: 2px; border: 1px solid var(--border); background: #fff; color: var(--navy); cursor: pointer; transition: all .15s; min-height: 36px; }
+.scan-btns button:hover { border-color: var(--gold); }
+.scan-btns button.on { background: var(--navy); color: #fff; border-color: var(--navy); }
+.scan-btns button[data-v="vedikke"].on { background: var(--gold); border-color: var(--gold); color: #fff; }
+.scan-out { margin: 6px 0 18px; padding: 14px 16px; background: var(--cream); border-left: 2px solid var(--gold); font-size: 14.5px; line-height: 1.6; color: var(--text-mid); }
+@media print { .scan-btns { display: none !important; } .scan-out { display: none !important; } .scan-list li { page-break-inside: avoid; } }
+@media print { .refl-sheet .rs-opt { display: block; color: #555; font-size: 8.5pt; margin-top: 2pt; } .refl-sheet .rs-map li { padding-bottom: 6pt !important; } }
+</style>
+<style id="trv-line">
+:root { --wp-n: "01"; }
+/* ===== Trivsel · whitepaper-linjen · variant B "Rød kant" ===== */
+body { font-size: 17.5px; }
+.progress-bar { height: 4px; }
+/* Forside: mørk som biblioteket, men med rød venstrekant og paper-nummer som vandmærke */
+.wp-header { border-left: 14px solid var(--gold); padding: 64px 0 52px; }
+.wp-header::before { display: none; }
+.wp-header-inner::after { content: var(--wp-n); position: absolute; right: 32px; top: -10px; font-family: 'Playfair Display', Georgia, serif; font-weight: 400; font-size: clamp(120px, 18vw, 220px); line-height: 1; color: rgba(255,255,255,0.06); pointer-events: none; }
+.wp-header h1 { font-weight: 500; }
+.wp-header h1 em { font-style: normal; color: var(--gold-light); }
+.wp-badge { background: transparent; color: #fff; border: 1px solid rgba(255,255,255,0.5); }
+.wp-series { color: var(--gold-light); }
+.wp-divider { width: 72px; }
+/* Indholdsfortegnelse: mørk fortsættelse */
+.wp-toc { background: var(--navy-mid); border-bottom: 0; }
+.wp-toc-label { color: var(--gold-light); }
+.wp-toc a { color: rgba(255,255,255,0.72); }
+.wp-toc a:hover { color: #fff; }
+.wp-toc a::before { color: var(--gold-light); }
+/* Afsnit: rød venstrekant på etiketten, tynd rød streg under h2 */
+.section-label { border-left: 3px solid var(--gold); padding-left: 12px; }
+.section h2 { font-weight: 500; padding-bottom: 14px; position: relative; }
+.section h2::after { content: ''; position: absolute; left: 0; bottom: 0; width: 44px; height: 2px; background: var(--gold); }
+/* Citater: centreret, stort rødt anførselstegn */
+.pull-quote { border-left: 0; padding: 30px 0 0; text-align: center; position: relative; margin: 42px auto; max-width: 620px; }
+.pull-quote::before { content: '"'; position: absolute; top: -14px; left: 50%; transform: translateX(-50%); font-family: 'Playfair Display', Georgia, serif; font-size: 64px; line-height: 1; color: var(--gold); }
+/* Bokse: kantede, rød topkant */
+.sig, .framework-box, .exercise-box, .cta-box, .commit-box, .scenario, .research-note, .contrast, .micro-action, .esmap, .sheet-card, .next-card { border-radius: 0; }
+.framework-box, .exercise-box, .cta-box, .commit-box, .sig, .sheet-card { border-top: 3px solid var(--gold); border-left: 1px solid var(--border); }
+.framework-box::before { display: none; }
+.scan-btns button, .commit-btn, .start-btn, .pdf-btn { border-radius: 0; }
+.scan-list li::before, .exercise-box ol li::before { border-radius: 0; }
+.ma-tag { border-radius: 0; }
+@media print { .wp-header { border-left: 0 !important; } .wp-header-inner::after { display: none !important; } .wp-toc { background: #fff !important; } }
+</style>
+</head>
+<body data-pagefind-ignore="all">
+<nav class="fn-nav" aria-label="Hovednavigation">
+  <div class="fn-in">
+    <a href="/" class="fn-brand" aria-label="Friisnæs – forside">Fr<em>ii</em>snæs</a>
+    <button class="fn-toggle" type="button" aria-label="Menu" aria-controls="fnLinks" aria-expanded="false" onclick="var n=document.getElementById('fnLinks');var o=n.classList.toggle('open');this.setAttribute('aria-expanded',o)">☰</button>
+    <div class="fn-links" id="fnLinks">
+      <a href="/#situationer" data-da="Situationer" data-en="Situations">Situationer</a>
+      <span class="fn-dd">
+        <a href="/executive-coaching.html" class="fn-dd-t" aria-haspopup="true"><span data-da="Ydelser" data-en="Services">Ydelser</span> <span class="fn-dd-c" aria-hidden="true">▾</span></a>
+        <span class="fn-dd-m">
+          <a href="/executive-coaching.html" data-da="Executive Coaching" data-en="Executive Coaching">Executive Coaching</a>
+          <a href="/ceo-sparring.html" data-da="CEO-sparring" data-en="CEO sparring">CEO-sparring</a>
+          <a href="/seg.html" data-da="Ledergrupper (SEG)" data-en="Executive teams (SEG)">Ledergrupper (SEG)</a>
+          <a href="/#format" data-da="Sådan arbejder vi" data-en="How we work">Sådan arbejder vi</a>
+        </span>
+      </span>
+      <a href="/om.html" data-da="Om" data-en="About">Om</a>
+      <a href="/testimonials.html" data-da="Klienter" data-en="Clients">Klienter</a>
+      <span class="fn-dd">
+        <a href="/library.html" class="fn-dd-t active" aria-haspopup="true"><span data-da="Indsigter" data-en="Insights">Indsigter</span> <span class="fn-dd-c" aria-hidden="true">▾</span></a>
+        <span class="fn-dd-m">
+          <a href="/blog.html" data-da="Blogindlæg" data-en="Blog posts">Blogindlæg</a>
+          <a href="/library.html" data-da="Executive Library" data-en="Executive Library">Executive Library</a>
+          <a href="/library.html#brief" data-da="C-Level Brief" data-en="C-Level Brief">C-Level Brief</a>
+          <a href="/vaerktoejer.html" data-da="Værktøjer" data-en="Tools">Værktøjer</a>
+          <a href="/soeg.html" data-da="Søg" data-en="Search">Søg</a>
+        </span>
+      </span>
+      <a href="/boeger.html" data-da="Bøger" data-en="Books">Bøger</a>
+      <a href="/#kontakt" class="fn-cta" data-da="Aftal en samtale" data-en="Arrange a conversation">Aftal en samtale</a>
+    </div>
+  </div>
+</nav>
+
+<div class="progress-bar" id="progressBar"></div>
+
+<!-- PRINT COVER -->
+<div class="print-only print-cover">
+  <div class="pc-badge">Trivsel · Arbejdet. Lederen. Mennesket. · Paper 01 af 04</div>
+  <div class="pc-title">Trivsel er ikke et personalegode</div>
+  <div class="pc-sub">Det er en kapacitet, du ejer. Og de vigtigste beslutninger om den træffes, længe før trivsel kommer på dagsordenen.</div>
+  <div class="pc-author">Af Thomas Friisnæs · Executive Coach · External Excellence Partner · C-level sparring · friisnaes.com · 5. december 2026</div>
+</div>
+
+<!-- HEADER -->
+<header class="wp-header">
+  <div class="container wp-header-inner">
+    <div class="wp-meta">
+      <span class="wp-badge">Trivsel</span>
+      <span class="wp-series">Arbejdet. Lederen. Mennesket. · Paper 01 af 04</span>
+      <span class="wp-readtime">ca. 23 min læsning</span>
+    </div>
+    <h1>Trivsel er ikke et <em>personalegode</em></h1>
+    <p class="wp-subtitle">Det er en kapacitet, du ejer. Og de vigtigste beslutninger om den træffes, længe før trivsel kommer på dagsordenen.</p>
+    <div class="wp-divider"></div>
+    <p class="wp-author">Af <strong>Thomas Friisnæs</strong> · Executive Coach · External Excellence Partner · C-level sparring<br>Udgivet 5. december 2026</p>
+  </div>
+</header>
+
+<!-- TOC -->
+<nav class="wp-toc" aria-label="Indholdsfortegnelse">
+  <div class="container">
+    <div class="wp-toc-label">Indholdsfortegnelse</div>
+    <ol>
+      <li><a href="#case">Punkt 7 på dagsordenen</a></li>
+      <li><a href="#skellet">Personalegode eller kapacitet</a></li>
+      <li><a href="#beslutter">Hvad du beslutter, ejer, måler og viser</a></li>
+      <li><a href="#research">Hvad forskningen kan bære</a></li>
+      <li><a href="#indvending">Den kvalificerede indvending</a></li>
+      <li><a href="#model">Arbejdet. Lederen. Mennesket.</a></li>
+      <li><a href="#maaler">Hvad du måler</a></li>
+      <li><a href="#viser">Hvad du selv viser</a></li>
+      <li><a href="#konkludere">Hvad må du ikke konkludere?</a></li>
+      <li><a href="#konkret">Gør det konkret: 80/20-scanningen</a></li>
+      <li><a href="#faq">Ofte stillede spørgsmål</a></li>
+      <li><a href="#metode">Kilder, metode og næste paper</a></li>
+    </ol>
+  </div>
+</nav>
+
+<main class="wp-body">
+<article>
+
+<!-- 01 CASE -->
+<section class="section first" id="case">
+  <div class="container">
+    <div class="section-label">01 — Scenen du genkender · En konstrueret case</div>
+    <h2>Punkt 7 på dagsordenen</h2>
+    <p><span class="dc">D</span>et er det sidste direktionsmøde før budgettet lukkes. Punkt 7 hedder "Trivsel". HR-direktøren har ti minutter. Hun viser årets måling: 71 ud af 100, mod 74 året før. Faldet er størst i produktudvikling og i de to største kundeenheder. Hun siger det, hun har sagt før: Belastningen er steget, samtidig med at antallet af projekter er vokset, og hun har bedt direktionen tage stilling til sammenhængen. Men antallet af projekter er ikke hendes beslutning. Så hun har forslag med til det, hun selv kan sætte i gang: en app med mindfulness og søvnprogrammer, to foredrag om robusthed, en mental sundhedsuge i marts og en udvidelse af psykologordningen. Prisen er overskuelig. Ingen er imod.</p>
+    <p>CEO'en nikker. Det er den slags beslutning, man ikke taber på. Så spørger CFO'en, mest for at have spurgt: "Hvad flytter det?" HR-direktøren svarer ærligt: Det er svært at måle, men det sender et signal, og medarbejderne efterspørger det. Punktet lukkes på otte minutter. Punkt 8 er en ny go-to-market-model, der skal være i drift inden sommer.</p>
+    <p>På vej hjem bliver CEO'en hængende ved spørgsmålet. Hvad flytter det? Han ved, hvad der ville flytte noget i produktudvikling, for han har selv godkendt de tre strategiske initiativer, der alle lander dér i samme kvartal. De to kundeenheder har fået nye mål uden at få noget taget fra sig. Og punkt 8 lægger mere oven på. Intet af det stod under punkt 7.</p>
+    <p>Næste morgen beder han om én liste: alle igangværende tværgående initiativer, med ejer og slutdato. Listen har 23 linjer. Fire af dem kan ingen i direktionen huske at have besluttet.</p>
+    <p class="pull-quote">Trivsel er ikke et personalegode. Det er en kapacitet, du ejer.</p>
+    <p>Casen er konstrueret for at gøre et mønster genkendeligt, ikke for at påstå, hvor ofte det forekommer. Den handler ikke om en HR-direktør, der gør noget forkert. Hun har set belastningen, sagt det højt og gjort det, hun har mandat til. Den handler om, at det, der flytter trivslen, blev besluttet under punkt 8, ikke under punkt 7. Og at ingen i lokalet så det sådan.</p>
+  </div>
+</section>
+
+<!-- 02 SKELLET -->
+<section class="section" id="skellet">
+  <div class="container">
+    <div class="section-label">02 — Skellet</div>
+    <h2>Personalegode eller kapacitet</h2>
+    <p>De fleste direktioner, jeg har siddet med i mine 22+ år, behandler trivsel som et personalegode. Det er ikke en fejl i karakteren. Det er en fejl i kategorien. Et personalegode er noget, virksomheden giver oven i arbejdet: en ordning, et tilbud, et katalog. Det ejes af HR, finansieres af et budget og evalueres på, om medarbejderne er glade for det. En fin kategori til frugt, fitness og forsikringer. En forkert kategori til trivsel.</p>
+    <p>Trivsel handler om mennesker. Men det, direktionen kan påvirke, er arbejdets rammer: hvordan krav, tid, prioriteringer og ledelse hænger sammen for mange mennesker på én gang. Organisationens evne til at yde, lære og holde til arbejdet over tid er en kapacitet. Og kapacitet designes, den tilbydes ikke. Den afhænger af, hvor mange initiativer der kører samtidig, om prioriteringer har fravalg, om krav er tydelige og forenelige, om mennesker har indflydelse på, hvordan de løser opgaven, og om deres leder opdager det, når kravene overstiger ressourcerne. Alt det bestemmes af dig, ikke i HR's katalog.</p>
+
+    <div class="contrast contrast-2" role="group" aria-label="Personalegode og kapacitet">
+      <div class="contrast-head">Personalegode ≠ kapacitet</div>
+      <div class="contrast-cols">
+        <div>
+          <h4>Trivsel som personalegode</h4>
+          <p class="cc-lbl">Kendetegn</p>
+          <ul><li>Ejes af HR</li><li>Gives oven i arbejdet</li><li>Rettet mod den enkelte</li><li>Måles på tilfredshed med tilbuddet</li><li>Besluttes under punkt 7</li><li>Kan skæres væk i en sparerunde</li></ul>
+        </div>
+        <div>
+          <h4>Trivsel som kapacitet</h4>
+          <p class="cc-lbl">Kendetegn</p>
+          <ul><li>Ejes af direktionen, understøttes af HR</li><li>Ligger i arbejdets design</li><li>Rettet mod alle</li><li>Følges i driftsdata om arbejdet og i anonyme målinger af oplevelsen</li><li>Besluttes under punkt 8</li><li>Er forudsætningen for resten af dagsordenen</li></ul>
+        </div>
+      </div>
+      <div class="contrast-foot">Hvis trivsel kun ligger på HR's bord, har direktionen ikke taget sin del af ansvaret. HR og lederlaget kan udvikle og ændre arbejdets rammer. Direktionen ejer de tværgående prioriteringer og det samlede ansvar for, at krav og kapacitet hænger sammen.</div>
+    </div>
+
+    <p><strong>Når serien siger, at trivsel er en kapacitet, du ejer, er det denne kapacitet, der menes: organisationens evne til at levere, lære og holde til det over tid.</strong> Det er en afgrænsning, ikke en omdefinition af menneskers trivsel. Mennesker kan mistrives i en organisation, der leverer. Serien handler om den del af trivslen, direktionen faktisk kan beslutte noget om, og derfor mindre om velbefindende end om organisationens evne til at levere, og om at den evne har et design.</p>
+    <p>To afgrænsninger fra starten. For det første handler serien ikke om stress, når det er ved at gå galt. Det emne, sygemeldingen, forløbet, vejen tilbage, hører til i min bog <a href="/boeger.html">Før det knækker</a>. Trivsel ligger før. For det andet handler serien ikke om din egen kapacitet som leder. Det er emnet for <a href="/executive-longevity.html">Executive Longevity</a>. Her er du læseren, fordi du sætter målene for alle andre.</p>
+  </div>
+</section>
+
+<!-- 03 BESLUTTER -->
+<section class="section" id="beslutter">
+  <div class="container">
+    <div class="section-label">03 — Hvad direktionen beslutter</div>
+    <h2>Hvad du beslutter, ejer, måler og viser</h2>
+    <p>Hvert paper i serien svarer på fire spørgsmål. De er stillet til dig, ikke til din HR-funktion. HR og dine ledere optræder som dem, du giver mandat og stiller krav til.</p>
+
+    <div class="sig" role="group" aria-label="De fire spørgsmål i Paper 01">
+      <div class="sig-label">Paper 01 · De fire spørgsmål</div>
+      <div class="sig-title">Trivsel som driftskapacitet</div>
+      <table class="sig-table">
+        <thead><tr><th>Spørgsmål</th><th>Svaret i dette paper</th></tr></thead>
+        <tbody>
+          <tr><td>Hvad beslutter du?</td><td data-label="Svaret i dette paper">At trivsel forankres i direktionens drift og understøttes af HR's værktøjer, ikke omvendt. At individuelle tilbud ikke er strategien: forebyggende tilbud er højst et supplement, og hjælp til dem, der har det svært, er sikkerhedsnettet.</td></tr>
+          <tr><td>Hvad ejer du?</td><td data-label="Svaret i dette paper">Definitionen. Rammen. Prioriteringen. Den linje, der afgør, hvad der ligger på dit bord, og hvad du giver mandat til.</td></tr>
+          <tr><td>Hvad måler du?</td><td data-label="Svaret i dette paper">Få driftsdata om arbejdet: igangværende initiativer, beslutninger med afklaret kapacitet, overarbejde, fravær, fratrædelser og uklare prioriteringer. Suppleret af anonyme målinger af medarbejdernes oplevelse. Aldrig helbredsdata om mennesker.</td></tr>
+          <tr><td>Hvad viser du selv?</td><td data-label="Svaret i dette paper">At du taler om trivsel som drift, ikke som velfærd. At du selv spørger "hvad flytter det?" under punkt 7, og "hvad koster det i belastning?" under punkt 8.</td></tr>
+        </tbody>
+      </table>
+      <p class="sig-note"><strong>Bemærk:</strong> Du behøver ikke begynde med et nyt budget. Du begynder med andre beslutninger. Om de senere kræver investeringer i kapacitet eller ledere, afgør du på samme grundlag som andre driftsbeslutninger.</p>
+    </div>
+
+    <p>Det første spørgsmål lyder som et skridt tilbage. Hvis individuelle tilbud ikke er strategien, ser det ud, som om du gør mindre. Du flytter indsatsen derhen, hvor direktionen faktisk har håndtaget. <strong>Min tese er, at direktionen skal begynde med de få beslutninger om arbejdets design og lederlaget, der ændrer vilkårene for mange medarbejdere på én gang, før den begynder med tilbud til den enkelte.</strong> Ikke fordi en bestemt effektfordeling er dokumenteret, men fordi det er her, direktionen fastlægger vilkår for mange på én gang. Jeg bruger 80/20 som en regel for prioritering, ikke som en måling af effekt. Huskereglen, serien er bygget over, lyder: "De 20 % af indsatsen, der flytter 80 % af trivslen, ligger i arbejdets design og i lederlaget, ikke i individuelle trivselstilbud." Procenterne er et billede. Ingen har målt fordelingen, heller ikke jeg. Men jeg kan vise dig, hvorfor det er den rigtige retning at lede efter.</p>
+  </div>
+</section>
+
+<!-- 04 RESEARCHLAGET -->
+<section class="section" id="research">
+  <div class="container">
+    <div class="section-label">04 — Researchlaget</div>
+    <h2>Hvad forskningen kan bære</h2>
+    <p>Ingen forskning validerer 80/20-tesen eller seriens model. Men kilderne nedenfor belyser dele af logikken og sætter grænser for, hvor langt den kan trækkes. Jeg samler dem i fem temaer, i den rækkefølge de bygger argumentet.</p>
+
+    <h3>Man kan have en diagnose og trives. Man kan være uden diagnose og mistrives.</h3>
+    <p>Trivsel og psykisk sygdom er ikke to ender af samme skala. Corey Keyes testede i 2005 i <em>Journal of Consulting and Clinical Psychology</em> den antagelse på et stort amerikansk datasæt. Hans analyser støttede, at mental sundhed og psykisk sygdom er to adskilte dimensioner, der hænger sammen, men ikke er hinandens modsætning.</p>
+    <p>Modellen kaldes to kontinua, og den lyder akademisk. Konsekvensen for dit direktionsmøde er ikke akademisk. Keyes viser, at fravær af psykisk sygdom ikke er det samme som god mental sundhed. Dermed angår trivsel alle dine medarbejdere, ikke kun dem, der er syge, og et tilbud til de syge er ikke et svar på de andres trivsel. Hvad arbejdet betyder for trivslen, siger Keyes ikke noget om. Det argument kommer for sig selv nedenfor. Men ansvaret for arbejdets rammer ligger hos dig uanset. <strong>Man kan have en diagnose og trives. Man kan være uden diagnose og mistrives.</strong> Direktionen leder trivsel for alle, ikke kun for de syge.</p>
+    <div class="research-note"><strong>Forskningsgrundlag:</strong> Keyes (2005), <em>Journal of Consulting and Clinical Psychology</em>, 73(3): konfirmatorisk faktoranalyse på amerikanske befolkningsdata (MIDUS). Mental sundhed og psykisk sygdom som to korrelerede, adskilte dimensioner. Modellen bruges her som ramme, ikke som dansk forekomstdata.</div>
+
+    <h3>Individuelle tilbud er ikke nok</h3>
+    <p>Det andet er, hvad tilbuddene fra punkt 7 kan forventes at flytte. William Fleming offentliggjorde i 2024 i <em>Industrial Relations Journal</em> et omfattende britisk tværsnitsstudie af spørgsmålet, med flere organisationer og flere ansatte end de kontrollerede forsøg, han selv sammenligner med. Han brugte data fra 46.336 ansatte i 233 britiske organisationer og sammenlignede dem, der havde deltaget i individuelle trivselstilbud, med dem, der ikke havde: mindfulness, resiliens- og stresshåndteringskurser, apps, afspænding, tidsstyring, coaching og søvnprogrammer. På tværs af flere mål for trivsel var deltagerne ikke bedre stillet end ikke-deltagerne. Den eneste mulige undtagelse var frivilligt arbejde organiseret af arbejdspladsen, og også her var sammenhængen lille og usikker på grund af mulig selektion. For resiliens- og stresskurser var tallene endda negative, hvilket Fleming selv mest sandsynligt tilskriver, at det er de mest pressede, der sendes på kursus.</p>
+    <p>Studiet bliver citeret mere, end det bliver læst. Det er tværsnitsdata. Det viser sammenhænge, ikke årsager. Fleming skriver selv, at omvendt kausalitet, altså at trivslen styrer deltagelsen og ikke omvendt, alvorligt undergraver alle kausale påstande, og både virksomheder og respondenter har selv valgt at deltage. Studiet beviser ikke, at tilbuddene ikke virker. Fleming nævner selv, at kontrollerede forsøg med nogle af de samme tilbud, især mindfulness og resiliens, har fundet små til moderate positive effekter. Hans studie modsiger ikke de forsøg. I hans materiale var deltagerne ikke systematisk bedre stillet end sammenlignelige ikke-deltagere. Studiet kan ikke afgøre, hvilken effekt tilbuddene havde, og det tester ikke, hvad der sker, når arbejdet ændres. Det giver derimod god grund til at spørge, om tilbuddene rammer de belastninger, arbejdet skaber. Det er også der, Fleming selv lander: Tilbuddene ser ikke ud til at give ressourcer, der svarer til de krav, arbejdet stiller.</p>
+    <p>Det er pointen, direktionen skal tage med. Ikke at appen er spild. Men at appen ikke ændrer, at tre initiativer lander i produktudvikling i samme kvartal. Tilbuddet er rettet mod den enkelte. Belastningen er designet af direktionen.</p>
+    <div class="research-note"><strong>Forskningsgrundlag (tværsnit):</strong> Fleming (2024), <em>Industrial Relations Journal</em>, 55(2): N = 46.336 ansatte i 233 britiske organisationer, Britain's Healthiest Workplace 2017–2018, propensity score-matching. Deltagere i individuelle tilbud ikke bedre stillet end ikke-deltagere; frivilligt arbejde som eneste undtagelse. Tværsnitsdata og sammenhænge, ikke årsager. Selvselektion i organisationer og respondenter. Coaching indgår som individuelt trivselstilbud til medarbejdere; studiet undersøger ikke sparring med topledere eller organisatoriske ændringer. Open access.</div>
+
+    <h3>Anmeldelser er ikke forekomst</h3>
+    <p>Det tredje handler om de tal, du får præsenteret. I november 2026 offentliggjorde Arbejderbevægelsens Erhvervsråd, at 4.650 danskere i 2025 anmeldte en stressrelateret erhvervssygdom til Arbejdsmarkedets Erhvervssikring. Det er 50 % flere end i 2019. Men tallet er anmeldelser af formodede stressrelaterede erhvervssygdomme. En anmeldelse fastslår hverken årsag eller alvor, og AE skriver selv om væsentlig underrapportering. Udviklingen siger noget om anmeldelserne, ikke direkte om forekomsten. AE henviser selv til, at De Økonomiske Råd i oktober 2026 ikke finder tegn på, at alvorlig stress er steget de seneste 15–20 år. Vismændenes mål bygger på registerdata om diagnoser, langtidssygemeldinger og medicin og har ligget omkring 2,5 % af de 20–59-årige siden 2006.</p>
+    <p>Vismændene finder også noget, der er tættere på dette paper: betydelige forskelle i risikoen for alvorlig stress mellem arbejdspladser inden for samme branche, og en risiko, der stiger, når man skifter til en arbejdsplads, hvor mange får stress. Arbejdspladser med høj risiko er blandt andet kendetegnet ved lav indflydelse på arbejdet, jobusikkerhed og vold eller trusler om vold. Vismændene understreger samtidig, at forhold i privatlivet også har betydning. Det er sammenhænge, ikke årsager, og det siger ikke, hvad der virker i din virksomhed. Men det er en god grund til at undersøge arbejdets vilkår, før du beslutter flere individuelle tilbud.</p>
+    <p>To troværdige kilder, to forskellige målinger. Pointen for direktionen er en anden: <strong>Samfundstallene fortæller dig, at problemet er dyrt. De fortæller dig ikke, hvor stort det er i din virksomhed.</strong> Det ved du kun fra dine egne data. Og de data handler om arbejdet, ikke om anmeldelser.</p>
+    <div class="research-note"><strong>Kilder:</strong> Arbejderbevægelsens Erhvervsråd (11. november 2026), analyse på data fra Arbejdsmarkedets Erhvervssikring: 4.650 anmeldelser i 2025, 1.750 i 2010, 3.540 kvinder og 1.100 mænd. De Økonomiske Råd (20. oktober 2026), <em>Dansk Økonomi, efterår 2026</em>, kapitel IV: andelen af 20–59-årige med alvorlig stress omkring 2,5 % siden 2006, ingen tegn på stigning. Betydelige forskelle mellem arbejdspladser inden for samme branche; høj risiko hænger bl.a. sammen med jobusikkerhed, lav indflydelse og vold eller trusler om vold; forhold i privatlivet har også betydning. Registerbaseret mål, lavere end spørgeskemabaserede opgørelser. Sammenhænge, ikke årsager.</div>
+
+    <h3>Befolkningens mentale sundhed er et vilkår, ikke et virksomhedsmål</h3>
+    <p>Det fjerde er baggrunden. Den Nationale Sundhedsprofil 2025, offentliggjort i marts 2026 på 135.293 besvarelser, viser, at 29,5 % af de voksne har en høj score på stressskalaen, mod 21,0 % i 2010. Det meste af stigningen ligger før 2021. Blandt kvinder på 16–24 år er det over halvdelen. Instituttets egen sammenfatning er, at den mentale trivsel er under pres, især blandt unge kvinder. Mental sundhed måles fra 2025 med en ny skala, så tallene fra 2023 kan ikke føres videre.</p>
+    <p>Det er befolkningsdata, ikke arbejdspladsdata. De fortæller dig ikke, hvordan dine medarbejdere trives, og de fortæller dig ikke, hvilken kapacitet dine kommende medarbejdere har. Men de minder dig om, at mennesker møder arbejdet med forskellige forudsætninger. Derfor skal arbejdets krav og ressourcer hænge sammen uden at forudsætte, at alle tåler det samme. Det er ikke et argument for flere tilbud. Det er et argument for at designe belastningen, så den kan bæres.</p>
+    <div class="research-note"><strong>Kilde:</strong> Statens Institut for Folkesundhed, de fem regioner og Sundhedsstyrelsen (2026), <em>Danskernes sundhed. Den Nationale Sundhedsprofil 2025</em>, 5. marts 2026: høj score på stressskalaen 21,0 % i 2010, 29,1 % i 2021 og 29,5 % i 2025 (tabel 2.4.2), 33,2 % blandt kvinder, 52,0 % blandt kvinder 16–24 år. Mentalt velbefindende måles fra 2025 med en ny skala (SWEMWBS), så 2023-tallene for mentalt helbred kan ikke sammenlignes direkte. Befolkningsdata, ikke arbejdspladsdata.</div>
+
+    <h3>Anbefalingerne og reglerne peger samme vej</h3>
+    <p>Det femte er rammen uden om det hele. WHO's retningslinjer for mental sundhed på arbejdspladsen fra 2022 dækker organisatoriske indsatser, ledertræning, medarbejdertræning, individuelle indsatser, tilbagevenden til arbejde og adgang til beskæftigelse. Det nye var, at WHO for første gang anbefalede ledertræning, og den anbefaling er stærk med evidens af moderat sikkerhed. Anbefalingen om brede organisatoriske indsatser er derimod betinget og bygger på evidens med meget lav sikkerhed: De kan overvejes. At de står først, siger ikke, at de virker bedst. Det siger, at de ikke kan springes over, når direktionen vurderer, hvad der skal gøres.</p>
+    <p>Og i Danmark er det ikke kun en anbefaling. Bekendtgørelsen om psykisk arbejdsmiljø, som siden 1. juli 2026 hedder bekendtgørelse nr. 605 af 29. juni 2026 og afløser den fra 2020 uden at ændre reglerne, siger i § 5, at arbejdet i alle led skal planlægges, tilrettelægges og udføres, så påvirkningerne i det psykiske arbejdsmiljø er fuldt forsvarlige på kort og lang sigt. § 7 præciserer, hvor påvirkningerne kommer fra: den måde, arbejdet er planlagt på, de organisatoriske forhold, kravene i arbejdet og de sociale relationer. Læst som leder er det en liste over direktionsbeslutninger; loven selv fordeler ikke ansvaret sådan. Jeg bruger ikke loven som trussel, og reglerne definerer det psykiske arbejdsmiljø, ikke hele trivselsbegrebet. Jeg bruger den, fordi den placerer kategorien rigtigt: Påvirkningerne kommer fra den måde, arbejdet er designet på.</p>
+    <div class="research-note"><strong>Kilder:</strong> WHO (2022), <em>Guidelines on mental health at work</em>, 28. september 2022: anbefaling 1 (universelle organisatoriske indsatser) betinget, meget lav evidenssikkerhed; anbefaling 4 (ledertræning) stærk, moderat evidenssikkerhed; læst i retningslinjens sammenfatning. Bekendtgørelse nr. 605 af 29. juni 2026 om psykisk arbejdsmiljø, §§ 5 og 7; i kraft 1. juli 2026, ophæver bekendtgørelse nr. 1406 af 26. september 2020. Arbejdstilsynet: sammenskrivning uden ændring af reglernes indhold.</div>
+
+    <p>Ingen af kilderne validerer 80/20 eller modellen "Arbejdet. Lederen. Mennesket." De bærer hver sin del: at trivsel er en egen dimension, at deltagere i individuelle tilbud ikke har systematisk bedre trivsel end sammenlignelige ikke-deltagere, at samfundstal ikke er virksomhedstal, at arbejdspladsen har betydning, og at både anbefalinger og regler peger på arbejdets design. Hvad der virker i din virksomhed, siger ingen af dem. Syntesen er min.</p>
+  </div>
+</section>
+
+<!-- 05 INDVENDING -->
+<section class="section" id="indvending">
+  <div class="container">
+    <div class="section-label">05 — Den kvalificerede indvending</div>
+    <h2>"Vi har en god HR-funktion, og folk er glade for tilbuddene"</h2>
+    <p>Den stærkeste indvending lyder sådan: Vi har en dygtig HR-direktør, en trivselsmåling med høj svarprocent og et katalog, medarbejderne faktisk bruger. Trækker jeg det ind på direktionens bord, signalerer jeg mistillid til HR og tager tid fra den dagsorden, jeg er ansat til at drive.</p>
+    <p>Indvendingen har ret i meget. En HR-funktion, der kender organisationen, er en stor fordel. Tilbud, der bruges, har en værdi for dem, der bruger dem. Og en direktion, der begynder at drive trivselsprogrammer, har misforstået sit job.</p>
+    <p>Svaret er derfor ikke, at direktionen skal overtage HR's arbejde. <strong>Svaret er, at direktionen skal tage den del af trivslen, der ikke kan delegeres: arbejdets design.</strong> HR kan udfordre belastningen, foreslå ændringer og få mandat til at gennemføre dem. Men det samlede ansvar for de strategiske mål, kapaciteten og de tværgående prioriteringer kan direktionen ikke lægge fra sig. Det ansvar er dit. Hvis du ikke tager det, bliver trivsel det, der er tilbage, når arbejdet er designet. Og så er det et personalegode, uanset hvor dygtig HR er.</p>
+    <p>Indvendingen har to varianter, der fortjener hvert sit korte svar.</p>
+    <p><strong>"Medarbejderne efterspørger tilbuddene."</strong> Ja, og det er værd at lytte til. Men efterspørgsel efter et tilbud er ikke det samme som, at tilbuddet løser problemet. At et tilbud bliver brugt, fortæller dig ikke, om det ændrer de vilkår, der skabte belastningen. Behold psykologordning og adgang til tidlig hjælp som sikkerhedsnet. Forebyggende tilbud kan supplere, men de ændrer ikke i sig selv de arbejdsvilkår, der skaber belastningen.</p>
+    <p><strong>"Vi kan ikke designe os ud af et hårdt marked."</strong> Nej. Belastning i perioder er et vilkår. Problemet er belastning uden fravalg, uden klarhed og uden ende. Det er ikke markedet, der beslutter, at tre initiativer lander samme sted samtidig. Det er direktionen.</p>
+  </div>
+</section>
+
+<!-- 06 MODEL -->
+<section class="section" id="model">
+  <div class="container">
+    <div class="section-label">06 — Seriens model</div>
+    <h2>Arbejdet. Lederen. Mennesket.</h2>
+    <p>Serien bygger på én model med tre lag. Den er min praktiske syntese fra 22+ års samtaler med ledere og medarbejdere under pres, ikke et valideret framework. Den sorterer direktionens beslutninger, så de få, der betyder mest, ikke drukner i de mange, der betyder lidt.</p>
+
+    <div class="framework-box" role="group" aria-label="Arbejdet. Lederen. Mennesket.">
+      <div class="fw-label">Seriens model</div>
+      <div class="fw-title">Arbejdet. Lederen. Mennesket.</div>
+      <p class="fw-sub">Tre lag, der ejes af direktionen. Rækkefølgen er bevidst: Det første lag sætter vilkårene for flest mennesker på én gang.</p>
+      <div class="fw-step">
+        <div class="fw-letter">A</div>
+        <div class="fw-step-body">
+          <h4>Arbejdet</h4>
+          <p>Antallet af initiativer. Prioriteringer med fravalg. Tydelige og forenelige krav. Indflydelse på, hvordan opgaven løses. Mulighed for at komme sig. Det er direktionens design og emnet for Paper 02: <em>Belastningen starter i direktionslokalet.</em></p>
+        </div>
+      </div>
+      <div class="fw-step">
+        <div class="fw-letter">L</div>
+        <div class="fw-step-body">
+          <h4>Lederen</h4>
+          <p>Hvad du kræver af, giver til og måler i lederlaget. Den lette samtale som lederstandard. Psykologisk tryghed som lederadfærd. Din egen adfærd som norm. Emnet for Paper 03: <em>Du leder trivslen gennem dine ledere.</em></p>
+        </div>
+      </div>
+      <div class="fw-step">
+        <div class="fw-letter">M</div>
+        <div class="fw-step-body">
+          <h4>Mennesket</h4>
+          <p>Hvor virksomhedens ansvar går. Sikkerhedsnettet, der fanger, når det alligevel går galt. Måling uden overvågning. Grænsen til privatlivet. Emnet for Paper 04: <em>Hvor går virksomhedens ansvar?</em></p>
+        </div>
+      </div>
+    </div>
+
+    <p>Læg mærke til, hvor de individuelle tilbud ligger. De ligger i tredje lag, ikke i første lag som strategi. Og de har forskellige formål: Mindfulness, kurser og apps er mulige supplementer til arbejdets rammer. Psykologordning og adgang til tidlig hjælp er sikkerhedsnettet. Ingen af delene erstatter direktionens ansvar for arbejdets organisering. Mennesket er ikke mindre vigtigt. Tværtimod. Det er derfor, du begynder med de forhold i arbejdet, du kan påvirke, frem for først at reagere, når belastningen viser sig hos den enkelte.</p>
+    <p>Rækkefølgen er min erfaring, ikke en måling. Hvad ændringerne koster, afhænger af virksomheden. Nogle beslutninger om arbejdets design er gratis at træffe og dyre at gennemføre.</p>
+
+
+    <p>Spørgsmålet til ethvert forslag om trivsel er ikke "er det godt?", for det er de fleste forslag. Spørgsmålet er "hvor ligger problemet?". Ligger det i arbejdets design eller i lederlaget, skal løsningen også findes dér. Individuelle tilbud kan være et supplement. De må ikke stå i stedet for at ændre det, der skaber belastningen.</p>
+    <p>Reglen har én konsekvens, som Paper 02 folder ud: Når direktionen træffer en ny beslutning, følger der enten kapacitet med, en forskydning i tid eller et eksplicit fravalg. Ellers er belastningen besluttet, uden at nogen har sagt det.</p>
+
+    <p>Hvis trivsel er en kapacitet, skal den følges som andre kapaciteter: med få tal på fast rytme, i det samme møde som resten af driften. Det er det næste afsnit.</p>
+    <p class="pull-quote">Få greb. Stor effekt. Dit bord.</p>
+  </div>
+</section>
+
+<!-- 07 MÅLER -->
+<section class="section" id="maaler">
+  <div class="container">
+    <div class="section-label">07 — Hvad du måler</div>
+    <h2>Driftsdata, ikke helbredsdata</h2>
+    <p>Det nemmeste, en direktion kan gøre, når den tager trivsel alvorligt, er at bede om flere data om medarbejderne. Det er også det farligste. En direktion, der følger, hvem der har det dårligt, har forvekslet omsorg med overvågning. Her er reglen enkel: <strong>Mål arbejdet, ikke mennesket.</strong> Reglen er et værn mod at følge enkeltpersoner, ikke et forbud mod anonyme trivselsmålinger. De data, direktionen har brug for, findes typisk allerede. De bliver bare ikke læst som trivselsdata.</p>
+
+    <div class="sig" role="group" aria-label="Direktionens driftsdata om trivsel">
+      <div class="sig-label">Direktionens driftsdata</div>
+      <div class="sig-title">Seks tal om arbejdet</div>
+      <table class="sig-table">
+        <thead><tr><th>Tal</th><th>Hvad det fortæller dig</th></tr></thead>
+        <tbody>
+          <tr><td>Antal igangværende tværgående initiativer pr. enhed</td><td data-label="Hvad det fortæller dig">Belastningens design. Findes tallet ikke, er det det første, du beder om. Kender du det, er spørgsmålet, om initiativernes samlede krav kan rummes i enhedens kapacitet.</td></tr>
+          <tr><td>Andel af væsentlige nye beslutninger med afklaret kapacitet</td><td data-label="Hvad det fortæller dig">Om direktionen beslutter, hvordan opgaven rummes, ikke blot taler om det. Gennemgå de seneste tre direktionsmøder: Hvor mange væsentlige nye beslutninger blev fulgt af en konkret afklaring: eksisterende eller øget kapacitet, ændret tidsplan eller fravalg?</td></tr>
+          <tr><td>Overarbejde og afspadsering, der ikke afvikles</td><td data-label="Hvad det fortæller dig">Om tiden kommer fra et sted, der ikke er aftalt. Et driftstal, de fleste har, og få læser som trivsel.</td></tr>
+          <tr><td>Udvikling i fravær på enheds- eller områdeniveau</td><td data-label="Hvad det fortæller dig">Hvor noget skrider. Kun på et niveau, hvor ingen kan genkendes, heller ikke ved sammenstilling med andre oplysninger. Et mønster, der giver anledning til at undersøge arbejdsvilkår, aldrig til at placere skyld hos en leder.</td></tr>
+          <tr><td>Fratrædelser, hvor ledelse, arbejdsmængde eller uklare prioriteringer nævnes som medvirkende</td><td data-label="Hvad det fortæller dig">Hvor arbejdsvilkår og ledelse bør undersøges nærmere. Fratrædelsesårsager er medarbejdernes egne oplysninger, ikke dokumentation for årsager. Kræver, at nogen spørger ved fratrædelse og tæller svarene.</td></tr>
+          <tr><td>"Ved ikke"-svar om prioritering i egne målinger</td><td data-label="Hvad det fortæller dig">Om kravene er tydelige. Et ofte overset signal om uklare prioriteringer: Hvor mange ved ikke, hvad der er vigtigst?</td></tr>
+        </tbody>
+      </table>
+      <p class="sig-note"><strong>Hvad listen ikke rummer:</strong> Diagnoser, sygemeldingsårsager, psykologordningens brugere, appens brugsdata eller noget andet om enkeltpersoners helbred. Direktionen følger udviklingen på organisationsniveau, hvor ingen kan identificeres. At tal er samlet i grupper, gør dem ikke automatisk anonyme.</p>
+    </div>
+
+    <p>Driftsdata erstatter ikke trivselsmålingen. De viser, hvilke vilkår direktionen har skabt, og hvor der kan være grund til at undersøge belastningen. Medarbejdernes anonyme svar viser den anden, nødvendige del af billedet: hvordan de faktisk oplever arbejdet. Målingens samlede score, de 71 mod 74, rykker derfor ikke ud. Den er et periodisk pejlemærke. Driftsdataene kan direktionen følge hver måned. Det afgørende er at læse dem i sammenhæng uden at forveksle indikatorer med årsager. Driftsdataene fortæller dig, hvor du skal kigge. De fortæller ikke hvorfor.</p>
+    <p>Tallene er faresignaler, ikke diagnoser. Mange samtidige initiativer, stigende fravær eller en håndfuld fratrædelser betyder ikke i sig selv mistrivsel. Min praksisregel: Reagér, når en udvikling er væsentlig, gentager sig eller understøttes af flere uafhængige signaler. Alvorlige forhold undersøges med det samme. Ellers beslutter direktionen, om noget skal undersøges nærmere, hvem der har ansvaret, og hvornår svaret skal tilbage på bordet. Ikke HR alene. Én af jer, med HR som støtte.</p>
+  </div>
+</section>
+
+<!-- 08 VISER -->
+<section class="section" id="viser">
+  <div class="container">
+    <div class="section-label">08 — Hvad du selv viser</div>
+    <h2>Du sætter kategorien</h2>
+    <p>Alt det foregående kan besluttes. Det sidste kan kun vises. Organisationen lærer, hvilken kategori trivsel tilhører, ved at se, hvordan direktionen taler om den. Nævnes trivsel kun under punkt 7, med HR som afsender og et tilbud som svar, er kategorien personalegode. Spørger CEO'en under punkt 8, hvor tiden skal komme fra, og hvad initiativet koster i belastning, er kategorien kapacitet. Ingen har sagt ordet trivsel. Alle har forstået, hvor det ligger. Tre ting, du viser, uden at det kræver et program.</p>
+    <p><strong>Du stiller spørgsmålet "hvad flytter det?" til ethvert tilbud.</strong> Venligt og konsekvent. Ikke for at afvise, men for at sortere. Svaret "det sender et signal" er ærligt, og det placerer tilbuddet i tredje lag.</p>
+    <p><strong>Du stiller spørgsmålet "hvad koster det i belastning?" til ethvert initiativ.</strong> Det er det spørgsmål, der mangler under punkt 8. Det kræver ikke en analyse. Det kræver, at nogen siger, hvor det lander, hvad der lå der i forvejen, og om der følger kapacitet, tid eller fravalg med.</p>
+    <p><strong>Du beder om driftsdata, ikke om helbredsdata.</strong> Når den første leder tilbyder dig en liste over, hvem der er pressede, siger du nej tak og beder om antallet af initiativer i enheden. Den dag lærer organisationen, hvad direktionen mener med trivsel.</p>
+    <p>I coachingrummet er det ofte her, det vender: når CEO'en opdager, at hun i tre år har godkendt tilbud under punkt 7 og belastning under punkt 8 uden at se forbindelsen. Det er en kategori, man kan skifte i morgen.</p>
+    <p class="pull-quote">Din adfærd er normen. Alt andet er plakater.</p>
+  </div>
+</section>
+
+<!-- 09 KONKLUDERE -->
+<section class="section" id="konkludere">
+  <div class="container">
+    <div class="section-label">09 — Hvad må du ikke konkludere?</div>
+    <h2>Grænserne for paperets pointe</h2>
+    <p>Et paper, der siger, at individuelle tilbud ikke er nok, kan let blive læst som et argument for at skære dem væk. Det er det ikke. Du kan ikke slutte, at tilbud er spild eller skader; psykologordning og tidlig hjælp er sikkerhedsnettet og bliver, og forebyggende tilbud kan supplere. Du kan ikke slutte, at HR har gjort noget forkert, eller at direktionen skal drive trivselsprogrammer. Du kan ikke slutte, at 80/20 er en målt fordeling, eller at modellen er valideret. Og du kan ikke slutte, at samfundstal, befolkningsdata eller driftsdata siger, hvordan dine medarbejdere trives. De siger, hvor du skal undersøge.</p>
+    <p class="pull-quote">Modellen er en regel for, hvor du begynder. Ikke en dom over det, I allerede gør.</p>
+  </div>
+</section>
+
+<!-- 10 GØR DET KONKRET -->
+<section class="section" id="konkret">
+  <div class="container">
+    <div class="section-label">10 — Gør det konkret</div>
+    <h2>Direktionens 80/20-scanning</h2>
+    <p>Ti spørgsmål. Tre svar: Ja, Nej, Ved ikke. Ingen score. Scanningen er ikke en test af, om I gør det godt. Den sorterer, hvor direktionens opmærksomhed ligger. Hvert "Ved ikke" er et spørgsmål til næste møde. Hvert "Nej" er en kandidat til en beslutning.</p>
+
+    <div class="exercise-box" id="scan">
+      <div class="ex-tag">Direktionens 80/20-scanning · CEO eller direktion · 10 minutter</div>
+      <div class="ex-meta">⏱ Cirka 10 minutter · Ingen score · Svarene gemmes kun lokalt i din browser. Tag den alene først, og derefter med direktionen.</div>
+      <p class="ex-intro">Svar på hvert spørgsmål, som det er i dag. Ikke som det burde være. "Ved ikke" er et gyldigt og vigtigt svar.</p>
+      <ol class="scan-list">
+        <li data-q="1"><div class="scan-q"><strong>Initiativer:</strong> Kan direktionen i dag sige, hvor mange tværgående initiativer der kører i den mest belastede enhed?</div><div class="scan-btns" role="group" aria-label="Svar på spørgsmål 1"><button type="button" data-v="ja">Ja</button><button type="button" data-v="nej">Nej</button><button type="button" data-v="vedikke">Ved ikke</button></div></li>
+        <li data-q="2"><div class="scan-q"><strong>Beslutningsreglen:</strong> Blev den seneste store beslutning fulgt af en konkret afklaring af, hvordan opgaven skulle rummes: med eksisterende eller øget kapacitet, ændret tidsplan eller et fravalg?</div><div class="scan-btns" role="group" aria-label="Svar på spørgsmål 2"><button type="button" data-v="ja">Ja</button><button type="button" data-v="nej">Nej</button><button type="button" data-v="vedikke">Ved ikke</button></div></li>
+        <li data-q="3"><div class="scan-q"><strong>Krav:</strong> Ved I, om jeres ledere kan svare på, hvad der er vigtigst, når tre ting haster?</div><div class="scan-btns" role="group" aria-label="Svar på spørgsmål 3"><button type="button" data-v="ja">Ja</button><button type="button" data-v="nej">Nej</button><button type="button" data-v="vedikke">Ved ikke</button></div></li>
+        <li data-q="4"><div class="scan-q"><strong>Tid:</strong> Når direktionen giver en ny opgave, siger den også, hvor tiden skal komme fra?</div><div class="scan-btns" role="group" aria-label="Svar på spørgsmål 4"><button type="button" data-v="ja">Ja</button><button type="button" data-v="nej">Nej</button><button type="button" data-v="vedikke">Ved ikke</button></div></li>
+        <li data-q="5"><div class="scan-q"><strong>Indflydelse:</strong> Har de mest belastede enheder reel indflydelse på, hvordan de løser opgaven, ikke kun på hvornår?</div><div class="scan-btns" role="group" aria-label="Svar på spørgsmål 5"><button type="button" data-v="ja">Ja</button><button type="button" data-v="nej">Nej</button><button type="button" data-v="vedikke">Ved ikke</button></div></li>
+        <li data-q="6"><div class="scan-q"><strong>Lederstandard:</strong> Har I fastlagt, hvad enhver leder skal gøre, når arbejdets krav ser ud til at overstige en medarbejders ressourcer, og er det sagt højt?</div><div class="scan-btns" role="group" aria-label="Svar på spørgsmål 6"><button type="button" data-v="ja">Ja</button><button type="button" data-v="nej">Nej</button><button type="button" data-v="vedikke">Ved ikke</button></div></li>
+        <li data-q="7"><div class="scan-q"><strong>Driftsdata:</strong> Ser direktionen hver måned mindst ét tal om arbejdets belastning, som ikke er trivselsmålingens score?</div><div class="scan-btns" role="group" aria-label="Svar på spørgsmål 7"><button type="button" data-v="ja">Ja</button><button type="button" data-v="nej">Nej</button><button type="button" data-v="vedikke">Ved ikke</button></div></li>
+        <li data-q="8"><div class="scan-q"><strong>Sikkerhedsnet:</strong> Har virksomheden gjort adgangen til hjælp tydelig og undersøgt, om medarbejderne ved, hvordan de får den, uden at skulle spørge deres leder først?</div><div class="scan-btns" role="group" aria-label="Svar på spørgsmål 8"><button type="button" data-v="ja">Ja</button><button type="button" data-v="nej">Nej</button><button type="button" data-v="vedikke">Ved ikke</button></div></li>
+        <li data-q="9"><div class="scan-q"><strong>Ansvaret:</strong> Har direktionen fastlagt, hvordan virksomheden tager ansvar for arbejdsvilkårene og hjælper medarbejdere videre, når deres behov ligger uden for lederens rolle?</div><div class="scan-btns" role="group" aria-label="Svar på spørgsmål 9"><button type="button" data-v="ja">Ja</button><button type="button" data-v="nej">Nej</button><button type="button" data-v="vedikke">Ved ikke</button></div></li>
+        <li data-q="10"><div class="scan-q"><strong>Direktionsmødet:</strong> Kan du huske den seneste beslutning om trivsel, der ikke var et tilbud?</div><div class="scan-btns" role="group" aria-label="Svar på spørgsmål 10"><button type="button" data-v="ja">Ja</button><button type="button" data-v="nej">Nej</button><button type="button" data-v="vedikke">Ved ikke</button></div></li>
+      </ol>
+      <div class="scan-out" id="scanOut" aria-live="polite">Ingen svar endnu.</div>
+      <p class="ex-out">Resultat: Ingen score. Tæl dine "Ved ikke". Det er direktionens første spørgsmål til næste møde. Tæl dine "Nej" i spørgsmål 1–5. Det er dine kandidater til første lag: arbejdets design. Ingen "Ved ikke"? Så er dit vigtigste "Nej" din første beslutning. Ti gange "Ja"? Tag den med direktionen, og se, om I svarer det samme.</p>
+    </div>
+
+    <div class="micro-action">
+      <span class="ma-tag">⏱ 2 minutter · efter scanningen</span>
+      <h3>Ét "Ved ikke" eller ét "Nej". Én beslutning. Ét møde.</h3>
+      <p>Vælg først det "Ved ikke", hvor manglende viden kan påvirke en vigtig beslutning. Kender du allerede svarene, vælger du det "Nej", der vedrører den største belastning, direktionen selv kan ændre. Omsæt det til ét spørgsmål eller én beslutning til næste direktionsmøde, under et driftspunkt, ikke under trivselspunktet. For eksempel: <strong>"Hvor mange initiativer kører i produktudvikling lige nu, og hvem ejer listen?"</strong></p>
+      <p>Giv én i direktionen ansvaret for at have svaret klar, og sæt datoen. Ikke som trivsel. Som drift. Det er hele øvelsen.</p>
+    </div>
+
+    <div class="sheet-card">
+      <div class="sc-text">
+        <div class="cta-label">Direktionens 80/20-scanning · 1 side A4</div>
+        <h3>Scanningen på papir</h3>
+        <p>De ti spørgsmål med plads til Ja, Nej og Ved ikke, til at tage med ind på direktionsmødet. Ingen score.</p>
+      </div>
+      <button class="pdf-btn primary" type="button" onclick="friisnaesSheet()" aria-label="Print Direktionens 80/20-scanning som én A4-side">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+        Hent 80/20-scanningen
+      </button>
+    </div>
+
+    <div class="commit-box" id="commit">
+      <div class="commit-head">
+        <span class="ch-paper">Paper 01 · Trivsel er ikke et personalegode</span>
+        <span class="ch-status" id="commitStatus">Ikke gennemført endnu</span>
+      </div>
+      <p>Skriv ét konkret næste skridt. Det gemmes kun lokalt i din browser.</p>
+      <label for="commitText">Det spørgsmål eller den beslutning, jeg tager med til næste direktionsmøde under et driftspunkt, er …</label>
+      <p class="commit-note">Hvilket "Ved ikke" eller "Nej" kommer det fra? Under hvilket punkt tager du det op? Hvem har ansvaret? Og hvornår?</p>
+      <textarea id="commitText" placeholder="Spørgsmålet eller beslutningen · punktet på dagsordenen · ansvarlig · dato"></textarea>
+      <div class="print-only print-write" aria-hidden="true"></div>
+      <div class="commit-actions">
+        <button class="commit-btn primary" type="button" onclick="saveCommit()">Gem dit næste skridt</button>
+        <button class="commit-btn ghost" type="button" onclick="markDone()">Markér paper som gennemført</button>
+        <span class="commit-saved" id="commitSaved" aria-live="polite">✓ Gemt lokalt</span>
+      </div>
+      <div class="commit-progress">
+        <div class="cp-label"><span>Din vej gennem Trivsel</span><span id="cpCount">0 af 4 gennemført</span></div>
+        <div class="cp-track" role="progressbar" aria-label="Gennemførte papers i serien" aria-valuemin="0" aria-valuemax="4" aria-valuenow="0" id="cpTrack"><div class="cp-fill" id="cpFill"></div></div>
+        <a class="cp-link" href="/trivsel.html">Se hele serien →</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 11 FAQ -->
+<section class="section" id="faq">
+  <div class="container">
+    <div class="section-label">11 — Ofte stillede spørgsmål</div>
+    <h2>FAQ</h2>
+    <details class="faq-item">
+      <summary class="faq-q">Skal vi så droppe vores trivselstilbud? <span class="faq-icon">+</span></summary>
+      <div class="faq-a">Nej. Skeln mellem to ting. Psykologordning og tidlig hjælp er sikkerhedsnettet og bliver. Forebyggende tilbud som kurser og apps kan være et supplement. Det, paperet beder om, er, at ingen af delene er svaret på spørgsmålet "hvad gør vi ved trivslen?". Svaret ligger i arbejdets design og i lederlaget.</div>
+    </details>
+    <details class="faq-item">
+      <summary class="faq-q">Hvad med dem, der faktisk er syge? <span class="faq-icon">+</span></summary>
+      <div class="faq-a">De skal have hjælp, hurtigt og uden stigma. Det er sikkerhedsnettet, og det er en direktionsbeslutning, at det findes og er kendt. Hvordan et stressforløb håndteres, hører til i bogen Før det knækker. Serien handler om de arbejdsvilkår, direktionen har ansvar for, uanset om medarbejderne har en diagnose eller ej.</div>
+    </details>
+    <details class="faq-item">
+      <summary class="faq-q">Beviser Fleming 2024 ikke, at tilbuddene ikke virker? <span class="faq-icon">+</span></summary>
+      <div class="faq-a">Nej. Det er tværsnitsdata, der viser sammenhænge, ikke årsager, og deltagerne har selv valgt sig ind. Det viser, at der i en meget stor stikprøve ikke er tegn på, at deltagerne har det bedre. Det er nok til at stille spørgsmålet "hvad flytter det?". Det er ikke nok til at sige, at svaret er ingenting.</div>
+    </details>
+  </div>
+</section>
+
+<!-- 12 METODE + NÆSTE -->
+<section class="section" id="metode">
+  <div class="container">
+    <div class="section-label">12 — Kilder, metode og næste paper</div>
+    <h2>Hvad paperet bygger på</h2>
+    <p>Paperet kombinerer kilderne nedenfor med min egen syntese fra 22+ års arbejde med ledere og direktioner.</p>
+    <p>Ingen af kilderne validerer 80/20 eller modellen "Arbejdet. Lederen. Mennesket." Fleming 2024 er tværsnitsdata og viser sammenhænge, ikke årsager. Samfundstallene siger intet om en enkelt virksomhed. Scanningen har ingen score og forudsiger intet. Åbningscasen er konstrueret. Hvor jeg skriver "de fleste direktioner, jeg har siddet med", eller at arbejdets design sætter vilkårene for flest, er det min erfaring, ikke en måling.</p>
+
+    <h3>Næste paper</h3>
+    <p>Hvis trivsel er en kapacitet, direktionen ejer, er det næste spørgsmål, hvor belastningen kommer fra. Svaret er ubehageligt, fordi det er så tæt på. Den, der sætter målene, ejer også ansvaret for belastningen.</p>
+    <p>Hvert af de næste tre papers hjælper dig med én beslutning. Paper 02: hvad der følger med, når direktionen beslutter noget nyt, kapacitet, tid eller fravalg. Paper 03: hvad du kræver af, giver til og måler i lederlaget. Paper 04: hvor virksomhedens ansvar for mennesket går, og hvordan sikkerhedsnettet ser ud. Workbooken samler det i 90 dage.</p>
+
+    <div class="cta-box">
+      <div class="cta-label">Samtale</div>
+      <h3>Én gennemgang af scanningen med en udefra</h3>
+      <p>Hvis du vil tage din første 80/20-scanning med en, der har siddet med i mange direktionslokaler, tilbyder jeg en fortrolig samtale på 20 minutter.</p>
+      <a class="start-btn" href="/ceo-sparring.html">20 min. Ét problem. Én plan. →</a>
+      <p class="print-only">20 min. Ét problem. Én plan. · friisnaes.com/ceo-sparring.html</p>
+    </div>
+
+    <div class="next-grid">
+      <a class="next-card" href="/trivsel-belastningen-starter-i-direktionslokalet.html">
+        <div class="nc-tag">Næste · Paper 02</div>
+        <div class="nc-text"><strong>Belastningen starter i direktionslokalet</strong> — den, der sætter målene, ejer også ansvaret for belastningen</div>
+      </a>
+      <a class="next-card" href="/trivsel.html">
+        <div class="nc-tag">Seriens oversigt</div>
+        <div class="nc-text"><strong>Trivsel</strong> — fire papers og workbooken Direktionens 90 dage</div>
+      </a>
+      <a class="next-card" href="/executive-longevity-belastning.html">
+        <div class="nc-tag">Når du selv er emnet</div>
+        <div class="nc-text"><strong>Executive Longevity · Belastning</strong> — lederens egen kapacitet gennem en lang karriere</div>
+      </a>
+      <a class="next-card" href="/boeger.html">
+        <div class="nc-tag">Når det er ved at gå galt</div>
+        <div class="nc-text"><strong>Før det knækker</strong> — bogen om at forebygge og håndtere stress på arbejdet</div>
+      </a>
+    </div>
+  </div>
+</section>
+
+</article>
+</main>
+
+<!-- SOURCES -->
+<section class="sources-block" aria-label="Kilder">
+  <div class="container">
+    <div class="sb-label">Kilder og forskningsgrundlag</div>
+    <div class="sb-group">To dimensioner og individuelle tilbud</div>
+    <ul>
+      <li>Keyes, C. L. M. (2005). "Mental illness and/or mental health? Investigating axioms of the complete state model of health." <em>Journal of Consulting and Clinical Psychology</em>, 73(3), 539–548. <a href="https://doi.org/10.1037/0022-006X.73.3.539" target="_blank" rel="noopener">doi.org/10.1037/0022-006X.73.3.539</a> · To korrelerede, adskilte dimensioner.</li>
+      <li>Fleming, W. J. (2024). "Employee well-being outcomes from individual-level mental health interventions: Cross-sectional evidence from the United Kingdom." <em>Industrial Relations Journal</em>, 55(2), 162–182. <a href="https://doi.org/10.1111/irj.12418" target="_blank" rel="noopener">doi.org/10.1111/irj.12418</a> · N = 46.336, 233 organisationer. Tværsnit, sammenhænge, ikke årsager. Open access.</li>
+    </ul>
+    <div class="sb-group">Danske tal</div>
+    <ul>
+      <li>Arbejderbevægelsens Erhvervsråd (2026). <em>Alvorlig arbejdsrelateret stress slår rekord</em>, 11. november 2026. <a href="https://www.ae.dk/analyse/2026-11-alvorlig-arbejdsrelateret-stress-slaar-rekord" target="_blank" rel="noopener">ae.dk</a> · Anmeldte stressrelaterede erhvervssygdomme, data fra Arbejdsmarkedets Erhvervssikring. Anmeldelser, ikke forekomst.</li>
+      <li>De Økonomiske Råd, formandskabet (2026). <em>Dansk Økonomi, efterår 2026</em>, kapitel IV: Stress, arbejdsudbud og offentlige finanser, 20. oktober 2026. <a href="https://dors.dk/vismandsrapporter/dansk-oekonomi-efteraar-2026/kapitel-iv-stress-arbejdsudbud-offentlige-finanser" target="_blank" rel="noopener">dors.dk</a> · Alvorlig stress omkring 2,5 % af de 20–59-årige siden 2006.</li>
+      <li>Statens Institut for Folkesundhed, de fem regioner og Sundhedsstyrelsen (2026). <em>Danskernes sundhed. Den Nationale Sundhedsprofil 2025</em>. SIF, SDU, 5. marts 2026. ISBN 978-87-7899-725-8. <a href="https://www.sdu.dk/sif/-/media/images/sif/udgivelser/2026/den_nationale_sundhedsprofil_2025.pdf" target="_blank" rel="noopener">sdu.dk (PDF)</a> · 135.293 besvarelser. Stress målt med Perceived Stress Scale; mentalt velbefindende fra 2025 med SWEMWBS. Befolkningsdata, ikke arbejdspladsdata.</li>
+      <li>Sundhedsstyrelsen og Statens Institut for Folkesundhed (2024). <em>Danskernes sundhed. Den Nationale Sundhedsprofil, midtvejsundersøgelsen 2023</em>, offentliggjort 6. februar 2024. <a href="https://www.sdu.dk/da/sif/ugens_tal/ut_06_hvordan_er_danskernes_sundhed_efter_covid-19-pandemien" target="_blank" rel="noopener">sdu.dk</a> · Mentalt helbred målt med SF-12; ikke direkte sammenligneligt med 2025.</li>
+    </ul>
+    <div class="sb-group">Anbefalinger og regler</div>
+    <ul>
+      <li>World Health Organization (2022). <em>Guidelines on mental health at work</em>, 28. september 2022. <a href="https://www.who.int/publications/i/item/9789240053052" target="_blank" rel="noopener">who.int</a> · Anbefaling 1 (universelle organisatoriske indsatser): betinget, meget lav evidenssikkerhed. Anbefaling 4 (ledertræning): stærk, moderat evidenssikkerhed.</li>
+      <li>Bekendtgørelse nr. 605 af 29. juni 2026 om psykisk arbejdsmiljø. Beskæftigelses- og Ligestillingsministeriet. <a href="https://www.retsinformation.dk/eli/lta/2026/605" target="_blank" rel="noopener">retsinformation.dk</a> · I kraft 1. juli 2026. Ophæver bekendtgørelse nr. 1406 af 26. september 2020. §§ 5 og 7.</li>
+    </ul>
+  </div>
+</section>
+
+<!-- REFLEKSIONSARK (printes som én A4-side via friisnaesSheet(); indgår også efter kilderne i den fulde PDF) -->
+<aside class="refl-sheet" id="refleksionsark" aria-label="Direktionens 80/20-scanning">
+  <div class="rs-kicker">Trivsel · Arbejdet. Lederen. Mennesket. · Paper 01</div>
+  <div class="rs-title">Direktionens 80/20-scanning</div>
+  <div class="rs-sub">Ti spørgsmål · tre svar · ingen score · til direktionsmødet</div>
+  <div class="rs-prov">
+    <div class="rs-lbl">Reglen</div>
+    <div class="rs-prov-t">Begynd ved arbejdets design og lederlaget: de få beslutninger, der ændrer vilkårene for mange på én gang. Individuelle tilbud er supplement, ikke strategi.</div>
+    <div class="rs-prov-n" style="font-size:max(13px,.9em);line-height:1.45;margin-top:8px;color:#555">80/20 er en ledelsesheuristik, ikke et forskningsfund. "Ved ikke" er et gyldigt og vigtigt svar.</div>
+  </div>
+  <div class="rs-lbl">Ti spørgsmål · sæt kryds: Ja · Nej · Ved ikke</div>
+  <ol class="rs-list rs-map">
+    <li><strong>Initiativer</strong> · Kan direktionen i dag sige, hvor mange tværgående initiativer der kører i den mest belastede enhed? <span class="rs-opt">Ja ☐ · Nej ☐ · Ved ikke ☐</span></li>
+    <li><strong>Beslutningsreglen</strong> · Blev den seneste store beslutning fulgt af en konkret afklaring af, hvordan opgaven skulle rummes: eksisterende eller øget kapacitet, ændret tidsplan eller et fravalg? <span class="rs-opt">Ja ☐ · Nej ☐ · Ved ikke ☐</span></li>
+    <li><strong>Krav</strong> · Ved I, om jeres ledere kan svare på, hvad der er vigtigst, når tre ting haster? <span class="rs-opt">Ja ☐ · Nej ☐ · Ved ikke ☐</span></li>
+    <li><strong>Tid</strong> · Når direktionen giver en ny opgave, siger den også, hvor tiden skal komme fra? <span class="rs-opt">Ja ☐ · Nej ☐ · Ved ikke ☐</span></li>
+    <li><strong>Indflydelse</strong> · Har de mest belastede enheder reel indflydelse på, hvordan de løser opgaven? <span class="rs-opt">Ja ☐ · Nej ☐ · Ved ikke ☐</span></li>
+    <li><strong>Lederstandard</strong> · Har I fastlagt, hvad enhver leder skal gøre, når arbejdets krav ser ud til at overstige en medarbejders ressourcer, og er det sagt højt? <span class="rs-opt">Ja ☐ · Nej ☐ · Ved ikke ☐</span></li>
+    <li><strong>Driftsdata</strong> · Ser direktionen hver måned mindst ét tal om arbejdets belastning ud over trivselsmålingens score? <span class="rs-opt">Ja ☐ · Nej ☐ · Ved ikke ☐</span></li>
+    <li><strong>Sikkerhedsnet</strong> · Har virksomheden gjort adgangen til hjælp tydelig og undersøgt, om medarbejderne ved, hvordan de får den, uden at skulle spørge deres leder først? <span class="rs-opt">Ja ☐ · Nej ☐ · Ved ikke ☐</span></li>
+    <li><strong>Ansvaret</strong> · Har direktionen fastlagt, hvordan virksomheden tager ansvar for arbejdsvilkårene og hjælper medarbejdere videre, når deres behov ligger uden for lederens rolle? <span class="rs-opt">Ja ☐ · Nej ☐ · Ved ikke ☐</span></li>
+    <li><strong>Direktionsmødet</strong> · Kan du huske den seneste beslutning om trivsel, der ikke var et tilbud? <span class="rs-opt">Ja ☐ · Nej ☐ · Ved ikke ☐</span></li>
+  </ol>
+  <div class="rs-now">
+    <div class="rs-lbl">2 minutter efter scanningen</div>
+    <div class="rs-now-h">Mit vigtigste "Ved ikke" eller "Nej" er nr. ___ · Det bliver til spørgsmålet eller beslutningen: ________________________</div>
+    <div class="rs-now-p">Jeg stiller det under punkt ______ på direktionsmødet den ______ · Svaret skal komme fra ______</div>
+  </div>
+  <div class="rs-foot"><span>Direktionens 80/20-scanning · Trivsel · Thomas Friisnæs · friisnaes.com</span><span class="rs-foot-r">Ingen score. Ingen diagnose. En sortering.</span></div>
+</aside>
+
+<!-- COLLECTION -->
+<section class="wp-collection">
+  <div class="container">
+    <div class="collection-label">Trivsel — serien</div>
+    <h2 class="collection-title">Et ledelsesvalg i toppen</h2>
+    <p class="collection-intro">Fire papers og én workbook om de greb, der flytter mest for hele organisationens trivsel, med mindst indsats, før problemerne opstår. Til CEO'en og direktionen. Modellen er "Arbejdet. Lederen. Mennesket."</p>
+
+    <div class="collection-part">
+      <div class="cpart-head"><span class="cpart-num">Serien</span><span class="cpart-name">Trivsel · Arbejdet. Lederen. Mennesket.</span></div>
+      <p class="cpart-desc">Fra kategorien over belastningen og lederlaget til grænsen for virksomhedens ansvar.</p>
+      <ol class="cpart-papers">
+        <li data-n="01"><span class="current">Trivsel er ikke et personalegode — du læser dette</span></li>
+        <li data-n="02"><a href="/trivsel-belastningen-starter-i-direktionslokalet.html">Belastningen starter i direktionslokalet</a></li>
+        <li data-n="03"><a href="/trivsel-du-leder-trivslen-gennem-dine-ledere.html">Du leder trivslen gennem dine ledere</a></li>
+        <li data-n="04"><a href="/trivsel-hvor-gaar-virksomhedens-ansvar.html">Hvor går virksomhedens ansvar?</a></li>
+        <li data-n="W"><a href="/trivsel-direktionens-90-dage.html">Workbook: Direktionens 90 dage</a></li>
+      </ol>
+    </div>
+  </div>
+</section>
+
+<!-- PDF CTA -->
+<section class="pdf-cta">
+  <div class="container">
+    <div class="pdf-cta-label">Tag paperet med dig</div>
+    <div class="pdf-cta-title">Download som PDF</div>
+    <div class="pdf-cta-sub">Hele paperet i A4, klar til at læse, gemme eller tage med til direktionsmødet. Direktionens 80/20-scanning er ét A4-ark til at sætte kryds på.</div>
+    <div class="pdf-btn-row">
+      <button class="pdf-btn primary" type="button" onclick="friisnaesPdf(false)" aria-label="Download som PDF i fuldt design">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+        Download som PDF
+      </button>
+      <button class="pdf-btn ghost" type="button" onclick="friisnaesPdf(true)" aria-label="Download printvenlig PDF">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="6 9 6 2 18 2 18 9"/><path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"/><rect x="6" y="14" width="12" height="8"/></svg>
+        Printvenlig PDF
+      </button>
+      <button class="pdf-btn ghost" type="button" onclick="friisnaesSheet()" aria-label="Print Direktionens 80/20-scanning som én A4-side">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="8" y1="13" x2="16" y2="13"/><line x1="8" y1="17" x2="13" y2="17"/></svg>
+        80/20-scanningen
+      </button>
+    </div>
+    <div class="pdf-hint">Åbner din browsers udskriv-dialog. Vælg "Gem som PDF" som destination.</div>
+  </div>
+</section>
+
+<!-- C-LEVEL BRIEF -->
+<section class="fb-signup" aria-label="Tilmeld dig C-Level Brief">
+  <div class="fb-signup-in">
+    <div>
+      <div class="fb-signup-k">C-Level Brief · hver mandag</div>
+      <h3>Få briefen <em>hver mandag.</em></h3>
+      <p>Signaler med konsekvens for topledere – i din indbakke. Otte minutter. Afmeld med ét klik.</p>
+    </div>
+    <a class="fb-signup-btn" href="https://brief.subscribepage.io" target="_blank" rel="noopener">Tilmeld dig</a>
+  </div>
+</section>
+
+<!-- READ ALSO -->
+<section class="read-also">
+  <div class="container">
+    <h2>Læs også</h2>
+    <a href="/executive-longevity-belastning.html">
+      <span class="ra-tag">Executive Longevity</span>
+      <span class="ra-title">Belastning — lederens egen kapacitet</span>
+    </a>
+    <a href="/den-tavse-direktion.html">
+      <span class="ra-tag">En anatomi af topledelse</span>
+      <span class="ra-title">Den tavse direktion</span>
+    </a>
+    <a href="/laeseproever/foer-det-knaekker.html">
+      <span class="ra-tag">Læseprøve</span>
+      <span class="ra-title">Før det knækker — forordet og kapitel 1</span>
+    </a>
+    <a href="/library.html">
+      <span class="ra-tag">Executive Library</span>
+      <span class="ra-title">Alle offentlige serier og papers</span>
+    </a>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer class="site-footer">
+  <div class="container">
+    <div class="footer-inner">
+      <div>
+        <div class="footer-brand">Friisn&aelig;s</div>
+        <div class="footer-tagline">Karakter · Disciplin · Klarhed</div>
+      </div>
+      <div class="footer-series-info">
+        <div class="series-label">Trivsel · Paper 01 af 04</div>
+        <div class="series-next">Næste: Belastningen starter i direktionslokalet</div>
+        <a href="/trivsel.html">Se hele serien →</a>
+      </div>
+    </div>
+  </div>
+</footer>
+
+<script>
+  // Progress bar
+  var pb = document.getElementById('progressBar');
+  window.addEventListener('scroll', function () {
+    var h = document.documentElement.scrollHeight - window.innerHeight;
+    pb.style.width = (h > 0 ? (window.scrollY / h) * 100 : 0) + '%';
+  }, { passive: true });
+
+  // Commitment (localStorage) — serie-specifikt namespace: trv_ (Trivsel)
+  var LS_C = 'trv_p01_commit', LS_D = 'trv_done', LS_S = 'trv_p01_scan', PAPER_N = 1, TOTAL = 4;
+  (function init() {
+    try {
+      var c = localStorage.getItem(LS_C);
+      if (c) document.getElementById('commitText').value = c;
+      renderProgress();
+      renderScan();
+    } catch (e) {}
+  })();
+  function saveCommit() {
+    try {
+      localStorage.setItem(LS_C, document.getElementById('commitText').value);
+      var s = document.getElementById('commitSaved'); s.classList.add('show');
+      setTimeout(function () { s.classList.remove('show'); }, 2000);
+    } catch (e) {}
+  }
+  function markDone() {
+    try {
+      var done = JSON.parse(localStorage.getItem(LS_D) || '[]');
+      if (done.indexOf(PAPER_N) === -1) done.push(PAPER_N);
+      localStorage.setItem(LS_D, JSON.stringify(done));
+      document.getElementById('commitStatus').textContent = 'Gennemført ✓';
+      renderProgress();
+    } catch (e) {}
+  }
+  function renderProgress() {
+    try {
+      var done = JSON.parse(localStorage.getItem(LS_D) || '[]');
+      var n = done.length;
+      document.getElementById('cpCount').textContent = n + ' af ' + TOTAL + ' gennemført';
+      document.getElementById('cpFill').style.width = Math.max(0, Math.min(100, (n / TOTAL) * 100)) + '%';
+      document.getElementById('cpTrack').setAttribute('aria-valuenow', n);
+      if (done.indexOf(PAPER_N) !== -1) document.getElementById('commitStatus').textContent = 'Gennemført ✓';
+    } catch (e) {}
+  }
+
+  // 80/20-scanning: tre svar pr. spørgsmål, ingen score, gemmes lokalt
+  function readScan() {
+    try { return JSON.parse(localStorage.getItem(LS_S) || '{}'); } catch (e) { return {}; }
+  }
+  function renderScan() {
+    var a = readScan(), vedikke = 0, nej15 = 0, nej = 0, svaret = 0;
+    document.querySelectorAll('.scan-list li').forEach(function (li) {
+      var q = li.getAttribute('data-q'), v = a[q];
+      li.querySelectorAll('button').forEach(function (b) {
+        var on = v && b.getAttribute('data-v') === v;
+        b.classList.toggle('on', !!on);
+        b.setAttribute('aria-pressed', on ? 'true' : 'false');
+      });
+      if (v) svaret++;
+      if (v === 'vedikke') vedikke++;
+      if (v === 'nej') { nej++; if (parseInt(q, 10) <= 5) nej15++; }
+    });
+    var out = document.getElementById('scanOut');
+    if (!svaret) { out.textContent = 'Ingen svar endnu.'; return; }
+    var t = svaret + ' af 10 besvaret · ' + vedikke + ' gange "Ved ikke"';
+    if (nej15) t += ' · ' + nej15 + ' gange "Nej" i arbejdets design (1–5)';
+    t += '. ' + (vedikke ? 'Dit vigtigste "Ved ikke" er dit første spørgsmål til næste direktionsmøde.' : (nej ? 'Ingen "Ved ikke". Vælg det "Nej", der vedrører den største belastning, direktionen selv kan ændre, og gør det til én beslutning.' : 'Ingen "Ved ikke" og ingen "Nej". Tag scanningen med direktionen, og se, om I svarer det samme.'));
+    out.textContent = t;
+  }
+  document.querySelectorAll('.scan-list button').forEach(function (b) {
+    b.addEventListener('click', function () {
+      var li = b.closest('li'), q = li.getAttribute('data-q'), a = readScan();
+      a[q] = (a[q] === b.getAttribute('data-v')) ? undefined : b.getAttribute('data-v');
+      if (!a[q]) delete a[q];
+      try { localStorage.setItem(LS_S, JSON.stringify(a)); } catch (e) {}
+      renderScan();
+    });
+  });
+
+  // FAQ åben i print, også når browserens egen udskriv-funktion bruges
+  window.addEventListener('beforeprint', function () {
+    document.querySelectorAll('.faq-item').forEach(function (it) { it.setAttribute('open', ''); });
+  });
+
+  // Refleksionsark: printer kun arket som én A4-side
+  function friisnaesSheet() {
+    try {
+      document.body.classList.add('print-sheet');
+      var cleanup = function () {
+        document.body.classList.remove('print-sheet');
+        window.removeEventListener('afterprint', cleanup);
+      };
+      window.addEventListener('afterprint', cleanup);
+      window.print();
+      setTimeout(cleanup, 1500);
+    } catch (e) { window.print(); }
+  }
+
+  // PDF handler
+  function friisnaesPdf(econo) {
+    try {
+      document.querySelectorAll('.faq-item').forEach(function (it) { it.setAttribute('open', ''); });
+      if (econo) document.body.classList.add('print-econo');
+      var cleanup = function () {
+        if (econo) document.body.classList.remove('print-econo');
+        window.removeEventListener('afterprint', cleanup);
+      };
+      window.addEventListener('afterprint', cleanup);
+      window.print();
+      setTimeout(cleanup, 1500);
+    } catch (e) { window.print(); }
+  }
+</script>
+<script>
+(function(){var ts=document.querySelectorAll('.fn-dd-t');for(var i=0;i<ts.length;i++){ts[i].addEventListener('touchend',function(e){if(window.innerWidth<=780)return;var p=this.parentNode;if(!p.classList.contains('open')){e.preventDefault();var o=document.querySelectorAll('.fn-dd.open');for(var k=0;k<o.length;k++)o[k].classList.remove('open');p.classList.add('open');}},{passive:false});}
+document.addEventListener('touchend',function(e){if(!e.target.closest('.fn-dd')){var o=document.querySelectorAll('.fn-dd.open');for(var k=0;k<o.length;k++)o[k].classList.remove('open');}},{passive:true});})();
+</script>
+<footer class="fn-legal fn-legal--slim" role="contentinfo">
+  <div class="fn-legal-in">
+    <a href="/" class="fn-legal-brand" aria-label="Friisnæs – forside">Fr<em>ii</em>snæs</a>
+    <nav class="fn-legal-links" aria-label="Sidefod">
+      <a href="/" data-da="Forside" data-en="Home">Forside</a>
+      <a href="/blog.html" data-da="Blogindlæg" data-en="Blog posts">Blogindlæg</a>
+      <a href="/library.html" data-da="Executive Library" data-en="Executive Library">Executive Library</a>
+      <a href="/boeger.html" data-da="Bøger" data-en="Books">Bøger</a>
+      <a href="/#kontakt" data-da="Kontakt" data-en="Contact">Kontakt</a>
+      <a href="/vilkaar.html" data-da="Vilkår, privatliv og ansvar" data-en="Terms, privacy and liability">Vilkår, privatliv og ansvar</a>
+      <a href="/fortryd.html" data-da="Fortryd aftale" data-en="Cancel a purchase">Fortryd aftale</a>
+    </nav>
+    <div class="fn-legal-copy">&copy; 2026 Friisnæs · CVR-nr. 26569346. <span data-da="Alle rettigheder forbeholdes." data-en="All rights reserved.">Alle rettigheder forbeholdes.</span></div>
+  </div>
+</footer>
+</body>
+</html>
