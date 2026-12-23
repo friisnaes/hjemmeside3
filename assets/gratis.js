@@ -22,13 +22,14 @@
       var wrap=el('div','fg-start');
       var b=el('button',null,'Begynd uden at skrive navn');b.type='button';
       b.addEventListener('click',function(){
+        if(window.fnGaest){window.fnGaest();return}
         if(!name.value.trim())name.value='Gæst';
         var email=document.getElementById('cl-email');if(email&&!email.value.trim())email.value='gaest@denne-browser.lokal';
         if(consent)consent.checked=true;
         startBtn.click();
       });
       wrap.appendChild(b);
-      wrap.appendChild(el('small',null,'Dine svar gemmes kun i denne browser. Intet sendes.'));
+      wrap.appendChild(el('small',null,window.fnGaestTekst||'Dine svar gemmes kun i denne browser. Intet sendes.'));
       var card=name.closest('.login-card')||name.parentElement;
       card.appendChild(wrap);
     }
